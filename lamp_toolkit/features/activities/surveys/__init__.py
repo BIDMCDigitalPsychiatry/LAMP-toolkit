@@ -8,6 +8,12 @@ Modules:
 - survey_results: Average scores for categories/questions
 """
 
+from lamp_toolkit.features.activities.surveys.extraction import (
+    deduplicate_survey_events,
+    extract_survey_responses,
+    fetch_survey_responses,
+    flatten_survey_events,
+)
 from lamp_toolkit.features.activities.surveys.scoring import survey_score
 from lamp_toolkit.features.activities.surveys.survey_results import survey_results
 
@@ -30,6 +36,11 @@ from lamp_toolkit.features.activities.surveys.scales import (
 __all__ = [
     "survey_score",
     "survey_results",
+    # Extraction
+    "deduplicate_survey_events",
+    "extract_survey_responses",
+    "fetch_survey_responses",
+    "flatten_survey_events",
     # Clinical scales
     "PHQ9_SCORING_DICT",
     "GAD7_SCORING_DICT",
