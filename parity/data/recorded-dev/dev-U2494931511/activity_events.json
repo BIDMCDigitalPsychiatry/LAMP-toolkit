@@ -1,0 +1,1500 @@
+[
+ {
+  "timestamp": 1700578800000,
+  "activity": "nwsd80bf7dxtzkds7we7",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700578800000,
+  "activity": "5rvxv32c161f6agq4yww",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700560800000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700557260000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700557200000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700474400000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700470860000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700470800000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700406000000,
+  "activity": "nwsd80bf7dxtzkds7we7",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700406000000,
+  "activity": "5rvxv32c161f6agq4yww",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700388000000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700384460000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700384400000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700301600000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700298060000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700298000000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700233200000,
+  "activity": "nwsd80bf7dxtzkds7we7",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700233200000,
+  "activity": "5rvxv32c161f6agq4yww",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700215200000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700211660000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700211600000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700128800000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700125260000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700125200000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700060400000,
+  "activity": "nwsd80bf7dxtzkds7we7",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700060400000,
+  "activity": "5rvxv32c161f6agq4yww",
+  "duration": 90000,
+  "static_data": {
+   "point": 85,
+   "score": 85,
+   "total_jewels_collected": 20,
+   "total_bonus_collected": 3
+  },
+  "temporal_slices": [
+   {
+    "item": 1,
+    "value": true,
+    "type": "manual",
+    "duration": 900,
+    "level": 1
+   },
+   {
+    "item": 2,
+    "value": true,
+    "type": "manual",
+    "duration": 950,
+    "level": 1
+   },
+   {
+    "item": 3,
+    "value": true,
+    "type": "manual",
+    "duration": 1000,
+    "level": 1
+   },
+   {
+    "item": 4,
+    "value": true,
+    "type": "manual",
+    "duration": 1050,
+    "level": 1
+   },
+   {
+    "item": 5,
+    "value": true,
+    "type": "manual",
+    "duration": 1100,
+    "level": 1
+   },
+   {
+    "item": 6,
+    "value": true,
+    "type": "manual",
+    "duration": 1150,
+    "level": 2
+   },
+   {
+    "item": 7,
+    "value": true,
+    "type": "manual",
+    "duration": 1200,
+    "level": 2
+   },
+   {
+    "item": 8,
+    "value": true,
+    "type": "manual",
+    "duration": 1250,
+    "level": 2
+   },
+   {
+    "item": 9,
+    "value": true,
+    "type": "manual",
+    "duration": 1300,
+    "level": 2
+   },
+   {
+    "item": 10,
+    "value": true,
+    "type": "manual",
+    "duration": 1350,
+    "level": 2
+   }
+  ],
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700042400000,
+  "activity": "vecyxjat90adbs83tk9m",
+  "duration": 300000,
+  "temporal_slices": [
+   {
+    "item": "Little interest or pleasure in doing things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling down, depressed, or hopeless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble falling or staying asleep, or sleeping too much",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling tired or having little energy",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Poor appetite or overeating",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Feeling bad about yourself",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Trouble concentrating on things",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Moving or speaking slowly, or being fidgety or restless",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "Thoughts that you would be better off dead",
+    "value": "Several days",
+    "duration": 4000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700038860000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ },
+ {
+  "timestamp": 1700038800000,
+  "activity": "rjg35hfj1n0394tw4bg2",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000,
+    "type": null,
+    "level": null
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000,
+    "type": null,
+    "level": null
+   }
+  ],
+  "static_data": {},
+  "_parent": "U2494931511"
+ }
+]

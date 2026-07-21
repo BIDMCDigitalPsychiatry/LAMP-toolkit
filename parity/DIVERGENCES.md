@@ -16,3 +16,20 @@ Seeded from the first synthetic run (2026-07-21). Owner: keep this current as fi
 | data_quality (toolkit) | TOOLKIT_ERROR `unexpected keyword 'id'` | toolkit-bug | open — toolkit data_quality signature doesn't accept id-mode kwargs like its siblings (red-suite era refactor) |
 | step_count / text_* / inactive_duration | both empty on synthetic store | harness-note | open — fixture payloads don't reach these features' expected shapes yet (e.g. steps source semantics); revisit with DEV_SEED data |
 | trip_distance (cortex, latent) | cortex returns key `'trip_distance'` instead of `'value'` in its no-raw-data branch | known-cortex-bug | documented (audit); not yet exercised by synthetic data |
+
+## Recorded-dev run (2026-07-21) — richer signal, the owner's adjudication queue
+
+Against `recorded-dev/` (server-shaped data, 4 seeded participants): **52 MATCH, 14 MISMATCH, 6 CORTEX_ERROR, 4 TOOLKIT_ERROR**. Real volume *resolved* several synthetic mismatches (entropy, trip_distance, trip_duration, screen_wakes, screen_unlock_duration, sleep, nearby_device, call_duration/degree, text_number all MATCH on clean-week). These remain for the owner to classify — some are true library differences, some may be seeding-payload artifacts (the synthetic payloads are our invention; where cortex and toolkit disagree on parsing, check a REAL device payload before ruling):
+
+| feature | observation (clean-week unless noted) | leaning | for owner |
+|---|---|---|---|
+| hometime | cortex 49.8M vs toolkit 50.4M ms every day (~1.2%) | needs-adjudication | clustering-parameter difference; consistent, not noise |
+| screen_duration | cortex **0.0** vs toolkit 6.6M ms | needs-investigation | cortex reading nothing from the seeded device_state — parsing/field mismatch; confirm real device_state payload shape |
+| screen_unlocks | cortex 9 vs toolkit 4 | needs-investigation | different unlock definition (cortex may count value transitions incl. battery events; toolkit counts value==3) |
+| call_number | cortex 5 vs toolkit 3 | needs-investigation | likely a seeding artifact (duplicate trace handling) vs real difference |
+| text_degree | cortex 6 vs toolkit **None** | toolkit-gap? | toolkit returns nothing for messages_usage unique-contacts; check text_degree source path |
+| battery_level | CORTEX_ERROR `KeyError: 'battery_level'` (all participants) | needs-investigation | cortex can't read battery from seeded device_state — do real devices send battery in device_state or a separate sensor? Resolve the seed payload |
+| trip_distance/duration (messy) | CORTEX_ERROR `ValueError: Cannot set a DataFrame with multiple columns` | **known-cortex-bug (robustness)** | cortex CRASHES on the chaos participant's out-of-order/duplicate GPS; toolkit survives. Exactly what the messy participant was built to find |
+| data_quality | TOOLKIT_ERROR `unexpected keyword 'id'` (all participants) | **toolkit-bug** | data_quality lacks id-mode kwargs its siblings accept; clear fix |
+
+Note: 42 `cortex.trips` attach-cache writes were intercepted (not executed) — confirms the mock's write-blocking and that cortex's feature caching is correctly neutralized offline.

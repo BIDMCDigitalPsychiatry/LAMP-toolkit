@@ -1,0 +1,20 @@
+[
+ {
+  "timestamp": 1700031600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10
+  }
+ },
+ {
+  "timestamp": 1700060400200,
+  "sensor": "lamp.accelerometer",
+  "data": {
+   "x": -0.19736092537094066,
+   "y": 0.15281369727542493,
+   "z": 9.787979740151176
+  }
+ }
+]
