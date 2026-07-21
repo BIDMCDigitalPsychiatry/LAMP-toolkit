@@ -1,0 +1,11 @@
+OK   lamp.gps: 149 events via create_one_day_pattern
+OK   lamp.device_state: 8 events via create_typical_day_screen
+OK   com.apple.sensorkit.device_usage: 2 events via create_typical_device_usage
+OK   lamp.telephony: 5 events via create_typical_day_calls
+OK   lamp.messages_usage: 2 events via create_typical_day_messages
+OK   lamp.steps: 6 events via create_typical_day_steps
+OK   lamp.sleep: 3 events via create_typical_night_sleep
+OK   lamp.device_state: 4 events via create_typical_day_battery
+OK   lamp.accelerometer: 4 events via create_simple_accelerometer
+OK   lamp.nearby_device: 6 events via create_typical_nearby_devices
+OK   lamp.heart_rate: 5 events via create_simple_heart_rate

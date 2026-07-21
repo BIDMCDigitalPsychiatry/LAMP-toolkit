@@ -1,0 +1,36 @@
+[
+ {
+  "timestamp": 1700030000000,
+  "activity": "parity_survey_001",
+  "duration": 120000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000
+   }
+  ]
+ },
+ {
+  "timestamp": 1700030100000,
+  "activity": "parity_survey_001",
+  "duration": 60000,
+  "temporal_slices": [
+   {
+    "item": "I felt happy today",
+    "value": "Agree",
+    "duration": 5000
+   },
+   {
+    "item": "I felt anxious today",
+    "value": "Disagree",
+    "duration": 3000
+   }
+  ]
+ }
+]
