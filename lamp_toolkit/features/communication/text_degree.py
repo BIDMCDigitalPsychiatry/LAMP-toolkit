@@ -4,7 +4,7 @@ Text degree (unique contacts) calculation from messages usage data.
 Counts the number of unique contacts texted from aggregated message data.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

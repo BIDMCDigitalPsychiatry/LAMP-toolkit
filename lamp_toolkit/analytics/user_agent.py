@@ -6,8 +6,9 @@ mindLAMP version, operating system, and device information.
 """
 
 import re
-import pandas as pd
 from typing import Dict, Optional
+
+import pandas as pd
 
 
 def parse_mindlamp_user_agent(user_agent: Optional[str]) -> Dict[str, str]:

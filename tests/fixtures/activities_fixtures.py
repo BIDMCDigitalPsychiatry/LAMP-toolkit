@@ -19,8 +19,6 @@ Game Data Schema:
     - temporal_slices: List of individual attempts
 """
 
-from typing import List, Dict, Any
-
 import pandas as pd
 
 # Constants

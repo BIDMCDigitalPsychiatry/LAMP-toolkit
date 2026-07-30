@@ -5,8 +5,9 @@ Extracts and analyzes page navigation events to understand how participants
 use different sections of the mindLAMP app.
 """
 
+from typing import Optional
+
 import pandas as pd
-from typing import List, Optional
 
 
 def categorize_page_type(page_name: str) -> str:

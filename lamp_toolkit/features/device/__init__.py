@@ -7,9 +7,9 @@ Features:
 - nearby_device_count: Bluetooth nearby device count
 """
 
-from lamp_toolkit.features.device.nearby_device_count import nearby_device_count
 from lamp_toolkit.features.device.app_time import app_time
 from lamp_toolkit.features.device.data_quality import data_quality
+from lamp_toolkit.features.device.nearby_device_count import nearby_device_count
 
 __all__ = [
     "nearby_device_count",

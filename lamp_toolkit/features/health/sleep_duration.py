@@ -4,7 +4,7 @@ Sleep duration calculation from HealthKit/Health Connect sleep data.
 Calculates total time spent in bed, asleep, or awake.
 """
 
-from typing import Optional, Literal, Union, Dict
+from typing import Dict, Literal, Optional, Union
 
 import pandas as pd
 

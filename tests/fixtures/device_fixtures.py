@@ -19,8 +19,6 @@ Sensor Data Schema (for data quality):
     - Additional sensor-specific fields
 """
 
-from typing import List, Dict, Any
-
 import pandas as pd
 
 # Constants

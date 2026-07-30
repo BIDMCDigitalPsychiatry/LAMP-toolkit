@@ -5,7 +5,7 @@ Calculates the longest period of device inactivity based on
 accelerometer jerk and screen state.
 """
 
-from typing import Optional, List, Tuple, Union, Dict
+from typing import Dict, List, Optional, Tuple, Union
 
 import numpy as np
 import pandas as pd

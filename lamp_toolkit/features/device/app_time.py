@@ -4,12 +4,11 @@ App usage time calculation.
 Calculates total time spent using apps by category.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_device_usage
-
 
 # Category mapping from friendly names to SensorKit category identifiers
 CATEGORY_MAP = {

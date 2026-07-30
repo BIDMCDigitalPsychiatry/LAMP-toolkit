@@ -23,7 +23,7 @@ os.environ.setdefault("LAMP_SECRET_KEY", "parity")
 os.environ.setdefault("LAMP_SERVER_ADDRESS", "localhost.invalid")
 
 from parity import compare as C  # noqa: E402
-from parity.features import REGISTRY, MS_IN_DAY, resolve  # noqa: E402
+from parity.features import MS_IN_DAY, REGISTRY, resolve  # noqa: E402
 
 HERE = Path(__file__).parent
 
@@ -61,6 +61,7 @@ def main(argv=None):
 
     # Import cortex FIRST (its import connects), then install the mock over it.
     import cortex  # noqa: F401
+
     from parity.mock_lamp import install
 
     store, recorder = install(args.data)

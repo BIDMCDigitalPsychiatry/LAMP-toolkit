@@ -4,7 +4,7 @@ Screen duration calculation from device_state data.
 Calculates total time the screen was active (on and in use).
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

@@ -5,31 +5,25 @@ These tests use fixtures with known expected values to verify
 the correctness of location feature implementations.
 """
 
-import math
-
 import pandas as pd
 import pytest
 
-from tests.fixtures.location_fixtures import (
-    create_one_day_pattern,
-    create_stationary_day,
-    create_multi_location_day,
-    EXPECTED_ONE_DAY,
-    EXPECTED_STATIONARY,
-    EXPECTED_MULTI_LOCATION,
-    MS_IN_HOUR,
-    HOME_LAT,
-    HOME_LON,
-    WORK_LAT,
-    WORK_LON,
-)
-
-from lamp_toolkit.features.location.trips import trips
-from lamp_toolkit.features.location.significant_locations import significant_locations
-from lamp_toolkit.features.location.hometime import hometime
 from lamp_toolkit.features.location.entropy import entropy
+from lamp_toolkit.features.location.hometime import hometime
+from lamp_toolkit.features.location.significant_locations import significant_locations
 from lamp_toolkit.features.location.trip_distance import trip_distance
 from lamp_toolkit.features.location.trip_duration import trip_duration
+from lamp_toolkit.features.location.trips import trips
+from tests.fixtures.location_fixtures import (
+    EXPECTED_MULTI_LOCATION,
+    EXPECTED_ONE_DAY,
+    EXPECTED_STATIONARY,
+    HOME_LAT,
+    HOME_LON,
+    create_multi_location_day,
+    create_one_day_pattern,
+    create_stationary_day,
+)
 
 
 class TestTrips:
@@ -239,7 +233,6 @@ class TestTripDistance:
     def test_one_day_total_distance(self):
         """Test total trip distance for typical day."""
         gps_data = create_one_day_pattern()
-        trips_data = trips(data=gps_data)
         result = trip_distance(data=gps_data)
 
         expected = EXPECTED_ONE_DAY["total_trip_distance_km"]
@@ -249,7 +242,6 @@ class TestTripDistance:
     def test_stationary_no_distance(self):
         """Test that stationary day has no trip distance."""
         gps_data = create_stationary_day()
-        trips_data = trips(data=gps_data)
         result = trip_distance(data=gps_data)
 
         assert result is None or result == 0
@@ -266,7 +258,6 @@ class TestTripDuration:
     def test_one_day_total_duration(self):
         """Test total trip duration for typical day."""
         gps_data = create_one_day_pattern()
-        trips_data = trips(data=gps_data)
         result = trip_duration(data=gps_data)
 
         # Expected: 2 trips of 15 minutes each = 30 minutes
@@ -277,7 +268,6 @@ class TestTripDuration:
     def test_stationary_no_duration(self):
         """Test that stationary day has no trip duration."""
         gps_data = create_stationary_day()
-        trips_data = trips(data=gps_data)
         result = trip_duration(data=gps_data)
 
         assert result is None or result == 0

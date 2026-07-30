@@ -6,24 +6,22 @@ the correctness of communication feature implementations.
 """
 
 import pandas as pd
-import pytest
 
-from tests.fixtures.communication_fixtures import (
-    create_typical_day_calls,
-    create_no_calls,
-    create_incoming_only_calls,
-    create_typical_day_messages,
-    create_no_messages,
-    EXPECTED_TYPICAL_CALLS,
-    EXPECTED_INCOMING_ONLY,
-    EXPECTED_TYPICAL_MESSAGES,
-)
-
-from lamp_toolkit.features.communication.call_number import call_number
-from lamp_toolkit.features.communication.call_duration import call_duration
 from lamp_toolkit.features.communication.call_degree import call_degree
-from lamp_toolkit.features.communication.text_number import text_number
+from lamp_toolkit.features.communication.call_duration import call_duration
+from lamp_toolkit.features.communication.call_number import call_number
 from lamp_toolkit.features.communication.text_degree import text_degree
+from lamp_toolkit.features.communication.text_number import text_number
+from tests.fixtures.communication_fixtures import (
+    EXPECTED_INCOMING_ONLY,
+    EXPECTED_TYPICAL_CALLS,
+    EXPECTED_TYPICAL_MESSAGES,
+    create_incoming_only_calls,
+    create_no_calls,
+    create_no_messages,
+    create_typical_day_calls,
+    create_typical_day_messages,
+)
 
 
 class TestCallNumber:

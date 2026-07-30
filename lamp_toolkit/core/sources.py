@@ -6,7 +6,7 @@ Handles normalization of data source identifiers from various providers
 """
 
 import re
-from typing import Optional, Dict, List
+from typing import Dict, List, Optional
 
 # Known short source names (already normalized, pass through as-is)
 KNOWN_SHORT_SOURCES = {

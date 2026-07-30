@@ -8,25 +8,24 @@ the correctness of survey scoring and game metrics.
 import pandas as pd
 import pytest
 
-from tests.fixtures.activities_fixtures import (
-    create_phq9_responses,
-    create_gad7_responses,
-    create_no_survey_responses,
-    create_jewels_a_game,
-    create_spatial_span_game,
-    create_no_game_data,
-    PHQ9_SCORING_DICT,
-    GAD7_SCORING_DICT,
-    EXPECTED_PHQ9,
-    EXPECTED_GAD7,
-    EXPECTED_JEWELS_A,
-    EXPECTED_SPATIAL_SPAN,
-)
-
+from lamp_toolkit.features.activities.games.game_results import game_results
+from lamp_toolkit.features.activities.games.game_scores import game_level_scores
 from lamp_toolkit.features.activities.surveys.scoring import survey_score
 from lamp_toolkit.features.activities.surveys.survey_results import survey_results
-from lamp_toolkit.features.activities.games.game_scores import game_level_scores
-from lamp_toolkit.features.activities.games.game_results import game_results
+from tests.fixtures.activities_fixtures import (
+    EXPECTED_GAD7,
+    EXPECTED_JEWELS_A,
+    EXPECTED_PHQ9,
+    EXPECTED_SPATIAL_SPAN,
+    GAD7_SCORING_DICT,
+    PHQ9_SCORING_DICT,
+    create_gad7_responses,
+    create_jewels_a_game,
+    create_no_game_data,
+    create_no_survey_responses,
+    create_phq9_responses,
+    create_spatial_span_game,
+)
 
 
 class TestSurveyScoring:

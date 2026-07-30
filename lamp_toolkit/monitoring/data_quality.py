@@ -9,8 +9,9 @@ Functions accept either:
 - A DataFrame - uses data directly
 """
 
+from typing import Dict, Optional, Union
+
 import pandas as pd
-from typing import Optional, Dict, Union
 
 try:
     import LAMP
@@ -19,7 +20,8 @@ try:
 except ImportError:
     LAMP_AVAILABLE = False
 
-from lamp_toolkit.core import now as now_epoch, MS_IN_DAY
+from lamp_toolkit.core import MS_IN_DAY
+from lamp_toolkit.core import now as now_epoch
 
 
 def _resolve_gps_data(

@@ -4,7 +4,7 @@ Survey scoring functionality.
 Provides generic survey scoring using customizable scoring dictionaries.
 """
 
-from typing import Dict, Any, Optional
+from typing import Any, Dict, Optional
 
 import pandas as pd
 

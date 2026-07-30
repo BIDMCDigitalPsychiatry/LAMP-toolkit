@@ -25,8 +25,6 @@ A participant's typical day:
 - 8 outgoing texts to 4 unique contacts
 """
 
-from typing import List, Dict, Any
-
 import pandas as pd
 
 # Constants

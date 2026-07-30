@@ -5,7 +5,7 @@ Calculates time spent at the most-visited location (typically home),
 defined as the rank-0 significant location.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

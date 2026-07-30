@@ -6,10 +6,10 @@ Modules:
 """
 
 from lamp_toolkit.media.audio import (
-    extract_audio_files,
-    extract_audio_metadata,
     batch_extract_audio,
     count_audio_files,
+    extract_audio_files,
+    extract_audio_metadata,
     is_audio_activity,
 )
 

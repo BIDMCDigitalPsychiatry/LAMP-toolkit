@@ -5,8 +5,9 @@ Provides functions for calculating advanced game performance metrics,
 trend analysis, and aggregation utilities.
 """
 
+from typing import Dict, List, Optional
+
 import pandas as pd
-from typing import List, Optional, Dict
 
 from lamp_toolkit.core import MS_IN_DAY
 

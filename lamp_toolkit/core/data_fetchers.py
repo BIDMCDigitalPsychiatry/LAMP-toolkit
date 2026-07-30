@@ -7,8 +7,7 @@ Used internally by feature functions.
 
 import logging
 import time
-from functools import wraps
-from typing import Optional, Callable, TypeVar, Any
+from typing import Callable, Optional, TypeVar
 
 import pandas as pd
 

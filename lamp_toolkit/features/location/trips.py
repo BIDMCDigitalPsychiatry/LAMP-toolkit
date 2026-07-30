@@ -5,13 +5,12 @@ Detects bouts of movement based on speed thresholds, returning
 trip start/end times, distance, and duration.
 """
 
-from typing import Optional, Union, Dict, List
+from typing import Dict, Optional, Union
 
 import numpy as np
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_gps
-
 
 # Speed threshold in km/h - below this is considered stationary
 SPEED_THRESHOLD_KMH = 10.0

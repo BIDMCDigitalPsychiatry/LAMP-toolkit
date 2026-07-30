@@ -8,15 +8,15 @@ Features:
 - heart_rate: Heart rate aggregates (mean, min, max, std, median, resting, HRV)
 """
 
-from lamp_toolkit.features.health.step_count import step_count
-from lamp_toolkit.features.health.sleep_duration import sleep_duration
 from lamp_toolkit.features.health.battery_level import battery_level
 from lamp_toolkit.features.health.heart_rate import (
     heart_rate,
+    hrv_rmssd,
     mean_hr,
     resting_hr,
-    hrv_rmssd,
 )
+from lamp_toolkit.features.health.sleep_duration import sleep_duration
+from lamp_toolkit.features.health.step_count import step_count
 
 __all__ = [
     "step_count",

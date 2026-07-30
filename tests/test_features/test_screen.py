@@ -6,28 +6,25 @@ the correctness of screen feature implementations.
 """
 
 import pandas as pd
-import pytest
-
-from tests.fixtures.screen_fixtures import (
-    create_typical_day_screen,
-    create_no_screen_activity,
-    create_continuous_usage,
-    create_rapid_events,
-    create_typical_device_usage,
-    create_no_device_usage,
-    EXPECTED_TYPICAL_DAY,
-    EXPECTED_NO_ACTIVITY,
-    EXPECTED_CONTINUOUS,
-    EXPECTED_DEVICE_USAGE,
-    MS_IN_MINUTE,
-    MS_IN_HOUR,
-)
 
 from lamp_toolkit.features.screen.screen_active import screen_active
 from lamp_toolkit.features.screen.screen_duration import screen_duration
-from lamp_toolkit.features.screen.screen_unlocks import screen_unlocks
 from lamp_toolkit.features.screen.screen_unlock_duration import screen_unlock_duration
+from lamp_toolkit.features.screen.screen_unlocks import screen_unlocks
 from lamp_toolkit.features.screen.screen_wakes import screen_wakes
+from tests.fixtures.screen_fixtures import (
+    EXPECTED_CONTINUOUS,
+    EXPECTED_DEVICE_USAGE,
+    EXPECTED_NO_ACTIVITY,
+    EXPECTED_TYPICAL_DAY,
+    MS_IN_MINUTE,
+    create_continuous_usage,
+    create_no_device_usage,
+    create_no_screen_activity,
+    create_rapid_events,
+    create_typical_day_screen,
+    create_typical_device_usage,
+)
 
 
 class TestScreenActive:

@@ -4,12 +4,11 @@ Screen unlock counting from device_state data.
 Counts the number of times the screen was unlocked.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_device_state
-
 
 # Device state values
 UNLOCKED = 3

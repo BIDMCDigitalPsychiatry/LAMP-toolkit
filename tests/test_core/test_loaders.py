@@ -1,12 +1,11 @@
 """Tests for data loaders."""
 
 import pandas as pd
-import pytest
 
 from lamp_toolkit.core.loaders import (
-    DataLoader,
-    DataFrameLoader,
     CSVLoader,
+    DataFrameLoader,
+    DataLoader,
 )
 
 

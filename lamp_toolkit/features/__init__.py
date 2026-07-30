@@ -17,23 +17,23 @@ Registry:
 """
 
 from lamp_toolkit.features import (
-    location,
-    screen,
-    communication,
-    health,
-    motion,
-    device,
     activities,
+    communication,
+    device,
+    health,
+    location,
+    motion,
+    screen,
 )
 from lamp_toolkit.features.registry import (
-    register_feature,
-    get_feature,
-    list_features,
-    list_categories,
-    get_features_by_data_source,
-    feature_summary,
     FEATURE_REGISTRY,
     FeatureMetadata,
+    feature_summary,
+    get_feature,
+    get_features_by_data_source,
+    list_categories,
+    list_features,
+    register_feature,
 )
 
 __all__ = [

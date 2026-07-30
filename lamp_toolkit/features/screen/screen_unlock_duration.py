@@ -4,7 +4,7 @@ Screen unlock duration calculation.
 Calculates total time the screen was unlocked from device usage data.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

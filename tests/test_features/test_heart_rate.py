@@ -8,33 +8,31 @@ mean, min, max, std, median, resting HR, and HRV RMSSD.
 
 import math
 
-import numpy as np
 import pandas as pd
 import pytest
 
-from tests.fixtures.heart_rate_fixtures import (
-    create_simple_heart_rate,
-    create_constant_heart_rate,
-    create_alternating_heart_rate,
-    create_two_day_heart_rate,
-    create_resting_heart_rate_data,
-    create_single_value_heart_rate,
-    create_empty_heart_rate,
-    create_heart_rate_with_nan,
-    EXPECTED_SIMPLE_HR,
-    EXPECTED_CONSTANT_HR,
-    EXPECTED_ALTERNATING_HR,
-    EXPECTED_TWO_DAY_HR,
-    EXPECTED_RESTING_HR,
-    EXPECTED_NAN_HR,
-    TIME_CONSTANTS,
-)
-
 from lamp_toolkit.features.health.heart_rate import (
     heart_rate,
+    hrv_rmssd,
     mean_hr,
     resting_hr,
-    hrv_rmssd,
+)
+from tests.fixtures.heart_rate_fixtures import (
+    EXPECTED_ALTERNATING_HR,
+    EXPECTED_CONSTANT_HR,
+    EXPECTED_NAN_HR,
+    EXPECTED_RESTING_HR,
+    EXPECTED_SIMPLE_HR,
+    EXPECTED_TWO_DAY_HR,
+    TIME_CONSTANTS,
+    create_alternating_heart_rate,
+    create_constant_heart_rate,
+    create_empty_heart_rate,
+    create_heart_rate_with_nan,
+    create_resting_heart_rate_data,
+    create_simple_heart_rate,
+    create_single_value_heart_rate,
+    create_two_day_heart_rate,
 )
 
 

@@ -9,9 +9,9 @@ Modules:
 """
 
 from lamp_toolkit.workflows.data_quality_report import (
-    run_dq_report,
-    quick_dq_check,
     generate_dq_summary_table,
+    quick_dq_check,
+    run_dq_report,
 )
 
 __all__ = [

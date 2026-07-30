@@ -4,7 +4,7 @@ Call degree (unique contacts) calculation from telephony data.
 Counts the number of unique contacts called, with optional filtering by direction.
 """
 
-from typing import Optional, Literal, Union, Dict
+from typing import Dict, Literal, Optional, Union
 
 import pandas as pd
 

@@ -5,12 +5,12 @@ Computes daily heart rate statistics including mean, min, max,
 resting heart rate, and approximated HRV.
 """
 
-from typing import Optional, Union, Dict, Literal
+from typing import Dict, Literal, Optional, Union
+
 import numpy as np
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_heart_rate as _fetch_heart_rate
-
 
 FeatureType = Literal["mean", "min", "max", "std", "median", "resting", "hrv_rmssd"]
 

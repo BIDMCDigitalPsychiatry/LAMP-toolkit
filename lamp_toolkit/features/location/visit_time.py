@@ -4,7 +4,7 @@ Visit time calculation.
 Calculates time spent at different location categories.
 """
 
-from typing import Optional, Literal, Union, Dict
+from typing import Dict, Literal, Optional, Union
 
 import pandas as pd
 

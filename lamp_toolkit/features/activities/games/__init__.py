@@ -11,15 +11,15 @@ Supported games:
 - Pop the Bubbles
 """
 
-from lamp_toolkit.features.activities.games.game_scores import game_level_scores
-from lamp_toolkit.features.activities.games.game_results import game_results
 from lamp_toolkit.features.activities.games.game_performance import (
-    detect_game_type,
-    calculate_game_performance_metrics,
     aggregate_game_scores_by_date,
-    extract_game_scores_wide,
+    calculate_game_performance_metrics,
     count_game_completions,
+    detect_game_type,
+    extract_game_scores_wide,
 )
+from lamp_toolkit.features.activities.games.game_results import game_results
+from lamp_toolkit.features.activities.games.game_scores import game_level_scores
 
 __all__ = [
     "game_level_scores",

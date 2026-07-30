@@ -4,7 +4,7 @@ Accelerometer jerk calculation.
 Jerk is the rate of change of acceleration with respect to time (m/s^3).
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import numpy as np
 import pandas as pd

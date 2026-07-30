@@ -8,38 +8,35 @@ Modules:
 - messaging: Message metrics
 """
 
-from lamp_toolkit.analytics.user_agent import (
-    parse_mindlamp_user_agent,
-    extract_platform,
-    is_mobile_device,
-    is_mobile_dashboard_access,
-    extract_mindlamp_version_number,
-    compare_versions,
-    parse_user_agents_dataframe,
-)
-
 from lamp_toolkit.analytics.login_analysis import (
-    extract_login_events,
-    aggregate_logins_by_device,
     aggregate_logins_by_date,
-    get_most_common_device,
+    aggregate_logins_by_device,
     calculate_login_frequency_stats,
+    extract_login_events,
+    get_most_common_device,
 )
-
+from lamp_toolkit.analytics.messaging import (
+    analyze_messaging_patterns,
+    get_message_timeline,
+    get_messaging_summary,
+)
 from lamp_toolkit.analytics.page_tracking import (
+    aggregate_page_opens_by_date,
+    aggregate_page_opens_by_type,
+    calculate_page_engagement_ratio,
+    calculate_time_per_page,
     categorize_page_type,
     extract_page_open_events,
-    aggregate_page_opens_by_type,
-    aggregate_page_opens_by_date,
-    calculate_time_per_page,
     get_most_viewed_pages,
-    calculate_page_engagement_ratio,
 )
-
-from lamp_toolkit.analytics.messaging import (
-    get_messaging_summary,
-    get_message_timeline,
-    analyze_messaging_patterns,
+from lamp_toolkit.analytics.user_agent import (
+    compare_versions,
+    extract_mindlamp_version_number,
+    extract_platform,
+    is_mobile_dashboard_access,
+    is_mobile_device,
+    parse_mindlamp_user_agent,
+    parse_user_agents_dataframe,
 )
 
 __all__ = [

@@ -6,9 +6,9 @@ Useful for detecting data quality issues or participant location changes.
 """
 
 import math
-import pandas as pd
-from typing import List, Dict, Optional
+from typing import Dict, Optional
 
+import pandas as pd
 
 # Pre-defined geographic boundaries
 BOUNDARIES = {

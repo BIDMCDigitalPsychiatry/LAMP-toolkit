@@ -4,8 +4,8 @@ Battery level calculation from device state data.
 Calculates mean battery level over a time period.
 """
 
-from typing import Optional, Union, Dict
 import statistics
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

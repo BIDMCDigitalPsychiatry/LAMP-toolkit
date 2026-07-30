@@ -1,8 +1,5 @@
 """Tests for survey response extraction (dedup + flatten pipeline)."""
 
-import pandas as pd
-import pytest
-
 from lamp_toolkit.features.activities.surveys import (
     deduplicate_survey_events,
     extract_survey_responses,

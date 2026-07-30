@@ -5,8 +5,9 @@ Extract and analyze participant-admin messaging data from the mindLAMP
 messaging system.
 """
 
+from typing import Dict, List, Optional
+
 import pandas as pd
-from typing import List, Optional, Dict
 
 from lamp_toolkit.core import ms_to_datetime
 

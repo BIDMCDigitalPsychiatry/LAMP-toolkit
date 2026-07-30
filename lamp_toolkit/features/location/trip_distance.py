@@ -4,7 +4,7 @@ Trip distance calculation.
 Calculates total distance traveled from trip data.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

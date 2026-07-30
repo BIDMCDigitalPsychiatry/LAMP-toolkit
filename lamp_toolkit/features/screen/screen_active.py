@@ -5,12 +5,11 @@ Detects periods when the screen is actively being used (on and unlocked),
 returning bout start/end times and durations.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_device_state
-
 
 # Device state values
 SCREEN_ON = 0

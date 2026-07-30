@@ -9,11 +9,11 @@ Features:
 - text_degree: Unique contacts texted
 """
 
-from lamp_toolkit.features.communication.call_number import call_number
-from lamp_toolkit.features.communication.call_duration import call_duration
 from lamp_toolkit.features.communication.call_degree import call_degree
-from lamp_toolkit.features.communication.text_number import text_number
+from lamp_toolkit.features.communication.call_duration import call_duration
+from lamp_toolkit.features.communication.call_number import call_number
 from lamp_toolkit.features.communication.text_degree import text_degree
+from lamp_toolkit.features.communication.text_number import text_number
 
 __all__ = [
     "call_number",

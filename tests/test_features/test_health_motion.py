@@ -5,33 +5,30 @@ These tests use fixtures with known expected values to verify
 the correctness of health and motion feature implementations.
 """
 
-import math
-
 import pandas as pd
 import pytest
 
-from tests.fixtures.health_motion_fixtures import (
-    create_typical_day_steps,
-    create_no_steps,
-    create_typical_night_sleep,
-    create_no_sleep,
-    create_typical_day_battery,
-    create_no_battery,
-    create_simple_accelerometer,
-    create_varied_accelerometer,
-    create_no_accelerometer,
-    create_large_gap_accelerometer,
-    EXPECTED_TYPICAL_STEPS,
-    EXPECTED_TYPICAL_SLEEP,
-    EXPECTED_TYPICAL_BATTERY,
-    EXPECTED_SIMPLE_JERK,
-    EXPECTED_VARIED_JERK,
-)
-
-from lamp_toolkit.features.health.step_count import step_count
-from lamp_toolkit.features.health.sleep_duration import sleep_duration
 from lamp_toolkit.features.health.battery_level import battery_level
+from lamp_toolkit.features.health.sleep_duration import sleep_duration
+from lamp_toolkit.features.health.step_count import step_count
 from lamp_toolkit.features.motion.acc_jerk import acc_jerk
+from tests.fixtures.health_motion_fixtures import (
+    EXPECTED_SIMPLE_JERK,
+    EXPECTED_TYPICAL_BATTERY,
+    EXPECTED_TYPICAL_SLEEP,
+    EXPECTED_TYPICAL_STEPS,
+    EXPECTED_VARIED_JERK,
+    create_large_gap_accelerometer,
+    create_no_accelerometer,
+    create_no_battery,
+    create_no_sleep,
+    create_no_steps,
+    create_simple_accelerometer,
+    create_typical_day_battery,
+    create_typical_day_steps,
+    create_typical_night_sleep,
+    create_varied_accelerometer,
+)
 
 
 class TestStepCount:

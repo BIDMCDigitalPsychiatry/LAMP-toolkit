@@ -5,13 +5,10 @@ Provides functions to transform raw toolkit output into clean,
 human-readable formats organized by category.
 """
 
-import os
-import re
-from typing import Dict, List, Optional, Union
 from pathlib import Path
+from typing import Dict, List, Optional
 
 import pandas as pd
-
 
 # Feature category mappings
 FEATURE_CATEGORIES = {

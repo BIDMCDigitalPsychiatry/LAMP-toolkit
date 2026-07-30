@@ -11,7 +11,6 @@ These dictionaries can be used with the survey_score() function.
 
 from typing import Dict, List, Optional
 
-
 # ============================================================================
 # PHQ-9 (Patient Health Questionnaire - Depression)
 # ============================================================================

@@ -4,7 +4,7 @@ Screen wakes calculation.
 Counts the number of times the screen was woken up.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

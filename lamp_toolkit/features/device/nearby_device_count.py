@@ -4,7 +4,7 @@ Nearby device count calculation.
 Counts unique Bluetooth devices detected nearby.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import numpy as np
 import pandas as pd

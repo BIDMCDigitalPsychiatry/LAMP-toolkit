@@ -4,11 +4,10 @@ Cognitive game scoring functionality.
 Provides scoring for LAMP cognitive assessment games.
 """
 
-from typing import List, Dict, Any, Literal
+from typing import Any, Dict, List
 
 import numpy as np
 import pandas as pd
-
 
 # List of supported games
 SUPPORTED_GAMES = [

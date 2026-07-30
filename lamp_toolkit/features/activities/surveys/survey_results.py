@@ -4,7 +4,7 @@ Survey results aggregation.
 Provides average scores for survey categories or questions.
 """
 
-from typing import Optional, List, Dict, Any
+from typing import Any, Dict, List, Optional
 
 import pandas as pd
 

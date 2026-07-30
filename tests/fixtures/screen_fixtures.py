@@ -27,7 +27,7 @@ Expected Results:
 - Total screen_duration: 5+5+30+60 = 100 minutes = 6,000,000 ms
 """
 
-from typing import List, Dict, Any
+from typing import Any, Dict
 
 import pandas as pd
 

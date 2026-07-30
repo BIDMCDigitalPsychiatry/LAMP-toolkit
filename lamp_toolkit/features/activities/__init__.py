@@ -6,6 +6,6 @@ Submodules:
 - games: Cognitive game metrics
 """
 
-from lamp_toolkit.features.activities import surveys, games
+from lamp_toolkit.features.activities import games, surveys
 
 __all__ = ["surveys", "games"]

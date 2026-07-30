@@ -7,8 +7,8 @@ data collected through the LAMP (Learn, Assess, Manage, Prevent) Platform.
 
 __version__ = "0.1.0"
 
-from lamp_toolkit.run import run, run_granular, list_features
 from lamp_toolkit.export import beautify, export_report
+from lamp_toolkit.run import list_features, run, run_granular
 
 __all__ = [
     "run",

@@ -178,8 +178,9 @@ def fetch_survey_responses(
     pd.DataFrame
         One row per question response; see ``flatten_survey_events``.
     """
-    from lamp_toolkit.core.data_fetchers import _check_lamp_available, _retry_with_backoff
     import LAMP  # guarded by _check_lamp_available below
+
+    from lamp_toolkit.core.data_fetchers import _check_lamp_available, _retry_with_backoff
 
     _check_lamp_available()
 

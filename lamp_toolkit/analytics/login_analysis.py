@@ -5,14 +5,16 @@ Extracts and aggregates login events from lamp.analytics sensor,
 including device type analysis and login frequency calculations.
 """
 
+from typing import Dict, Optional
+
 import pandas as pd
-from typing import List, Optional, Dict
 
 from lamp_toolkit.analytics.user_agent import (
-    parse_user_agents_dataframe,
     is_mobile_dashboard_access,
+    parse_user_agents_dataframe,
 )
-from lamp_toolkit.core import now as now_epoch, MS_IN_DAY
+from lamp_toolkit.core import MS_IN_DAY
+from lamp_toolkit.core import now as now_epoch
 
 
 def extract_login_events(

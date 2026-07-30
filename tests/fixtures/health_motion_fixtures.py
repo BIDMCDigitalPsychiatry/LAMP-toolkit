@@ -22,7 +22,6 @@ Accelerometer Data Schema:
     - x, y, z: Acceleration components (m/s^2)
 """
 
-from typing import List, Dict, Any
 import math
 
 import pandas as pd

@@ -12,55 +12,55 @@ from typing import Any, Dict, List, Optional, Union
 
 import pandas as pd
 
-from lamp_toolkit.core.loaders import generate_ids
-from lamp_toolkit.core.time_utils import MS_IN_DAY
-from lamp_toolkit.core.sources import normalize_source, has_multiple_sources
 from lamp_toolkit.core.data_fetchers import (
-    fetch_gps,
+    fetch_accelerometer,
     fetch_device_state,
     fetch_device_usage,
-    fetch_telephony,
-    fetch_steps,
-    fetch_accelerometer,
-    fetch_sleep,
+    fetch_gps,
     fetch_heart_rate,
-    fetch_nearby_devices,
     fetch_messages,
+    fetch_nearby_devices,
+    fetch_sleep,
+    fetch_steps,
+    fetch_telephony,
+)
+from lamp_toolkit.core.loaders import generate_ids
+from lamp_toolkit.core.sources import normalize_source
+from lamp_toolkit.core.time_utils import MS_IN_DAY
+from lamp_toolkit.features.communication import (
+    call_degree,
+    call_duration,
+    call_number,
+    text_degree,
+    text_number,
+)
+from lamp_toolkit.features.device import (
+    nearby_device_count,
+)
+from lamp_toolkit.features.health import (
+    battery_level,
+    heart_rate,
+    sleep_duration,
+    step_count,
 )
 
 # Import all feature functions
 from lamp_toolkit.features.location import (
-    hometime,
     entropy,
-    trips,
+    hometime,
     significant_locations,
     trip_distance,
     trip_duration,
-)
-from lamp_toolkit.features.screen import (
-    screen_duration,
-    screen_unlocks,
-    screen_wakes,
-    screen_active,
-    inactive_duration,
-    screen_unlock_duration,
-)
-from lamp_toolkit.features.communication import (
-    call_number,
-    call_duration,
-    call_degree,
-    text_number,
-    text_degree,
-)
-from lamp_toolkit.features.health import (
-    step_count,
-    sleep_duration,
-    battery_level,
-    heart_rate,
+    trips,
 )
 from lamp_toolkit.features.motion import acc_jerk
-from lamp_toolkit.features.device import (
-    nearby_device_count,
+from lamp_toolkit.features.screen import (
+    inactive_duration,
+    screen_active,
+    screen_duration,
+    screen_unlock_duration,
+    screen_unlocks,
+    screen_wakes,
 )
 
 # Configure logging

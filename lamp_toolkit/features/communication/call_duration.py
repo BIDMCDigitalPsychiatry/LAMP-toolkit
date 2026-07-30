@@ -4,7 +4,7 @@ Call duration calculation from telephony data.
 Calculates total time spent on phone calls, with optional filtering by direction and source.
 """
 
-from typing import Optional, Literal, Union, Dict
+from typing import Dict, Literal, Optional, Union
 
 import pandas as pd
 

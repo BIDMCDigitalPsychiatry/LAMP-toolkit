@@ -5,13 +5,11 @@ Clusters GPS points to identify significant locations where the
 participant spends time, ranked by total duration.
 """
 
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
-import numpy as np
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_gps
-
 
 # Default clustering parameters
 DEFAULT_COORDINATE_PRECISION = 3  # Decimal places for rounding coordinates

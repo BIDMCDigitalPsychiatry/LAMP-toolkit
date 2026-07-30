@@ -6,7 +6,7 @@ mobility diversity. Higher entropy = more varied location patterns.
 """
 
 import math
-from typing import Optional, Union, Dict
+from typing import Dict, Optional, Union
 
 import pandas as pd
 

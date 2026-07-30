@@ -10,12 +10,12 @@ Features:
 - inactive_duration: Device inactive time
 """
 
+from lamp_toolkit.features.screen.inactive_duration import inactive_duration
 from lamp_toolkit.features.screen.screen_active import screen_active
 from lamp_toolkit.features.screen.screen_duration import screen_duration
-from lamp_toolkit.features.screen.screen_unlocks import screen_unlocks
 from lamp_toolkit.features.screen.screen_unlock_duration import screen_unlock_duration
+from lamp_toolkit.features.screen.screen_unlocks import screen_unlocks
 from lamp_toolkit.features.screen.screen_wakes import screen_wakes
-from lamp_toolkit.features.screen.inactive_duration import inactive_duration
 
 __all__ = [
     "screen_active",

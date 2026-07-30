@@ -6,8 +6,8 @@ descriptions, units, data sources, and research citations.
 """
 
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Optional, Any
 from functools import wraps
+from typing import Any, Callable, Dict, List, Optional
 
 
 @dataclass

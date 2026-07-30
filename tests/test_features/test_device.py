@@ -8,24 +8,23 @@ the correctness of device feature implementations.
 import pandas as pd
 import pytest
 
-from tests.fixtures.device_fixtures import (
-    create_typical_nearby_devices,
-    create_no_nearby_devices,
-    create_typical_device_usage,
-    create_no_device_usage,
-    create_regular_sensor_data,
-    create_sparse_sensor_data,
-    create_no_sensor_data,
-    EXPECTED_NEARBY_DEVICES,
-    EXPECTED_DEVICE_USAGE,
-    EXPECTED_DATA_QUALITY,
-    BASE_TIMESTAMP,
-    MS_IN_HOUR,
-)
-
-from lamp_toolkit.features.device.nearby_device_count import nearby_device_count
 from lamp_toolkit.features.device.app_time import app_time
 from lamp_toolkit.features.device.data_quality import data_quality
+from lamp_toolkit.features.device.nearby_device_count import nearby_device_count
+from tests.fixtures.device_fixtures import (
+    BASE_TIMESTAMP,
+    EXPECTED_DATA_QUALITY,
+    EXPECTED_DEVICE_USAGE,
+    EXPECTED_NEARBY_DEVICES,
+    MS_IN_HOUR,
+    create_no_device_usage,
+    create_no_nearby_devices,
+    create_no_sensor_data,
+    create_regular_sensor_data,
+    create_sparse_sensor_data,
+    create_typical_device_usage,
+    create_typical_nearby_devices,
+)
 
 
 class TestNearbyDeviceCount:

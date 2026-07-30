@@ -4,11 +4,11 @@ Audio file extraction from mindLAMP activity events.
 Extracts and saves audio recordings from audio/voice recording activities.
 """
 
-import os
 import base64
+import os
+from typing import Dict, List
+
 import pandas as pd
-from typing import List, Optional, Dict
-from pathlib import Path
 
 
 def extract_audio_files(
