@@ -1,0 +1,1691 @@
+[
+ {
+  "timestamp": 1700006400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700007000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700007600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700008200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700008800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700009400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700010000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700010600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700011200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700011800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700012400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700013000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700013600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700014200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700014800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700015400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700016000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700016600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700017200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700017800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700018400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700019000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700019600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700020200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700020800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700021400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700022000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700022600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700023200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700023800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700024400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700025000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700025600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700026200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700026800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700027400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700028000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700028300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.37266872848823,
+   "longitude": -71.0385717991928,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700028600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.38722754923795,
+   "longitude": -71.02012319528185,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700028900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700028900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700029500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700030100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700030700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700031300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700031900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700032500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700033100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700033700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700034300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700034900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700035500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700036100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700036700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700037300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700037900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700038500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700039100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700039700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700040300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700040900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700041500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700042100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700042700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700043300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700043900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700044500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700045100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700045700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700046300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700046900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700047500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700048100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700048700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700049300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700049900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700050500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700051100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700051700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700052300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700052900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700053500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700054100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700054700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700055300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700055900000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700056500000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700057100000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700057700000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.4,
+   "longitude": -71.0,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700058000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.387612068543774,
+   "longitude": -71.01873767835922,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700058300000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.37251310273546,
+   "longitude": -71.04009692267634,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700058600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700058600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 15.0
+  }
+ },
+ {
+  "timestamp": 1700059200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700059800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700060400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700061000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700061600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700062200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700062800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700063400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700064000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700064600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700065200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700065800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700066400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700067000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700067600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700068200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700068800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700069400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700070000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700070600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700071200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700071800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700072400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700073000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700073600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700074200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700074800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700075400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700076000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700076600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700077200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700077800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700078400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700079000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700079600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700080200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700080800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700081400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700082000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700082600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700083200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700083800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700084400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700085000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700085600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700086200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700086800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700087400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700088000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700088600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700089200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700089800000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700090400000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700091000000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700091600000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700092200000,
+  "sensor": "lamp.gps",
+  "data": {
+   "latitude": 42.3601,
+   "longitude": -71.0589,
+   "accuracy": 10.0
+  }
+ },
+ {
+  "timestamp": 1700028000000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 0
+  }
+ },
+ {
+  "timestamp": 1700028300000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 1
+  }
+ },
+ {
+  "timestamp": 1700029800000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 3
+  }
+ },
+ {
+  "timestamp": 1700030100000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 2
+  }
+ },
+ {
+  "timestamp": 1700042400000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 3
+  }
+ },
+ {
+  "timestamp": 1700044200000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 2
+  }
+ },
+ {
+  "timestamp": 1700064000000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 3
+  }
+ },
+ {
+  "timestamp": 1700067600000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "value": 2
+  }
+ },
+ {
+  "timestamp": 1700028000000,
+  "sensor": "com.apple.sensorkit.device_usage",
+  "data": {
+   "totalUnlockDuration": 1800000,
+   "totalScreenWakes": 5
+  }
+ },
+ {
+  "timestamp": 1700049600000,
+  "sensor": "com.apple.sensorkit.device_usage",
+  "data": {
+   "totalUnlockDuration": 2700000,
+   "totalScreenWakes": 8
+  }
+ },
+ {
+  "timestamp": 1700029800000,
+  "sensor": "lamp.telephony",
+  "data": {
+   "type": "incoming",
+   "duration": 300000,
+   "trace": "contact_A"
+  }
+ },
+ {
+  "timestamp": 1700031600000,
+  "sensor": "lamp.telephony",
+  "data": {
+   "type": "outgoing",
+   "duration": 180000,
+   "trace": "contact_B"
+  }
+ },
+ {
+  "timestamp": 1700042400000,
+  "sensor": "lamp.telephony",
+  "data": {
+   "type": "incoming",
+   "duration": 600000,
+   "trace": "contact_A"
+  }
+ },
+ {
+  "timestamp": 1700053200000,
+  "sensor": "lamp.telephony",
+  "data": {
+   "type": "incoming",
+   "duration": 120000,
+   "trace": "contact_C"
+  }
+ },
+ {
+  "timestamp": 1700064000000,
+  "sensor": "lamp.telephony",
+  "data": {
+   "type": "outgoing",
+   "duration": 900000,
+   "trace": "contact_D"
+  }
+ },
+ {
+  "timestamp": 1700028000000,
+  "sensor": "lamp.messages_usage",
+  "data": {
+   "totalIncomingMessages": 5,
+   "totalOutgoingMessages": 8,
+   "totalUniqueContacts": 3
+  }
+ },
+ {
+  "timestamp": 1700049600000,
+  "sensor": "lamp.messages_usage",
+  "data": {
+   "totalIncomingMessages": 10,
+   "totalOutgoingMessages": 12,
+   "totalUniqueContacts": 5
+  }
+ },
+ {
+  "timestamp": 1700035200000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 100
+  }
+ },
+ {
+  "timestamp": 1700038800000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 500
+  }
+ },
+ {
+  "timestamp": 1700049600000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 2000
+  }
+ },
+ {
+  "timestamp": 1700060400000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 4500
+  }
+ },
+ {
+  "timestamp": 1700071200000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 7000
+  }
+ },
+ {
+  "timestamp": 1700082000000,
+  "sensor": "lamp.steps",
+  "data": {
+   "value": 8500
+  }
+ },
+ {
+  "timestamp": 1700085600000,
+  "sensor": "lamp.sleep",
+  "data": {
+   "representation": "in_bed",
+   "duration": 28800000
+  }
+ },
+ {
+  "timestamp": 1700087400000,
+  "sensor": "lamp.sleep",
+  "data": {
+   "representation": "in_sleep",
+   "duration": 25200000
+  }
+ },
+ {
+  "timestamp": 1700100000000,
+  "sensor": "lamp.sleep",
+  "data": {
+   "representation": "in_awake",
+   "duration": 900000
+  }
+ },
+ {
+  "timestamp": 1700035200000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "battery_level": 100
+  }
+ },
+ {
+  "timestamp": 1700049600000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "battery_level": 80
+  }
+ },
+ {
+  "timestamp": 1700064000000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "battery_level": 55
+  }
+ },
+ {
+  "timestamp": 1700078400000,
+  "sensor": "lamp.device_state",
+  "data": {
+   "battery_level": 30
+  }
+ },
+ {
+  "timestamp": 1700006400000,
+  "sensor": "lamp.accelerometer",
+  "data": {
+   "x": 0.0,
+   "y": 0.0,
+   "z": 9.8
+  }
+ },
+ {
+  "timestamp": 1700006400200,
+  "sensor": "lamp.accelerometer",
+  "data": {
+   "x": 1.0,
+   "y": 0.0,
+   "z": 9.8
+  }
+ },
+ {
+  "timestamp": 1700006400400,
+  "sensor": "lamp.accelerometer",
+  "data": {
+   "x": 2.0,
+   "y": 0.0,
+   "z": 9.8
+  }
+ },
+ {
+  "timestamp": 1700006400600,
+  "sensor": "lamp.accelerometer",
+  "data": {
+   "x": 2.0,
+   "y": 1.0,
+   "z": 9.8
+  }
+ },
+ {
+  "timestamp": 1700028000000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "bluetooth",
+   "address": "device_A"
+  }
+ },
+ {
+  "timestamp": 1700028600000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "bluetooth",
+   "address": "device_B"
+  }
+ },
+ {
+  "timestamp": 1700029200000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "bluetooth",
+   "address": "device_A"
+  }
+ },
+ {
+  "timestamp": 1700029800000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "bluetooth",
+   "address": "device_C"
+  }
+ },
+ {
+  "timestamp": 1700030400000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "wifi",
+   "address": "network_X"
+  }
+ },
+ {
+  "timestamp": 1700031000000,
+  "sensor": "lamp.nearby_device",
+  "data": {
+   "type": "wifi",
+   "address": "network_Y"
+  }
+ },
+ {
+  "timestamp": 1700010000000,
+  "sensor": "lamp.heart_rate",
+  "data": {
+   "value": 60
+  }
+ },
+ {
+  "timestamp": 1700013600000,
+  "sensor": "lamp.heart_rate",
+  "data": {
+   "value": 70
+  }
+ },
+ {
+  "timestamp": 1700017200000,
+  "sensor": "lamp.heart_rate",
+  "data": {
+   "value": 80
+  }
+ },
+ {
+  "timestamp": 1700020800000,
+  "sensor": "lamp.heart_rate",
+  "data": {
+   "value": 90
+  }
+ },
+ {
+  "timestamp": 1700024400000,
+  "sensor": "lamp.heart_rate",
+  "data": {
+   "value": 100
+  }
+ }
+]

@@ -104,3 +104,6 @@ anaconda_projects/
 # Local testing outputs
 export_demo/
 Data Quality Testing.ipynb
+.venv-parity/
+parity/report.md
+parity/report.json

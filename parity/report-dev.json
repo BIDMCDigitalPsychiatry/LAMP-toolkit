@@ -1,0 +1,458 @@
+[
+ {
+  "participant": "dev-U2494931511",
+  "feature": "hometime",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=49800000 toolkit=50400000; ts 1700092800000: cortex=49800000 toolkit=50400000; ts 1700179200000: cortex=49800000 toolkit=50400000; ts 1700265600000: cortex=49800000 toolkit=50400000; ts 1700352000000: cortex=49800000 toolkit=50400000 (+2 more)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "entropy",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "trip_distance",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "trip_duration",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "screen_duration",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=0.0 toolkit=6600000; ts 1700092800000: cortex=0.0 toolkit=6600000; ts 1700179200000: cortex=0.0 toolkit=6600000; ts 1700265600000: cortex=0.0 toolkit=6600000; ts 1700352000000: cortex=0.0 toolkit=6600000 (+2 more)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "screen_unlocks",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=9 toolkit=4; ts 1700092800000: cortex=9 toolkit=4; ts 1700179200000: cortex=9 toolkit=4; ts 1700265600000: cortex=9 toolkit=4; ts 1700352000000: cortex=9 toolkit=4 (+2 more)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "call_number",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=5 toolkit=3; ts 1700092800000: cortex=5 toolkit=3; ts 1700179200000: cortex=5 toolkit=3; ts 1700265600000: cortex=5 toolkit=3; ts 1700352000000: cortex=5 toolkit=3 (+2 more)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "text_degree",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=6 toolkit=None; ts 1700092800000: cortex=6 toolkit=None; ts 1700179200000: cortex=6 toolkit=None; ts 1700265600000: cortex=6 toolkit=None; ts 1700352000000: cortex=6 toolkit=None (+2 more)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "battery_level",
+  "status": "CORTEX_ERROR",
+  "detail": "KeyError: 'battery_level'"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "7 window(s)"
+ },
+ {
+  "participant": "dev-U2494931511",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "hometime",
+  "status": "MISMATCH",
+  "detail": "ts 1699920000000: cortex=None toolkit=0; ts 1700006400000: cortex=9000000 toolkit=50400000; ts 1700092800000: cortex=9600000 toolkit=49200000; ts 1700179200000: cortex=19800000 toolkit=49200000; ts 1700438400000: cortex=12600000 toolkit=50400000 (+1 more)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "entropy",
+  "status": "MISMATCH",
+  "detail": "ts 1699920000000: cortex=None toolkit=0.0"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "trip_distance",
+  "status": "CORTEX_ERROR",
+  "detail": "ValueError: Cannot set a DataFrame with multiple columns to the single column distance"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "trip_duration",
+  "status": "CORTEX_ERROR",
+  "detail": "ValueError: Cannot set a DataFrame with multiple columns to the single column distance"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "screen_duration",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=0.0 toolkit=6600000; ts 1700092800000: cortex=0.0 toolkit=6600000; ts 1700179200000: cortex=0.0 toolkit=6600000; ts 1700438400000: cortex=0.0 toolkit=6600000; ts 1700524800000: cortex=0.0 toolkit=6600000"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "screen_unlocks",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=9 toolkit=4; ts 1700092800000: cortex=9 toolkit=4; ts 1700179200000: cortex=9 toolkit=4; ts 1700438400000: cortex=9 toolkit=4; ts 1700524800000: cortex=9 toolkit=4"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "call_number",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=5 toolkit=3; ts 1700092800000: cortex=5 toolkit=3; ts 1700179200000: cortex=5 toolkit=3; ts 1700438400000: cortex=5 toolkit=3; ts 1700524800000: cortex=5 toolkit=3"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "text_degree",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=6 toolkit=None; ts 1700092800000: cortex=6 toolkit=None; ts 1700179200000: cortex=6 toolkit=None; ts 1700438400000: cortex=6 toolkit=None; ts 1700524800000: cortex=6 toolkit=None"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "battery_level",
+  "status": "CORTEX_ERROR",
+  "detail": "KeyError: 'battery_level'"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "8 window(s)"
+ },
+ {
+  "participant": "dev-U6124670552",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "hometime",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "entropy",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "trip_distance",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "trip_duration",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=0 toolkit=None; ts 1700092800000: cortex=0 toolkit=None; ts 1700179200000: cortex=0 toolkit=None; ts 1700265600000: cortex=0 toolkit=None; ts 1700352000000: cortex=0 toolkit=None (+2 more)"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "screen_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "screen_unlocks",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "call_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "text_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "battery_level",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U6973172369",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "hometime",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=None toolkit=0"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "entropy",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=None toolkit=0.0"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "trip_distance",
+  "status": "CORTEX_ERROR",
+  "detail": "ValueError: Cannot set a DataFrame with multiple columns to the single column distance"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "trip_duration",
+  "status": "CORTEX_ERROR",
+  "detail": "ValueError: Cannot set a DataFrame with multiple columns to the single column distance"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "screen_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "screen_unlocks",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "call_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "text_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "battery_level",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "dev-U8349039851",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ }
+]

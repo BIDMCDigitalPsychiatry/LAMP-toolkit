@@ -1,0 +1,22 @@
+[
+ {
+  "id": "vecyxjat90adbs83tk9m",
+  "name": "Parity PHQ-9",
+  "spec": "lamp.survey"
+ },
+ {
+  "id": "rjg35hfj1n0394tw4bg2",
+  "name": "Parity Mood Survey",
+  "spec": "lamp.survey"
+ },
+ {
+  "id": "5rvxv32c161f6agq4yww",
+  "name": "Parity Jewels A",
+  "spec": "lamp.jewels_a"
+ },
+ {
+  "id": "nwsd80bf7dxtzkds7we7",
+  "name": "Parity Spatial Span",
+  "spec": "lamp.spatial_span"
+ }
+]

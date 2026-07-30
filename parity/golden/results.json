@@ -1,0 +1,230 @@
+[
+ {
+  "participant": "synthetic-clean",
+  "feature": "hometime",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=55200000 toolkit=55500000"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "entropy",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=0.6427823635410187 toolkit=0.6441857770863766"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "trip_distance",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=13.406202510926807 toolkit=13.139286569402987; ts 1700092800000: cortex=0 toolkit=None"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "trip_duration",
+  "status": "MISMATCH",
+  "detail": "ts 1700092800000: cortex=0 toolkit=None"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "screen_duration",
+  "status": "CORTEX_ERROR",
+  "detail": "KeyError: 'state'"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "screen_unlocks",
+  "status": "CORTEX_ERROR",
+  "detail": "KeyError: 'totalUnlocks'"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "call_number",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "text_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "battery_level",
+  "status": "CORTEX_ERROR",
+  "detail": "KeyError: 'battery_level'"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "2 window(s)"
+ },
+ {
+  "participant": "synthetic-clean",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "hometime",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "entropy",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "trip_distance",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "trip_duration",
+  "status": "MISMATCH",
+  "detail": "ts 1700006400000: cortex=0 toolkit=None; ts 1700092800000: cortex=0 toolkit=None; ts 1700179200000: cortex=0 toolkit=None; ts 1700265600000: cortex=0 toolkit=None; ts 1700352000000: cortex=0 toolkit=None (+2 more)"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "screen_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "screen_unlocks",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "screen_wakes",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "screen_unlock_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "inactive_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "call_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "call_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "call_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "text_number",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "text_degree",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "step_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "battery_level",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "sleep_duration",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "nearby_device_count",
+  "status": "MATCH",
+  "detail": "both empty"
+ },
+ {
+  "participant": "synthetic-empty",
+  "feature": "data_quality",
+  "status": "TOOLKIT_ERROR",
+  "detail": "TypeError: data_quality() got an unexpected keyword argument 'id'"
+ }
+]
