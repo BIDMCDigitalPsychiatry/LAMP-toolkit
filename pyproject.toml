@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "lamp-toolkit"
-version = "0.1.0"
+version = "0.0.1"
 description = "Feature extraction toolkit for LAMP Platform digital phenotyping data"
 authors = ["BIDMC Digital Psychiatry <digitalpsychiatry@bidmc.harvard.edu>"]
 license = "MIT"

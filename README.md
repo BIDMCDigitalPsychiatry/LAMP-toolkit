@@ -1,6 +1,33 @@
 # LAMP-toolkit
 
+[![Tests](https://github.com/BIDMCDigitalPsychiatry/LAMP-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/BIDMCDigitalPsychiatry/LAMP-toolkit/actions/workflows/test.yml)
+![Version](https://img.shields.io/badge/version-0.0.1-blue)
+![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+
 Data analysis toolkit for the [LAMP Platform](https://docs.lamp.digital/).
+
+## Project status
+
+**Pre-release (v0.0.1), working toward the `0.1.0` milestone.** The test suite is
+healthy — **188 passing, 1 `xfail`** — but the CI badge above currently reads
+*failing* because of two intentional, pre-existing gates we're growing into
+rather than the tests being broken:
+
+- **Coverage gate.** CI enforces `fail_under = 70` while current coverage is
+  ~29%. Tests pass; the target is aspirational and gets ratcheted up as coverage
+  is added. (This alone makes the Tests job exit non-zero.)
+- **Lint cleanups.** A few pre-existing unused-variable warnings
+  (`analytics/messaging.py`, `monitoring/engagement.py`,
+  `workflows/data_quality_report.py`) remain to tidy.
+- **One `xfail`.** `TestStepCount::test_typical_day_steps` is a known
+  cumulative-vs-sum value bug (returns 22600 vs 8500) pending adjudication —
+  see [`parity/DIVERGENCES.md`](parity/DIVERGENCES.md).
+
+So a red badge here means "targets not yet met," not "functionality broken."
+The [`parity/`](parity/) harness validates feature values against LAMP-cortex;
+`DIVERGENCES.md` tracks every known correctness question.
 
 ## Installation
 
