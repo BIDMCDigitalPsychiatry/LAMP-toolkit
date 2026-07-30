@@ -73,11 +73,13 @@ def _compute_screen_active_single(
 
             # Only include bouts within threshold
             if duration <= duration_threshold:
-                bouts.append({
-                    "start": int(bout_start),
-                    "end": int(current_time),
-                    "duration_ms": int(duration),
-                })
+                bouts.append(
+                    {
+                        "start": int(bout_start),
+                        "end": int(current_time),
+                        "duration_ms": int(duration),
+                    }
+                )
 
             bout_start = None
 
@@ -88,11 +90,13 @@ def _compute_screen_active_single(
         if last_value in off_events:
             duration = last_time - bout_start
             if duration <= duration_threshold:
-                bouts.append({
-                    "start": int(bout_start),
-                    "end": int(last_time),
-                    "duration_ms": int(duration),
-                })
+                bouts.append(
+                    {
+                        "start": int(bout_start),
+                        "end": int(last_time),
+                        "duration_ms": int(duration),
+                    }
+                )
 
     if not bouts:
         return pd.DataFrame(columns=["start", "end", "duration_ms"])
@@ -149,11 +153,11 @@ def screen_active(
         device_data = fetch_device_state(id, start, end)
     elif data is not None:
         device_data = data
-        if not device_data.empty and 'timestamp' in device_data.columns:
+        if not device_data.empty and "timestamp" in device_data.columns:
             if start is None:
-                start = int(device_data['timestamp'].min())
+                start = int(device_data["timestamp"].min())
             if end is None:
-                end = int(device_data['timestamp'].max())
+                end = int(device_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -162,9 +166,9 @@ def screen_active(
         bouts_df = _compute_screen_active_single(device_data, duration_threshold, min_gap_ms)
         if id is not None:
             return {
-                'timestamp': start,
-                'duration': end - start,
-                'data': bouts_df.to_dict('records') if not bouts_df.empty else []
+                "timestamp": start,
+                "duration": end - start,
+                "data": bouts_df.to_dict("records") if not bouts_df.empty else [],
             }
         return bouts_df
 
@@ -180,17 +184,14 @@ def screen_active(
         if device_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (device_data['timestamp'] >= window_start) & (device_data['timestamp'] < window_end)
+            mask = (device_data["timestamp"] >= window_start) & (
+                device_data["timestamp"] < window_end
+            )
             window_data = device_data[mask]
 
         bouts_df = _compute_screen_active_single(window_data, duration_threshold, min_gap_ms)
         value = len(bouts_df) if not bouts_df.empty else 0
 
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

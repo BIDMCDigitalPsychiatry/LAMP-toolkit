@@ -50,14 +50,12 @@ def _get_screen_off_bouts(ss_df: pd.DataFrame) -> List[Tuple[int, int]]:
     if off_periods.empty:
         return []
 
-    return [(int(row["timestamp"]), int(row["next_timestamp"]))
-            for _, row in off_periods.iterrows()]
+    return [
+        (int(row["timestamp"]), int(row["next_timestamp"])) for _, row in off_periods.iterrows()
+    ]
 
 
-def _get_inactive_acc_bouts(
-    jerk_df: pd.DataFrame,
-    threshold: float
-) -> List[Tuple[int, int]]:
+def _get_inactive_acc_bouts(jerk_df: pd.DataFrame, threshold: float) -> List[Tuple[int, int]]:
     """Get bouts where jerk is below threshold."""
     jerk_df = jerk_df.copy()
     jerk_df["inactive"] = jerk_df["jerk"] <= threshold
@@ -66,14 +64,10 @@ def _get_inactive_acc_bouts(
     if inactive.empty:
         return []
 
-    return [(int(row["timestamp_shift"]), int(row["timestamp"]))
-            for _, row in inactive.iterrows()]
+    return [(int(row["timestamp_shift"]), int(row["timestamp"])) for _, row in inactive.iterrows()]
 
 
-def _get_max_bout(
-    bouts: List[Tuple[int, int]],
-    gap_threshold: int
-) -> Optional[Tuple[int, int]]:
+def _get_max_bout(bouts: List[Tuple[int, int]], gap_threshold: int) -> Optional[Tuple[int, int]]:
     """Get the longest bout, merging nearby bouts."""
     if not bouts:
         return None
@@ -101,12 +95,7 @@ def _get_max_bout(
     return max(merged, key=lambda x: x[1] - x[0])
 
 
-def _max_intersection(
-    acc_start: int,
-    acc_end: int,
-    ss_start: int,
-    ss_end: int
-) -> Optional[int]:
+def _max_intersection(acc_start: int, acc_end: int, ss_start: int, ss_end: int) -> Optional[int]:
     """Calculate the intersection of two time periods."""
     intersection = min(acc_end, ss_end) - max(acc_start, ss_start)
     return int(intersection) if intersection > 0 else None
@@ -233,17 +222,19 @@ def inactive_duration(
         ss_data = screen_state_data
         # Infer start/end from data if not provided
         timestamps = []
-        if not acc_data.empty and 'timestamp' in acc_data.columns:
-            timestamps.extend(acc_data['timestamp'].tolist())
-        if not ss_data.empty and 'timestamp' in ss_data.columns:
-            timestamps.extend(ss_data['timestamp'].tolist())
+        if not acc_data.empty and "timestamp" in acc_data.columns:
+            timestamps.extend(acc_data["timestamp"].tolist())
+        if not ss_data.empty and "timestamp" in ss_data.columns:
+            timestamps.extend(ss_data["timestamp"].tolist())
         if timestamps:
             if start is None:
                 start = int(min(timestamps))
             if end is None:
                 end = int(max(timestamps))
     else:
-        raise ValueError("Must provide either 'id' or both 'accelerometer_data' and 'screen_state_data'")
+        raise ValueError(
+            "Must provide either 'id' or both 'accelerometer_data' and 'screen_state_data'"
+        )
 
     if resolution is None:
         return _compute_inactive_duration_single(
@@ -261,18 +252,18 @@ def inactive_duration(
         if acc_data.empty:
             window_acc = pd.DataFrame()
         else:
-            mask = (acc_data['timestamp'] >= window_start) & (acc_data['timestamp'] < window_end)
+            mask = (acc_data["timestamp"] >= window_start) & (acc_data["timestamp"] < window_end)
             window_acc = acc_data[mask]
 
         if ss_data.empty:
             window_ss = pd.DataFrame()
         else:
-            mask = (ss_data['timestamp'] >= window_start) & (ss_data['timestamp'] < window_end)
+            mask = (ss_data["timestamp"] >= window_start) & (ss_data["timestamp"] < window_end)
             window_ss = ss_data[mask]
 
         value = _compute_inactive_duration_single(
             window_acc, window_ss, jerk_threshold, jerk_magnitude_threshold, gap_threshold
         )
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

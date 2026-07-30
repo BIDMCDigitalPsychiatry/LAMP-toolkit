@@ -12,7 +12,7 @@ import pandas as pd
 from lamp_toolkit.core.data_fetchers import fetch_heart_rate as _fetch_heart_rate
 
 
-FeatureType = Literal['mean', 'min', 'max', 'std', 'median', 'resting', 'hrv_rmssd']
+FeatureType = Literal["mean", "min", "max", "std", "median", "resting", "hrv_rmssd"]
 
 
 def _calculate_rmssd(hr_values: np.ndarray) -> float:
@@ -43,7 +43,7 @@ def _calculate_rmssd(hr_values: np.ndarray) -> float:
     successive_diffs = np.diff(rr_intervals)
 
     # RMSSD = root mean square of successive differences
-    return float(np.sqrt(np.mean(successive_diffs ** 2)))
+    return float(np.sqrt(np.mean(successive_diffs**2)))
 
 
 def _compute_heart_rate_single(
@@ -51,26 +51,26 @@ def _compute_heart_rate_single(
     feature: str,
 ) -> Optional[float]:
     """Compute a single heart rate feature for one time window."""
-    if hr_data.empty or 'value' not in hr_data.columns:
+    if hr_data.empty or "value" not in hr_data.columns:
         return None
 
-    values = hr_data['value'].dropna().values
+    values = hr_data["value"].dropna().values
     if len(values) == 0:
         return None
 
-    if feature == 'mean':
+    if feature == "mean":
         return float(np.mean(values))
-    elif feature == 'min':
+    elif feature == "min":
         return float(np.min(values))
-    elif feature == 'max':
+    elif feature == "max":
         return float(np.max(values))
-    elif feature == 'std':
+    elif feature == "std":
         return float(np.std(values))
-    elif feature == 'median':
+    elif feature == "median":
         return float(np.median(values))
-    elif feature == 'resting':
+    elif feature == "resting":
         return float(np.percentile(values, 5))
-    elif feature == 'hrv_rmssd':
+    elif feature == "hrv_rmssd":
         return _calculate_rmssd(values)
     else:
         raise ValueError(f"Unknown feature: {feature}")
@@ -82,7 +82,7 @@ def heart_rate(
     start: Optional[int] = None,
     end: Optional[int] = None,
     resolution: Optional[int] = None,
-    feature: FeatureType = 'mean',
+    feature: FeatureType = "mean",
 ) -> Union[Optional[float], Dict]:
     """
     Calculate heart rate aggregate features.
@@ -154,7 +154,7 @@ def heart_rate(
     - Shaffer & Ginsberg (2017). "An Overview of Heart Rate Variability Metrics."
       Frontiers in Public Health. DOI:10.3389/fpubh.2017.00258
     """
-    valid_features = ['mean', 'min', 'max', 'std', 'median', 'resting', 'hrv_rmssd']
+    valid_features = ["mean", "min", "max", "std", "median", "resting", "hrv_rmssd"]
     if feature not in valid_features:
         raise ValueError(f"Invalid feature '{feature}'. Must be one of: {valid_features}")
 
@@ -165,11 +165,11 @@ def heart_rate(
         hr_data = _fetch_heart_rate(id, start, end)
     elif data is not None:
         hr_data = data.copy()
-        if not hr_data.empty and 'timestamp' in hr_data.columns:
+        if not hr_data.empty and "timestamp" in hr_data.columns:
             if start is None:
-                start = int(hr_data['timestamp'].min())
+                start = int(hr_data["timestamp"].min())
             if end is None:
-                end = int(hr_data['timestamp'].max())
+                end = int(hr_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -189,17 +189,17 @@ def heart_rate(
         if hr_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (hr_data['timestamp'] >= window_start) & (hr_data['timestamp'] < window_end)
+            mask = (hr_data["timestamp"] >= window_start) & (hr_data["timestamp"] < window_end)
             window_data = hr_data[mask]
 
         value = _compute_heart_rate_single(window_data, feature)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
     return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results,
+        "timestamp": start,
+        "duration": end - start,
+        "resolution": resolution,
+        "data": results,
     }
 
 
@@ -216,7 +216,7 @@ def mean_hr(
 
     See heart_rate() for full documentation.
     """
-    return heart_rate(id=id, data=data, start=start, end=end, resolution=resolution, feature='mean')
+    return heart_rate(id=id, data=data, start=start, end=end, resolution=resolution, feature="mean")
 
 
 def resting_hr(
@@ -231,7 +231,9 @@ def resting_hr(
 
     See heart_rate() for full documentation.
     """
-    return heart_rate(id=id, data=data, start=start, end=end, resolution=resolution, feature='resting')
+    return heart_rate(
+        id=id, data=data, start=start, end=end, resolution=resolution, feature="resting"
+    )
 
 
 def hrv_rmssd(
@@ -250,4 +252,6 @@ def hrv_rmssd(
 
     See heart_rate() for full documentation.
     """
-    return heart_rate(id=id, data=data, start=start, end=end, resolution=resolution, feature='hrv_rmssd')
+    return heart_rate(
+        id=id, data=data, start=start, end=end, resolution=resolution, feature="hrv_rmssd"
+    )

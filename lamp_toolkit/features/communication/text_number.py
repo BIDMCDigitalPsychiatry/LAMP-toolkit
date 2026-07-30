@@ -31,7 +31,10 @@ def _compute_text_number_single(
             return int(messages_data.get("outgoing_count", pd.Series([0])).sum() or 0)
 
     # Check for original SensorKit column names
-    if "totalIncomingMessages" in messages_data.columns or "totalOutgoingMessages" in messages_data.columns:
+    if (
+        "totalIncomingMessages" in messages_data.columns
+        or "totalOutgoingMessages" in messages_data.columns
+    ):
         if direction == "all":
             incoming = messages_data.get("totalIncomingMessages", pd.Series([0])).sum()
             outgoing = messages_data.get("totalOutgoingMessages", pd.Series([0])).sum()
@@ -99,11 +102,11 @@ def text_number(
         messages_data = fetch_messages(id, start, end)
     elif data is not None:
         messages_data = data
-        if not messages_data.empty and 'timestamp' in messages_data.columns:
+        if not messages_data.empty and "timestamp" in messages_data.columns:
             if start is None:
-                start = int(messages_data['timestamp'].min())
+                start = int(messages_data["timestamp"].min())
             if end is None:
-                end = int(messages_data['timestamp'].max())
+                end = int(messages_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -125,9 +128,11 @@ def text_number(
         if messages_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (messages_data['timestamp'] >= window_start) & (messages_data['timestamp'] < window_end)
+            mask = (messages_data["timestamp"] >= window_start) & (
+                messages_data["timestamp"] < window_end
+            )
             window_data = messages_data[mask]
         value = _compute_text_number_single(window_data, direction)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

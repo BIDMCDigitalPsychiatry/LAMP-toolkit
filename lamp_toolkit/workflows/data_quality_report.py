@@ -23,7 +23,7 @@ def run_dq_report(
     participant_data: Dict[str, Dict[str, pd.DataFrame]],
     output_file: Optional[str] = None,
     gps_dq_threshold: float = 0.5,
-    lookback_days: int = 7
+    lookback_days: int = 7,
 ) -> pd.DataFrame:
     """
     Run complete data quality report workflow.
@@ -56,18 +56,22 @@ def run_dq_report(
     results = []
 
     for participant_id, data in participant_data.items():
-        gps_data = data.get('gps', pd.DataFrame())
-        accelerometer_data = data.get('accelerometer')
-        analytics_data = data.get('analytics', pd.DataFrame())
-        activity_events = data.get('activity_events', pd.DataFrame())
+        gps_data = data.get("gps", pd.DataFrame())
+        accelerometer_data = data.get("accelerometer")
+        analytics_data = data.get("analytics", pd.DataFrame())
+        activity_events = data.get("activity_events", pd.DataFrame())
 
         # Calculate GPS DQ
         gps_dq = calculate_gps_dq_past_24h(gps_data) if not gps_data.empty else None
 
         # Calculate days since DQ threshold
-        days_since_threshold = calculate_days_since_dq_threshold(
-            gps_data, threshold=gps_dq_threshold, lookback_days=lookback_days
-        ) if not gps_data.empty else 'NA'
+        days_since_threshold = (
+            calculate_days_since_dq_threshold(
+                gps_data, threshold=gps_dq_threshold, lookback_days=lookback_days
+            )
+            if not gps_data.empty
+            else "NA"
+        )
 
         # Calculate days since last activity
         days_since_activity = calculate_days_since_last_activity(activity_events)
@@ -81,21 +85,23 @@ def run_dq_report(
 
         if gps_dq is not None and gps_dq < gps_dq_threshold:
             is_flagged = True
-            flag_reasons.append(f'Low GPS DQ ({gps_dq:.1%})')
+            flag_reasons.append(f"Low GPS DQ ({gps_dq:.1%})")
 
         if isinstance(days_since_activity, int) and days_since_activity > 7:
             is_flagged = True
-            flag_reasons.append(f'No activity in {days_since_activity} days')
+            flag_reasons.append(f"No activity in {days_since_activity} days")
 
-        results.append({
-            'participant_id': participant_id,
-            'gps_dq_past_24h': gps_dq,
-            'days_since_gps_dq_threshold': days_since_threshold,
-            'days_since_last_activity': days_since_activity,
-            'days_since_last_login': days_since_login,
-            'is_flagged': is_flagged,
-            'flag_reasons': '; '.join(flag_reasons) if flag_reasons else None
-        })
+        results.append(
+            {
+                "participant_id": participant_id,
+                "gps_dq_past_24h": gps_dq,
+                "days_since_gps_dq_threshold": days_since_threshold,
+                "days_since_last_activity": days_since_activity,
+                "days_since_last_login": days_since_login,
+                "is_flagged": is_flagged,
+                "flag_reasons": "; ".join(flag_reasons) if flag_reasons else None,
+            }
+        )
 
     df = pd.DataFrame(results)
 
@@ -109,7 +115,7 @@ def run_dq_report(
 def quick_dq_check(
     gps_data: pd.DataFrame,
     activity_events: Optional[pd.DataFrame] = None,
-    analytics_data: Optional[pd.DataFrame] = None
+    analytics_data: Optional[pd.DataFrame] = None,
 ) -> Dict:
     """
     Quick data quality check for a single participant.
@@ -129,64 +135,62 @@ def quick_dq_check(
         Quick DQ summary
     """
     result = {
-        'gps_dq_past_24h': None,
-        'gps_dq_status': 'unknown',
-        'days_since_gps_dq_50pct': None,
-        'last_activity_days': None,
-        'activity_status': 'unknown',
-        'last_login_days': None,
-        'overall_status': 'unknown'
+        "gps_dq_past_24h": None,
+        "gps_dq_status": "unknown",
+        "days_since_gps_dq_50pct": None,
+        "last_activity_days": None,
+        "activity_status": "unknown",
+        "last_login_days": None,
+        "overall_status": "unknown",
     }
 
     # GPS DQ
     gps_dq = calculate_gps_dq_past_24h(gps_data) if not gps_data.empty else None
-    result['gps_dq_past_24h'] = gps_dq
+    result["gps_dq_past_24h"] = gps_dq
 
     if gps_dq is not None:
         if gps_dq >= 0.5:
-            result['gps_dq_status'] = 'good'
+            result["gps_dq_status"] = "good"
         elif gps_dq >= 0.25:
-            result['gps_dq_status'] = 'warning'
+            result["gps_dq_status"] = "warning"
         else:
-            result['gps_dq_status'] = 'poor'
+            result["gps_dq_status"] = "poor"
 
     # Days since DQ > 50%
-    days_since = calculate_days_since_dq_threshold(gps_data) if not gps_data.empty else 'NA'
-    result['days_since_gps_dq_50pct'] = days_since
+    days_since = calculate_days_since_dq_threshold(gps_data) if not gps_data.empty else "NA"
+    result["days_since_gps_dq_50pct"] = days_since
 
     # Activity status
     if activity_events is not None and not activity_events.empty:
         days_since_activity = calculate_days_since_last_activity(activity_events)
-        result['last_activity_days'] = days_since_activity
+        result["last_activity_days"] = days_since_activity
 
         if isinstance(days_since_activity, int):
             if days_since_activity <= 1:
-                result['activity_status'] = 'good'
+                result["activity_status"] = "good"
             elif days_since_activity <= 7:
-                result['activity_status'] = 'warning'
+                result["activity_status"] = "warning"
             else:
-                result['activity_status'] = 'poor'
+                result["activity_status"] = "poor"
 
     # Login status
     if analytics_data is not None and not analytics_data.empty:
         days_since_login = calculate_days_since_last_login(analytics_data)
-        result['last_login_days'] = days_since_login
+        result["last_login_days"] = days_since_login
 
     # Overall status
-    statuses = [result['gps_dq_status'], result['activity_status']]
-    if 'poor' in statuses:
-        result['overall_status'] = 'poor'
-    elif 'warning' in statuses:
-        result['overall_status'] = 'warning'
-    elif all(s == 'good' for s in statuses if s != 'unknown'):
-        result['overall_status'] = 'good'
+    statuses = [result["gps_dq_status"], result["activity_status"]]
+    if "poor" in statuses:
+        result["overall_status"] = "poor"
+    elif "warning" in statuses:
+        result["overall_status"] = "warning"
+    elif all(s == "good" for s in statuses if s != "unknown"):
+        result["overall_status"] = "good"
 
     return result
 
 
-def generate_dq_summary_table(
-    participant_data: Dict[str, Dict[str, pd.DataFrame]]
-) -> pd.DataFrame:
+def generate_dq_summary_table(participant_data: Dict[str, Dict[str, pd.DataFrame]]) -> pd.DataFrame:
     """
     Generate summary table of DQ metrics for all participants.
 
@@ -203,17 +207,17 @@ def generate_dq_summary_table(
     summaries = []
 
     for participant_id, data in participant_data.items():
-        gps_data = data.get('gps', pd.DataFrame())
-        accelerometer_data = data.get('accelerometer')
-        activity_events = data.get('activity_events')
+        gps_data = data.get("gps", pd.DataFrame())
+        accelerometer_data = data.get("accelerometer")
+        activity_events = data.get("activity_events")
 
         summary = generate_dq_summary(
             gps_data=gps_data,
             accelerometer_data=accelerometer_data,
-            activity_events=activity_events
+            activity_events=activity_events,
         )
 
-        summary['participant_id'] = participant_id
+        summary["participant_id"] = participant_id
         summaries.append(summary)
 
     return pd.DataFrame(summaries)

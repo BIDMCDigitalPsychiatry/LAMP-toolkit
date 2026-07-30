@@ -22,7 +22,7 @@ os.environ.setdefault("LAMP_ACCESS_KEY", "parity")
 os.environ.setdefault("LAMP_SECRET_KEY", "parity")
 os.environ.setdefault("LAMP_SERVER_ADDRESS", "localhost.invalid")
 
-from parity import compare as C                      # noqa: E402
+from parity import compare as C  # noqa: E402
 from parity.features import REGISTRY, MS_IN_DAY, resolve  # noqa: E402
 
 HERE = Path(__file__).parent
@@ -45,8 +45,7 @@ def participant_window(store, participant):
 
 
 def run_side(fn, extra, participant, start, end):
-    kwargs = {"id": participant, "start": start, "end": end,
-              "resolution": MS_IN_DAY, **extra}
+    kwargs = {"id": participant, "start": start, "end": end, "resolution": MS_IN_DAY, **extra}
     return fn(**kwargs)
 
 
@@ -63,11 +62,11 @@ def main(argv=None):
     # Import cortex FIRST (its import connects), then install the mock over it.
     import cortex  # noqa: F401
     from parity.mock_lamp import install
+
     store, recorder = install(args.data)
 
-    features = (args.features.split(",") if args.features else list(REGISTRY))
-    participants = (args.participants.split(",") if args.participants
-                    else store.participants())
+    features = args.features.split(",") if args.features else list(REGISTRY)
+    participants = args.participants.split(",") if args.participants else store.participants()
 
     results = []
     for participant in participants:
@@ -79,25 +78,36 @@ def main(argv=None):
 
             cortex_rows = toolkit_rows = None
             try:
-                raw = run_side(resolve(spec["cortex"]),
-                               spec.get("extra_cortex", {}), participant, start, end)
+                raw = run_side(
+                    resolve(spec["cortex"]), spec.get("extra_cortex", {}), participant, start, end
+                )
                 cortex_rows = C.normalize(raw)
             except Exception as e:
-                entry.update(status=C.CORTEX_ERROR,
-                             detail=f"{type(e).__name__}: {e}",
-                             trace=traceback.format_exc(limit=3))
+                entry.update(
+                    status=C.CORTEX_ERROR,
+                    detail=f"{type(e).__name__}: {e}",
+                    trace=traceback.format_exc(limit=3),
+                )
             if "status" not in entry:
                 try:
-                    raw = run_side(resolve(spec["toolkit"]),
-                                   spec.get("extra_toolkit", {}), participant, start, end)
+                    raw = run_side(
+                        resolve(spec["toolkit"]),
+                        spec.get("extra_toolkit", {}),
+                        participant,
+                        start,
+                        end,
+                    )
                     toolkit_rows = C.normalize(raw)
                 except Exception as e:
-                    entry.update(status=C.TOOLKIT_ERROR,
-                                 detail=f"{type(e).__name__}: {e}",
-                                 trace=traceback.format_exc(limit=3))
+                    entry.update(
+                        status=C.TOOLKIT_ERROR,
+                        detail=f"{type(e).__name__}: {e}",
+                        trace=traceback.format_exc(limit=3),
+                    )
             if "status" not in entry:
-                status, detail = C.compare(cortex_rows, toolkit_rows,
-                                           spec.get("tolerance", {"kind": "exact"}))
+                status, detail = C.compare(
+                    cortex_rows, toolkit_rows, spec.get("tolerance", {"kind": "exact"})
+                )
                 entry.update(status=status, detail=detail)
             results.append(entry)
             print(f"[{participant}] {name}: {entry['status']}")
@@ -111,17 +121,19 @@ def write_reports(results, recorder, args):
     for r in results:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
 
-    lines = ["# Parity Report", "",
-             f"Data: `{args.data}`", "",
-             "| status | count |", "|---|---|"]
+    lines = ["# Parity Report", "", f"Data: `{args.data}`", "", "| status | count |", "|---|---|"]
     lines += [f"| {k} | {v} |" for k, v in sorted(counts.items())]
     lines += ["", "| participant | feature | status | detail |", "|---|---|---|---|"]
     for r in results:
-        lines.append(f"| {r['participant']} | {r['feature']} | {r['status']} "
-                     f"| {r['detail'][:160]} |")
+        lines.append(
+            f"| {r['participant']} | {r['feature']} | {r['status']} " f"| {r['detail'][:160]} |"
+        )
     if recorder.set_attachment_calls:
-        lines += ["", f"Blocked server-write attempts: {len(recorder.set_attachment_calls)} "
-                      f"(keys: {sorted({c['key'] for c in recorder.set_attachment_calls})})"]
+        lines += [
+            "",
+            f"Blocked server-write attempts: {len(recorder.set_attachment_calls)} "
+            f"(keys: {sorted({c['key'] for c in recorder.set_attachment_calls})})",
+        ]
     Path(args.report).write_text("\n".join(lines) + "\n")
 
     slim = [{k: v for k, v in r.items() if k != "trace"} for r in results]

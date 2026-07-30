@@ -12,7 +12,9 @@ from lamp_toolkit.core.data_fetchers import fetch_device_state
 from lamp_toolkit.features.screen.screen_active import screen_active
 
 
-def _compute_screen_duration_single(device_state_data: pd.DataFrame, **screen_active_kwargs) -> Optional[int]:
+def _compute_screen_duration_single(
+    device_state_data: pd.DataFrame, **screen_active_kwargs
+) -> Optional[int]:
     """Compute screen duration for a single time window."""
     if device_state_data.empty:
         return None
@@ -81,11 +83,11 @@ def screen_duration(
         device_data = fetch_device_state(id, start, end)
     elif data is not None:
         device_data = data
-        if not device_data.empty and 'timestamp' in device_data.columns:
+        if not device_data.empty and "timestamp" in device_data.columns:
             if start is None:
-                start = int(device_data['timestamp'].min())
+                start = int(device_data["timestamp"].min())
             if end is None:
-                end = int(device_data['timestamp'].max())
+                end = int(device_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -98,25 +100,19 @@ def screen_duration(
         raise ValueError("'start' and 'end' are required when using resolution")
 
     n_windows = max(1, int((end - start) / resolution))
-    windows = [
-        (start + i * resolution, start + (i + 1) * resolution)
-        for i in range(n_windows)
-    ]
+    windows = [(start + i * resolution, start + (i + 1) * resolution) for i in range(n_windows)]
 
     results = []
     for window_start, window_end in windows:
         if device_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (device_data['timestamp'] >= window_start) & (device_data['timestamp'] < window_end)
+            mask = (device_data["timestamp"] >= window_start) & (
+                device_data["timestamp"] < window_end
+            )
             window_data = device_data[mask]
 
         value = _compute_screen_duration_single(window_data, **screen_active_kwargs)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

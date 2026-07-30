@@ -59,19 +59,35 @@ def _compute_trips_single(
 ) -> pd.DataFrame:
     """Compute trips for a single time window (internal)."""
     if gps_data.empty:
-        return pd.DataFrame(columns=[
-            "start", "end", "distance_km", "duration_ms",
-            "start_lat", "start_lon", "end_lat", "end_lon"
-        ])
+        return pd.DataFrame(
+            columns=[
+                "start",
+                "end",
+                "distance_km",
+                "duration_ms",
+                "start_lat",
+                "start_lon",
+                "end_lat",
+                "end_lon",
+            ]
+        )
 
     # Ensure sorted by timestamp
     df = gps_data.sort_values("timestamp").reset_index(drop=True).copy()
 
     if len(df) < 2:
-        return pd.DataFrame(columns=[
-            "start", "end", "distance_km", "duration_ms",
-            "start_lat", "start_lon", "end_lat", "end_lon"
-        ])
+        return pd.DataFrame(
+            columns=[
+                "start",
+                "end",
+                "distance_km",
+                "duration_ms",
+                "start_lat",
+                "start_lon",
+                "end_lat",
+                "end_lon",
+            ]
+        )
 
     # Calculate time differences in hours
     df["dt_hours"] = (df["timestamp"] - df["timestamp"].shift()) / (1000 * 3600)
@@ -89,11 +105,7 @@ def _compute_trips_single(
     df.loc[0, "dx_km"] = 0
 
     # Calculate speed (km/h), avoiding division by zero
-    df["speed"] = np.where(
-        df["dt_hours"] > 0,
-        df["dx_km"] / df["dt_hours"],
-        0
-    )
+    df["speed"] = np.where(df["dt_hours"] > 0, df["dx_km"] / df["dt_hours"], 0)
 
     # Mark stationary points (low speed OR large time gap)
     df["stationary"] = (df["speed"] < speed_threshold) | (df["dt_hours"] > time_gap_threshold)
@@ -135,22 +147,32 @@ def _compute_trips_single(
         if trip_distance < 0.05 or trip_duration < 60000:  # < 50m or < 1 min
             continue
 
-        trips_list.append({
-            "start": int(trip_start_time),
-            "end": int(trip_end_time),
-            "distance_km": trip_distance,
-            "duration_ms": int(trip_duration),
-            "start_lat": df.loc[start_idx, "latitude"],
-            "start_lon": df.loc[start_idx, "longitude"],
-            "end_lat": df.loc[end_idx, "latitude"],
-            "end_lon": df.loc[end_idx, "longitude"],
-        })
+        trips_list.append(
+            {
+                "start": int(trip_start_time),
+                "end": int(trip_end_time),
+                "distance_km": trip_distance,
+                "duration_ms": int(trip_duration),
+                "start_lat": df.loc[start_idx, "latitude"],
+                "start_lon": df.loc[start_idx, "longitude"],
+                "end_lat": df.loc[end_idx, "latitude"],
+                "end_lon": df.loc[end_idx, "longitude"],
+            }
+        )
 
     if not trips_list:
-        return pd.DataFrame(columns=[
-            "start", "end", "distance_km", "duration_ms",
-            "start_lat", "start_lon", "end_lat", "end_lon"
-        ])
+        return pd.DataFrame(
+            columns=[
+                "start",
+                "end",
+                "distance_km",
+                "duration_ms",
+                "start_lat",
+                "start_lon",
+                "end_lat",
+                "end_lon",
+            ]
+        )
 
     return pd.DataFrame(trips_list)
 
@@ -217,11 +239,11 @@ def trips(
         gps_data = fetch_gps(id, start, end)
     elif data is not None:
         gps_data = data
-        if not gps_data.empty and 'timestamp' in gps_data.columns:
+        if not gps_data.empty and "timestamp" in gps_data.columns:
             if start is None:
-                start = int(gps_data['timestamp'].min())
+                start = int(gps_data["timestamp"].min())
             if end is None:
-                end = int(gps_data['timestamp'].max())
+                end = int(gps_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -230,9 +252,9 @@ def trips(
         trips_df = _compute_trips_single(gps_data, speed_threshold, time_gap_threshold)
         if id is not None:
             return {
-                'timestamp': start,
-                'duration': end - start,
-                'data': trips_df.to_dict('records') if not trips_df.empty else []
+                "timestamp": start,
+                "duration": end - start,
+                "data": trips_df.to_dict("records") if not trips_df.empty else [],
             }
         return trips_df
 
@@ -248,17 +270,12 @@ def trips(
         if gps_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (gps_data['timestamp'] >= window_start) & (gps_data['timestamp'] < window_end)
+            mask = (gps_data["timestamp"] >= window_start) & (gps_data["timestamp"] < window_end)
             window_data = gps_data[mask]
 
         trips_df = _compute_trips_single(window_data, speed_threshold, time_gap_threshold)
         value = len(trips_df) if not trips_df.empty else 0
 
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

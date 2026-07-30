@@ -35,6 +35,7 @@ BASE_TIMESTAMP = 1700028000000  # 2023-11-15 08:00:00 UTC
 # SURVEY FIXTURES
 # ============================================================================
 
+
 def create_phq9_responses() -> pd.DataFrame:
     """
     Create PHQ-9 survey responses for testing.
@@ -202,14 +203,23 @@ def create_no_survey_responses() -> pd.DataFrame:
 PHQ9_SCORING_DICT = {
     "category_list": ["depression"],
     "questions": {
-        "Little interest or pleasure in doing things": {"category": "depression", "scoring": "phq_scale"},
+        "Little interest or pleasure in doing things": {
+            "category": "depression",
+            "scoring": "phq_scale",
+        },
         "Feeling down, depressed, or hopeless": {"category": "depression", "scoring": "phq_scale"},
-        "Trouble falling or staying asleep, or sleeping too much": {"category": "depression", "scoring": "phq_scale"},
+        "Trouble falling or staying asleep, or sleeping too much": {
+            "category": "depression",
+            "scoring": "phq_scale",
+        },
         "Feeling tired or having little energy": {"category": "depression", "scoring": "phq_scale"},
         "Poor appetite or overeating": {"category": "depression", "scoring": "phq_scale"},
         "Feeling bad about yourself": {"category": "depression", "scoring": "phq_scale"},
         "Trouble concentrating on things": {"category": "depression", "scoring": "phq_scale"},
-        "Moving or speaking slowly or being fidgety": {"category": "depression", "scoring": "phq_scale"},
+        "Moving or speaking slowly or being fidgety": {
+            "category": "depression",
+            "scoring": "phq_scale",
+        },
         "Thoughts of self-harm": {"category": "depression", "scoring": "phq_scale"},
     },
     "phq_scale": {
@@ -224,12 +234,21 @@ GAD7_SCORING_DICT = {
     "category_list": ["anxiety"],
     "questions": {
         "Feeling nervous, anxious, or on edge": {"category": "anxiety", "scoring": "gad_scale"},
-        "Not being able to stop or control worrying": {"category": "anxiety", "scoring": "gad_scale"},
+        "Not being able to stop or control worrying": {
+            "category": "anxiety",
+            "scoring": "gad_scale",
+        },
         "Worrying too much about different things": {"category": "anxiety", "scoring": "gad_scale"},
         "Trouble relaxing": {"category": "anxiety", "scoring": "gad_scale"},
-        "Being so restless that it is hard to sit still": {"category": "anxiety", "scoring": "gad_scale"},
+        "Being so restless that it is hard to sit still": {
+            "category": "anxiety",
+            "scoring": "gad_scale",
+        },
         "Becoming easily annoyed or irritable": {"category": "anxiety", "scoring": "gad_scale"},
-        "Feeling afraid as if something awful might happen": {"category": "anxiety", "scoring": "gad_scale"},
+        "Feeling afraid as if something awful might happen": {
+            "category": "anxiety",
+            "scoring": "gad_scale",
+        },
     },
     "gad_scale": {
         "Not at all": 0,
@@ -243,6 +262,7 @@ GAD7_SCORING_DICT = {
 # ============================================================================
 # GAME FIXTURES
 # ============================================================================
+
 
 def create_jewels_a_game() -> pd.DataFrame:
     """
@@ -325,7 +345,9 @@ def create_spatial_span_game() -> pd.DataFrame:
 
 def create_no_game_data() -> pd.DataFrame:
     """Create empty game data."""
-    return pd.DataFrame(columns=["timestamp", "duration", "activity", "static_data", "temporal_slices"])
+    return pd.DataFrame(
+        columns=["timestamp", "duration", "activity", "static_data", "temporal_slices"]
+    )
 
 
 # Expected values for tests

@@ -31,31 +31,27 @@ def parse_mindlamp_user_agent(user_agent: Optional[str]) -> Dict[str, str]:
         - 'device_hardware': Device model (e.g., 'iPhone 13', 'Samsung Galaxy')
         Empty strings if components cannot be parsed.
     """
-    result = {
-        'mindlamp_version': '',
-        'operating_system': '',
-        'device_hardware': ''
-    }
+    result = {"mindlamp_version": "", "operating_system": "", "device_hardware": ""}
 
     if not user_agent or (isinstance(user_agent, float) and pd.isna(user_agent)):
         return result
 
     # Split by semicolon and trim whitespace
-    parts = [part.strip() for part in str(user_agent).split(';')]
+    parts = [part.strip() for part in str(user_agent).split(";")]
 
     # Extract mindLAMP version (first part after '/')
     if len(parts) >= 1:
-        version_match = re.search(r'mindLAMP[/\s]+([^\s;]+)', parts[0], re.IGNORECASE)
+        version_match = re.search(r"mindLAMP[/\s]+([^\s;]+)", parts[0], re.IGNORECASE)
         if version_match:
-            result['mindlamp_version'] = version_match.group(1)
+            result["mindlamp_version"] = version_match.group(1)
 
     # Extract OS (second part)
     if len(parts) >= 2:
-        result['operating_system'] = parts[1]
+        result["operating_system"] = parts[1]
 
     # Extract device hardware (third part)
     if len(parts) >= 3:
-        result['device_hardware'] = parts[2]
+        result["device_hardware"] = parts[2]
 
     return result
 
@@ -76,14 +72,14 @@ def extract_platform(operating_system: str) -> str:
     """
     os_lower = str(operating_system).lower()
 
-    if 'ios' in os_lower or 'iphone' in os_lower:
-        return 'iOS'
-    elif 'android' in os_lower:
-        return 'Android'
-    elif any(web in os_lower for web in ['windows', 'mac', 'linux', 'chrome', 'firefox', 'safari']):
-        return 'Web'
+    if "ios" in os_lower or "iphone" in os_lower:
+        return "iOS"
+    elif "android" in os_lower:
+        return "Android"
+    elif any(web in os_lower for web in ["windows", "mac", "linux", "chrome", "firefox", "safari"]):
+        return "Web"
     else:
-        return 'Unknown'
+        return "Unknown"
 
 
 def is_mobile_device(operating_system: str) -> bool:
@@ -101,7 +97,7 @@ def is_mobile_device(operating_system: str) -> bool:
         True if mobile (iOS or Android), False otherwise
     """
     platform = extract_platform(operating_system)
-    return platform in ['iOS', 'Android']
+    return platform in ["iOS", "Android"]
 
 
 def is_mobile_dashboard_access(device_type: str, operating_system: str) -> bool:
@@ -123,7 +119,7 @@ def is_mobile_dashboard_access(device_type: str, operating_system: str) -> bool:
     bool
         True if dashboard access from mobile device
     """
-    if str(device_type).lower() != 'dashboard':
+    if str(device_type).lower() != "dashboard":
         return False
 
     return is_mobile_device(operating_system)
@@ -147,7 +143,7 @@ def extract_mindlamp_version_number(version_string: str) -> Optional[str]:
         return None
 
     # Match semantic version pattern (X.Y.Z)
-    match = re.search(r'(\d+\.\d+\.\d+)', str(version_string))
+    match = re.search(r"(\d+\.\d+\.\d+)", str(version_string))
 
     return match.group(1) if match else None
 
@@ -170,12 +166,13 @@ def compare_versions(version1: str, version2: str) -> int:
          0 if version1 == version2
          1 if version1 > version2
     """
+
     def version_tuple(v):
         """Convert version string to tuple of integers."""
         v_clean = extract_mindlamp_version_number(v)
         if not v_clean:
             return (0, 0, 0)
-        return tuple(map(int, v_clean.split('.')))
+        return tuple(map(int, v_clean.split(".")))
 
     v1 = version_tuple(version1)
     v2 = version_tuple(version2)
@@ -189,8 +186,7 @@ def compare_versions(version1: str, version2: str) -> int:
 
 
 def parse_user_agents_dataframe(
-    df: pd.DataFrame,
-    user_agent_col: str = 'user_agent'
+    df: pd.DataFrame, user_agent_col: str = "user_agent"
 ) -> pd.DataFrame:
     """
     Parse user agent column in DataFrame and add component columns.
@@ -210,17 +206,17 @@ def parse_user_agents_dataframe(
     df = df.copy()
 
     if user_agent_col not in df.columns:
-        df['mindlamp_version'] = ''
-        df['operating_system'] = ''
-        df['device_hardware'] = ''
+        df["mindlamp_version"] = ""
+        df["operating_system"] = ""
+        df["device_hardware"] = ""
         return df
 
     # Parse user agents
     parsed = df[user_agent_col].apply(parse_mindlamp_user_agent)
 
     # Extract components into separate columns
-    df['mindlamp_version'] = parsed.apply(lambda x: x['mindlamp_version'])
-    df['operating_system'] = parsed.apply(lambda x: x['operating_system'])
-    df['device_hardware'] = parsed.apply(lambda x: x['device_hardware'])
+    df["mindlamp_version"] = parsed.apply(lambda x: x["mindlamp_version"])
+    df["operating_system"] = parsed.apply(lambda x: x["operating_system"])
+    df["device_hardware"] = parsed.apply(lambda x: x["device_hardware"])
 
     return df

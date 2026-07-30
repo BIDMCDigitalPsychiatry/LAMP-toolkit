@@ -95,7 +95,7 @@ class TestExtractSurveyResponses:
     def test_dedup_then_flatten(self):
         events = [
             make_event(duration=1000),
-            make_event(duration=9000),          # duplicate, longer -> kept
+            make_event(duration=9000),  # duplicate, longer -> kept
             make_event(timestamp=BASE_TS + 86400000, slices=SLICES_B),
         ]
         df = extract_survey_responses(events)
@@ -118,7 +118,10 @@ class TestExtractSurveyResponses:
                 "I felt anxious today": {"category": "mood", "scoring": "agree_scale"},
             },
             "agree_scale": {
-                "Strongly Agree": 3, "Agree": 2, "Disagree": 1, "Strongly Disagree": 0,
+                "Strongly Agree": 3,
+                "Agree": 2,
+                "Disagree": 1,
+                "Strongly Disagree": 0,
             },
         }
         scores = survey_score(df, scoring_dict)

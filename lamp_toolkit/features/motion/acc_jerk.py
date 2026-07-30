@@ -109,11 +109,11 @@ def acc_jerk(
         acc_data = fetch_accelerometer(id, start, end)
     elif data is not None:
         acc_data = data
-        if not acc_data.empty and 'timestamp' in acc_data.columns:
+        if not acc_data.empty and "timestamp" in acc_data.columns:
             if start is None:
-                start = int(acc_data['timestamp'].min())
+                start = int(acc_data["timestamp"].min())
             if end is None:
-                end = int(acc_data['timestamp'].max())
+                end = int(acc_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -122,9 +122,9 @@ def acc_jerk(
         jerk_df = _compute_acc_jerk_single(acc_data, threshold)
         if id is not None:
             return {
-                'timestamp': start,
-                'duration': end - start,
-                'data': jerk_df.to_dict('records') if not jerk_df.empty else []
+                "timestamp": start,
+                "duration": end - start,
+                "data": jerk_df.to_dict("records") if not jerk_df.empty else [],
             }
         return jerk_df
 
@@ -140,20 +140,15 @@ def acc_jerk(
         if acc_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (acc_data['timestamp'] >= window_start) & (acc_data['timestamp'] < window_end)
+            mask = (acc_data["timestamp"] >= window_start) & (acc_data["timestamp"] < window_end)
             window_data = acc_data[mask]
 
         jerk_df = _compute_acc_jerk_single(window_data, threshold)
         if jerk_df.empty:
             value = None
         else:
-            value = float(jerk_df['acc_jerk'].mean())
+            value = float(jerk_df["acc_jerk"].mean())
 
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

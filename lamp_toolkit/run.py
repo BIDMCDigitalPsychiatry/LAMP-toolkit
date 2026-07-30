@@ -83,65 +83,237 @@ log = logging.getLogger("lamp_toolkit")
 #   - has_source=True: Dynamic sources from HealthKit/Health Connect (actual bundle IDs flow through)
 FEATURE_REGISTRY: Dict[str, Dict[str, Any]] = {
     # Location features (native GPS sensor)
-    "hometime": {"func": hometime, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-    "entropy": {"func": entropy, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-    "trips": {"func": trips, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-    "significant_locations": {"func": significant_locations, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-    "trip_distance": {"func": trip_distance, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-    "trip_duration": {"func": trip_duration, "params": {}, "fetcher": fetch_gps, "has_source": False, "static_source": "native"},
-
+    "hometime": {
+        "func": hometime,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "entropy": {
+        "func": entropy,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "trips": {
+        "func": trips,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "significant_locations": {
+        "func": significant_locations,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "trip_distance": {
+        "func": trip_distance,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "trip_duration": {
+        "func": trip_duration,
+        "params": {},
+        "fetcher": fetch_gps,
+        "has_source": False,
+        "static_source": "native",
+    },
     # Screen features - native (individual screen state events from device APIs)
-    "screen_duration": {"func": screen_duration, "params": {}, "fetcher": fetch_device_state, "has_source": False, "static_source": "native"},
-    "screen_unlocks": {"func": screen_unlocks, "params": {}, "fetcher": fetch_device_state, "has_source": False, "static_source": "native"},
-    "screen_active": {"func": screen_active, "params": {}, "fetcher": fetch_device_state, "has_source": False, "static_source": "native"},
-    "inactive_duration": {"func": inactive_duration, "params": {}, "fetcher": fetch_device_state, "has_source": False, "static_source": "native"},
-
+    "screen_duration": {
+        "func": screen_duration,
+        "params": {},
+        "fetcher": fetch_device_state,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "screen_unlocks": {
+        "func": screen_unlocks,
+        "params": {},
+        "fetcher": fetch_device_state,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "screen_active": {
+        "func": screen_active,
+        "params": {},
+        "fetcher": fetch_device_state,
+        "has_source": False,
+        "static_source": "native",
+    },
+    "inactive_duration": {
+        "func": inactive_duration,
+        "params": {},
+        "fetcher": fetch_device_state,
+        "has_source": False,
+        "static_source": "native",
+    },
     # Screen features - SensorKit (pre-aggregated stats from iOS SensorKit)
-    "screen_wakes": {"func": screen_wakes, "params": {}, "fetcher": fetch_device_usage, "has_source": False, "static_source": "sensorkit"},
-    "screen_unlock_duration": {"func": screen_unlock_duration, "params": {}, "fetcher": fetch_device_usage, "has_source": False, "static_source": "sensorkit"},
-
+    "screen_wakes": {
+        "func": screen_wakes,
+        "params": {},
+        "fetcher": fetch_device_usage,
+        "has_source": False,
+        "static_source": "sensorkit",
+    },
+    "screen_unlock_duration": {
+        "func": screen_unlock_duration,
+        "params": {},
+        "fetcher": fetch_device_usage,
+        "has_source": False,
+        "static_source": "sensorkit",
+    },
     # Communication features - native telephony APIs
     # has_source=True allows for potential SensorKit telephony data which includes source
-    "call_number": {"func": call_number, "params": {}, "fetcher": fetch_telephony, "has_source": True},
-    "call_number_incoming": {"func": call_number, "params": {"direction": "incoming"}, "fetcher": fetch_telephony, "has_source": True},
-    "call_number_outgoing": {"func": call_number, "params": {"direction": "outgoing"}, "fetcher": fetch_telephony, "has_source": True},
-    "call_duration": {"func": call_duration, "params": {}, "fetcher": fetch_telephony, "has_source": True},
-    "call_degree": {"func": call_degree, "params": {}, "fetcher": fetch_telephony, "has_source": True},
-
+    "call_number": {
+        "func": call_number,
+        "params": {},
+        "fetcher": fetch_telephony,
+        "has_source": True,
+    },
+    "call_number_incoming": {
+        "func": call_number,
+        "params": {"direction": "incoming"},
+        "fetcher": fetch_telephony,
+        "has_source": True,
+    },
+    "call_number_outgoing": {
+        "func": call_number,
+        "params": {"direction": "outgoing"},
+        "fetcher": fetch_telephony,
+        "has_source": True,
+    },
+    "call_duration": {
+        "func": call_duration,
+        "params": {},
+        "fetcher": fetch_telephony,
+        "has_source": True,
+    },
+    "call_degree": {
+        "func": call_degree,
+        "params": {},
+        "fetcher": fetch_telephony,
+        "has_source": True,
+    },
     # Communication features - native messaging APIs
-    "text_number": {"func": text_number, "params": {}, "fetcher": fetch_messages, "has_source": True},
-    "text_number_incoming": {"func": text_number, "params": {"direction": "incoming"}, "fetcher": fetch_messages, "has_source": True},
-    "text_number_outgoing": {"func": text_number, "params": {"direction": "outgoing"}, "fetcher": fetch_messages, "has_source": True},
-    "text_degree": {"func": text_degree, "params": {}, "fetcher": fetch_messages, "has_source": True},
-
+    "text_number": {
+        "func": text_number,
+        "params": {},
+        "fetcher": fetch_messages,
+        "has_source": True,
+    },
+    "text_number_incoming": {
+        "func": text_number,
+        "params": {"direction": "incoming"},
+        "fetcher": fetch_messages,
+        "has_source": True,
+    },
+    "text_number_outgoing": {
+        "func": text_number,
+        "params": {"direction": "outgoing"},
+        "fetcher": fetch_messages,
+        "has_source": True,
+    },
+    "text_degree": {
+        "func": text_degree,
+        "params": {},
+        "fetcher": fetch_messages,
+        "has_source": True,
+    },
     # Health features - dynamic sources from HealthKit/Health Connect
     # Bundle IDs (e.g., com.apple.health, com.fitbit.FitbitMobile) flow through as source
     "step_count": {"func": step_count, "params": {}, "fetcher": fetch_steps, "has_source": True},
-    "sleep_duration": {"func": sleep_duration, "params": {}, "fetcher": fetch_sleep, "has_source": True},
-    "battery_level": {"func": battery_level, "params": {}, "fetcher": fetch_device_state, "has_source": False, "static_source": "native"},
-
+    "sleep_duration": {
+        "func": sleep_duration,
+        "params": {},
+        "fetcher": fetch_sleep,
+        "has_source": True,
+    },
+    "battery_level": {
+        "func": battery_level,
+        "params": {},
+        "fetcher": fetch_device_state,
+        "has_source": False,
+        "static_source": "native",
+    },
     # Heart rate features - dynamic sources from HealthKit/Health Connect
-    "heart_rate": {"func": heart_rate, "params": {"feature": "mean"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "mean_hr": {"func": heart_rate, "params": {"feature": "mean"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "min_hr": {"func": heart_rate, "params": {"feature": "min"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "max_hr": {"func": heart_rate, "params": {"feature": "max"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "std_hr": {"func": heart_rate, "params": {"feature": "std"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "median_hr": {"func": heart_rate, "params": {"feature": "median"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "resting_hr": {"func": heart_rate, "params": {"feature": "resting"}, "fetcher": fetch_heart_rate, "has_source": True},
-    "hrv_rmssd": {"func": heart_rate, "params": {"feature": "hrv_rmssd"}, "fetcher": fetch_heart_rate, "has_source": True},
-
+    "heart_rate": {
+        "func": heart_rate,
+        "params": {"feature": "mean"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "mean_hr": {
+        "func": heart_rate,
+        "params": {"feature": "mean"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "min_hr": {
+        "func": heart_rate,
+        "params": {"feature": "min"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "max_hr": {
+        "func": heart_rate,
+        "params": {"feature": "max"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "std_hr": {
+        "func": heart_rate,
+        "params": {"feature": "std"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "median_hr": {
+        "func": heart_rate,
+        "params": {"feature": "median"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "resting_hr": {
+        "func": heart_rate,
+        "params": {"feature": "resting"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
+    "hrv_rmssd": {
+        "func": heart_rate,
+        "params": {"feature": "hrv_rmssd"},
+        "fetcher": fetch_heart_rate,
+        "has_source": True,
+    },
     # Motion features (native accelerometer sensor)
-    "acc_jerk": {"func": acc_jerk, "params": {}, "fetcher": fetch_accelerometer, "has_source": False, "static_source": "native"},
-
+    "acc_jerk": {
+        "func": acc_jerk,
+        "params": {},
+        "fetcher": fetch_accelerometer,
+        "has_source": False,
+        "static_source": "native",
+    },
     # Device features (native Bluetooth sensor)
-    "nearby_device_count": {"func": nearby_device_count, "params": {}, "fetcher": fetch_nearby_devices, "has_source": False, "static_source": "native"},
+    "nearby_device_count": {
+        "func": nearby_device_count,
+        "params": {},
+        "fetcher": fetch_nearby_devices,
+        "has_source": False,
+        "static_source": "native",
+    },
 }
 
 # Features that require fetching large amounts of data (e.g., accelerometer)
 # and are excluded from the default "all features" list to avoid timeouts.
 # Users can still request these explicitly by name.
 EXPENSIVE_FEATURES = {
-    "acc_jerk",           # Requires full accelerometer data
+    "acc_jerk",  # Requires full accelerometer data
     "inactive_duration",  # Requires full accelerometer data
 }
 
@@ -430,8 +602,7 @@ def run_granular(
     if unknown_features:
         available = ", ".join(list_features())
         raise ValueError(
-            f"Unknown features: {unknown_features}. "
-            f"Available features: {available}"
+            f"Unknown features: {unknown_features}. " f"Available features: {available}"
         )
 
     # Resolve IDs to participant list
@@ -492,6 +663,7 @@ def run_granular(
                 log.error(f"Error extracting {feature_name} for {participant}: {e}")
                 if print_logs:
                     import traceback
+
                     traceback.print_exc()
 
             # Print progress
@@ -518,6 +690,7 @@ def run_granular(
     # Save if path specified
     if path_to_save:
         import os
+
         os.makedirs(path_to_save, exist_ok=True)
         for feature_name, df in result_dfs.items():
             if not df.empty:
@@ -657,11 +830,7 @@ def run(
                 if merged is None:
                     merged = source_df
                 else:
-                    merged = merged.merge(
-                        source_df,
-                        on=["id", "timestamp"],
-                        how="outer"
-                    )
+                    merged = merged.merge(source_df, on=["id", "timestamp"], how="outer")
         else:
             # Single source or no source - use simple feature name
             feature_df = df[["id", "timestamp", "value"]].copy()
@@ -671,11 +840,7 @@ def run(
             if merged is None:
                 merged = feature_df
             else:
-                merged = merged.merge(
-                    feature_df,
-                    on=["id", "timestamp"],
-                    how="outer"
-                )
+                merged = merged.merge(feature_df, on=["id", "timestamp"], how="outer")
 
     if merged is None:
         return pd.DataFrame()

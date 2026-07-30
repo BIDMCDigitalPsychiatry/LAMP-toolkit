@@ -10,7 +10,9 @@ from typing import Optional, Union, Dict
 import pandas as pd
 
 from lamp_toolkit.core.data_fetchers import fetch_gps
-from lamp_toolkit.features.location.significant_locations import _compute_significant_locations_single
+from lamp_toolkit.features.location.significant_locations import (
+    _compute_significant_locations_single,
+)
 
 
 def _compute_hometime_single(gps_data: pd.DataFrame, **sig_loc_kwargs) -> Optional[int]:
@@ -92,11 +94,11 @@ def hometime(
     elif data is not None:
         gps_data = data
         # Infer start/end from data if not provided
-        if not gps_data.empty and 'timestamp' in gps_data.columns:
+        if not gps_data.empty and "timestamp" in gps_data.columns:
             if start is None:
-                start = int(gps_data['timestamp'].min())
+                start = int(gps_data["timestamp"].min())
             if end is None:
-                end = int(gps_data['timestamp'].max())
+                end = int(gps_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -109,10 +111,7 @@ def hometime(
         raise ValueError("'start' and 'end' are required when using resolution")
 
     n_windows = max(1, int((end - start) / resolution))
-    windows = [
-        (start + i * resolution, start + (i + 1) * resolution)
-        for i in range(n_windows)
-    ]
+    windows = [(start + i * resolution, start + (i + 1) * resolution) for i in range(n_windows)]
 
     results = []
     for window_start, window_end in windows:
@@ -120,15 +119,10 @@ def hometime(
         if gps_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (gps_data['timestamp'] >= window_start) & (gps_data['timestamp'] < window_end)
+            mask = (gps_data["timestamp"] >= window_start) & (gps_data["timestamp"] < window_end)
             window_data = gps_data[mask]
 
         value = _compute_hometime_single(window_data, **sig_loc_kwargs)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

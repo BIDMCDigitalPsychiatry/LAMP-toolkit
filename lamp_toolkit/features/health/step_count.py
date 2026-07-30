@@ -166,11 +166,11 @@ def step_count(
         steps_data = fetch_steps(id, start, end)
     elif data is not None:
         steps_data = data
-        if not steps_data.empty and 'timestamp' in steps_data.columns:
+        if not steps_data.empty and "timestamp" in steps_data.columns:
             if start is None:
-                start = int(steps_data['timestamp'].min())
+                start = int(steps_data["timestamp"].min())
             if end is None:
-                end = int(steps_data['timestamp'].max())
+                end = int(steps_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -183,25 +183,19 @@ def step_count(
         raise ValueError("'start' and 'end' are required when using resolution")
 
     n_windows = max(1, int((end - start) / resolution))
-    windows = [
-        (start + i * resolution, start + (i + 1) * resolution)
-        for i in range(n_windows)
-    ]
+    windows = [(start + i * resolution, start + (i + 1) * resolution) for i in range(n_windows)]
 
     results = []
     for window_start, window_end in windows:
         if steps_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (steps_data['timestamp'] >= window_start) & (steps_data['timestamp'] < window_end)
+            mask = (steps_data["timestamp"] >= window_start) & (
+                steps_data["timestamp"] < window_end
+            )
             window_data = steps_data[mask]
 
         value = _compute_step_count_single(window_data, data_type=data_type)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

@@ -60,11 +60,11 @@ def text_degree(
         messages_data = fetch_messages(id, start, end)
     elif data is not None:
         messages_data = data
-        if not messages_data.empty and 'timestamp' in messages_data.columns:
+        if not messages_data.empty and "timestamp" in messages_data.columns:
             if start is None:
-                start = int(messages_data['timestamp'].min())
+                start = int(messages_data["timestamp"].min())
             if end is None:
-                end = int(messages_data['timestamp'].max())
+                end = int(messages_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -82,9 +82,11 @@ def text_degree(
         if messages_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (messages_data['timestamp'] >= window_start) & (messages_data['timestamp'] < window_end)
+            mask = (messages_data["timestamp"] >= window_start) & (
+                messages_data["timestamp"] < window_end
+            )
             window_data = messages_data[mask]
         value = _compute_text_degree_single(window_data)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

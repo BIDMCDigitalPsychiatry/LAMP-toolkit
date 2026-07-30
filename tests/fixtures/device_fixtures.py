@@ -47,9 +47,21 @@ def create_typical_nearby_devices() -> pd.DataFrame:
     """
     devices = [
         {"timestamp": BASE_TIMESTAMP, "type": "bluetooth", "address": "device_A"},
-        {"timestamp": BASE_TIMESTAMP + 10 * MS_IN_MINUTE, "type": "bluetooth", "address": "device_B"},
-        {"timestamp": BASE_TIMESTAMP + 20 * MS_IN_MINUTE, "type": "bluetooth", "address": "device_A"},  # duplicate
-        {"timestamp": BASE_TIMESTAMP + 30 * MS_IN_MINUTE, "type": "bluetooth", "address": "device_C"},
+        {
+            "timestamp": BASE_TIMESTAMP + 10 * MS_IN_MINUTE,
+            "type": "bluetooth",
+            "address": "device_B",
+        },
+        {
+            "timestamp": BASE_TIMESTAMP + 20 * MS_IN_MINUTE,
+            "type": "bluetooth",
+            "address": "device_A",
+        },  # duplicate
+        {
+            "timestamp": BASE_TIMESTAMP + 30 * MS_IN_MINUTE,
+            "type": "bluetooth",
+            "address": "device_C",
+        },
         {"timestamp": BASE_TIMESTAMP + 40 * MS_IN_MINUTE, "type": "wifi", "address": "network_X"},
         {"timestamp": BASE_TIMESTAMP + 50 * MS_IN_MINUTE, "type": "wifi", "address": "network_Y"},
     ]

@@ -52,8 +52,7 @@ def deduplicate_survey_events(events: List[Dict[str, Any]]) -> List[Dict[str, An
     for event in events:
         slices = event.get("temporal_slices")
         match_index = next(
-            (i for i, kept in enumerate(deduplicated)
-             if kept.get("temporal_slices") == slices),
+            (i for i, kept in enumerate(deduplicated) if kept.get("temporal_slices") == slices),
             None,
         )
         if match_index is None:
@@ -92,8 +91,11 @@ def flatten_survey_events(
     rows = [
         {
             "timestamp": event["timestamp"],
-            "survey": survey_names[event["activity"]] if survey_names is not None
-                      else event.get("activity"),
+            "survey": (
+                survey_names[event["activity"]]
+                if survey_names is not None
+                else event.get("activity")
+            ),
             **slice_,
         }
         for event in events

@@ -15,6 +15,7 @@ from datetime import datetime, date
 
 try:
     import LAMP
+
     LAMP_AVAILABLE = True
 except ImportError:
     LAMP_AVAILABLE = False
@@ -38,7 +39,7 @@ def _resolve_activity_events(
                 "Install with: pip install LAMP-core"
             )
 
-        events = LAMP.ActivityEvent.all_by_participant(data)['data']
+        events = LAMP.ActivityEvent.all_by_participant(data)["data"]
 
         if not events:
             return pd.DataFrame()
@@ -49,9 +50,7 @@ def _resolve_activity_events(
 
 
 def _resolve_analytics_data(
-    data: Union[str, pd.DataFrame],
-    start_time: Optional[int] = None,
-    end_time: Optional[int] = None
+    data: Union[str, pd.DataFrame], start_time: Optional[int] = None, end_time: Optional[int] = None
 ) -> pd.DataFrame:
     """
     Resolve analytics sensor data from either participant ID or DataFrame.
@@ -67,11 +66,8 @@ def _resolve_analytics_data(
             )
 
         events = LAMP.SensorEvent.all_by_participant(
-            data,
-            origin='lamp.analytics',
-            _from=start_time,
-            to=end_time
-        )['data']
+            data, origin="lamp.analytics", _from=start_time, to=end_time
+        )["data"]
 
         if not events:
             return pd.DataFrame()
@@ -79,9 +75,9 @@ def _resolve_analytics_data(
         # Convert to DataFrame with flattened data
         rows = []
         for event in events:
-            row = {'timestamp': event.get('timestamp')}
-            if 'data' in event and isinstance(event['data'], dict):
-                row.update(event['data'])
+            row = {"timestamp": event.get("timestamp")}
+            if "data" in event and isinstance(event["data"], dict):
+                row.update(event["data"])
             rows.append(row)
 
         return pd.DataFrame(rows)
@@ -119,33 +115,37 @@ def calculate_days_since_last_login(
         return None
 
     # Filter for login events
-    login_events = analytics_data[
-        analytics_data.apply(
-            lambda row: row.get('data', {}).get('type') == 'login'
-            if isinstance(row.get('data'), dict) else False,
-            axis=1
-        )
-    ] if 'data' in analytics_data.columns else pd.DataFrame()
+    login_events = (
+        analytics_data[
+            analytics_data.apply(
+                lambda row: (
+                    row.get("data", {}).get("type") == "login"
+                    if isinstance(row.get("data"), dict)
+                    else False
+                ),
+                axis=1,
+            )
+        ]
+        if "data" in analytics_data.columns
+        else pd.DataFrame()
+    )
 
     # Handle case where data is already extracted
-    if login_events.empty and 'type' in analytics_data.columns:
-        login_events = analytics_data[analytics_data['type'] == 'login']
+    if login_events.empty and "type" in analytics_data.columns:
+        login_events = analytics_data[analytics_data["type"] == "login"]
 
     if login_events.empty:
         return None
 
     # Get most recent timestamp
-    most_recent = login_events['timestamp'].max()
+    most_recent = login_events["timestamp"].max()
     now = now_epoch()
     days_since = (now - most_recent) / MS_IN_DAY
 
     return int(days_since)
 
 
-def get_login_frequency(
-    analytics_data: pd.DataFrame,
-    days_back: int = 30
-) -> Dict:
+def get_login_frequency(analytics_data: pd.DataFrame, days_back: int = 30) -> Dict:
     """
     Calculate login frequency metrics.
 
@@ -168,11 +168,11 @@ def get_login_frequency(
     """
     if analytics_data.empty:
         return {
-            'total_logins': 0,
-            'unique_login_days': 0,
-            'days_with_no_login': days_back,
-            'avg_logins_per_day': 0.0,
-            'longest_gap_days': None
+            "total_logins": 0,
+            "unique_login_days": 0,
+            "days_with_no_login": days_back,
+            "avg_logins_per_day": 0.0,
+            "longest_gap_days": None,
         }
 
     # Calculate time range
@@ -181,19 +181,21 @@ def get_login_frequency(
 
     # Filter by time range
     df = analytics_data[
-        (analytics_data['timestamp'] >= start_time) &
-        (analytics_data['timestamp'] <= end_time)
+        (analytics_data["timestamp"] >= start_time) & (analytics_data["timestamp"] <= end_time)
     ].copy()
 
     # Filter for login events
-    if 'type' in df.columns:
-        login_df = df[df['type'] == 'login']
-    elif 'data' in df.columns:
+    if "type" in df.columns:
+        login_df = df[df["type"] == "login"]
+    elif "data" in df.columns:
         login_df = df[
             df.apply(
-                lambda row: row.get('data', {}).get('type') == 'login'
-                if isinstance(row.get('data'), dict) else False,
-                axis=1
+                lambda row: (
+                    row.get("data", {}).get("type") == "login"
+                    if isinstance(row.get("data"), dict)
+                    else False
+                ),
+                axis=1,
             )
         ]
     else:
@@ -201,38 +203,38 @@ def get_login_frequency(
 
     if login_df.empty:
         return {
-            'total_logins': 0,
-            'unique_login_days': 0,
-            'days_with_no_login': days_back,
-            'avg_logins_per_day': 0.0,
-            'longest_gap_days': None
+            "total_logins": 0,
+            "unique_login_days": 0,
+            "days_with_no_login": days_back,
+            "avg_logins_per_day": 0.0,
+            "longest_gap_days": None,
         }
 
     # Convert to dates
-    login_df['date'] = pd.to_datetime(login_df['timestamp'], unit='ms').dt.date
+    login_df["date"] = pd.to_datetime(login_df["timestamp"], unit="ms").dt.date
 
     # Calculate metrics
     total_logins = len(login_df)
-    unique_login_days = login_df['date'].nunique()
+    unique_login_days = login_df["date"].nunique()
     days_with_no_login = days_back - unique_login_days
     avg_logins_per_day = total_logins / days_back if days_back > 0 else 0
 
     # Calculate longest gap
-    sorted_timestamps = sorted(login_df['timestamp'])
+    sorted_timestamps = sorted(login_df["timestamp"])
     gaps = []
     for i in range(1, len(sorted_timestamps)):
-        gap_ms = sorted_timestamps[i] - sorted_timestamps[i-1]
+        gap_ms = sorted_timestamps[i] - sorted_timestamps[i - 1]
         gap_days = gap_ms / MS_IN_DAY
         gaps.append(gap_days)
 
     longest_gap_days = max(gaps) if gaps else None
 
     return {
-        'total_logins': total_logins,
-        'unique_login_days': unique_login_days,
-        'days_with_no_login': days_with_no_login,
-        'avg_logins_per_day': avg_logins_per_day,
-        'longest_gap_days': longest_gap_days
+        "total_logins": total_logins,
+        "unique_login_days": unique_login_days,
+        "days_with_no_login": days_with_no_login,
+        "avg_logins_per_day": avg_logins_per_day,
+        "longest_gap_days": longest_gap_days,
     }
 
 
@@ -263,12 +265,12 @@ def calculate_days_since_last_activity(
     activity_events = _resolve_activity_events(data)
 
     if activity_events.empty:
-        return 'NA'
+        return "NA"
 
-    if 'timestamp' not in activity_events.columns:
-        return 'NA'
+    if "timestamp" not in activity_events.columns:
+        return "NA"
 
-    last_timestamp = activity_events['timestamp'].max()
+    last_timestamp = activity_events["timestamp"].max()
     now = now_epoch()
     days_since = (now - last_timestamp) // MS_IN_DAY
 
@@ -276,9 +278,7 @@ def calculate_days_since_last_activity(
 
 
 def get_engagement_timeline(
-    analytics_data: pd.DataFrame,
-    activity_events: pd.DataFrame,
-    days_back: int = 30
+    analytics_data: pd.DataFrame, activity_events: pd.DataFrame, days_back: int = 30
 ) -> pd.DataFrame:
     """
     Get daily engagement timeline.
@@ -308,41 +308,40 @@ def get_engagement_timeline(
 
     # Create date range
     date_range = pd.date_range(
-        start=pd.Timestamp.fromtimestamp(start_time/1000),
-        end=pd.Timestamp.fromtimestamp(end_time/1000),
-        freq='D'
+        start=pd.Timestamp.fromtimestamp(start_time / 1000),
+        end=pd.Timestamp.fromtimestamp(end_time / 1000),
+        freq="D",
     )
 
     timeline_data = []
 
     # Process login events
     login_dates = set()
-    if not analytics_data.empty and 'timestamp' in analytics_data.columns:
-        if 'type' in analytics_data.columns:
-            login_df = analytics_data[analytics_data['type'] == 'login']
+    if not analytics_data.empty and "timestamp" in analytics_data.columns:
+        if "type" in analytics_data.columns:
+            login_df = analytics_data[analytics_data["type"] == "login"]
         else:
             login_df = analytics_data
 
         if not login_df.empty:
             login_df = login_df[
-                (login_df['timestamp'] >= start_time) &
-                (login_df['timestamp'] <= end_time)
+                (login_df["timestamp"] >= start_time) & (login_df["timestamp"] <= end_time)
             ].copy()
-            login_df['date'] = pd.to_datetime(login_df['timestamp'], unit='ms').dt.date
-            login_counts = login_df.groupby('date').size().to_dict()
+            login_df["date"] = pd.to_datetime(login_df["timestamp"], unit="ms").dt.date
+            login_counts = login_df.groupby("date").size().to_dict()
         else:
             login_counts = {}
     else:
         login_counts = {}
 
     # Process activity events
-    if not activity_events.empty and 'timestamp' in activity_events.columns:
+    if not activity_events.empty and "timestamp" in activity_events.columns:
         act_df = activity_events[
-            (activity_events['timestamp'] >= start_time) &
-            (activity_events['timestamp'] <= end_time)
+            (activity_events["timestamp"] >= start_time)
+            & (activity_events["timestamp"] <= end_time)
         ].copy()
-        act_df['date'] = pd.to_datetime(act_df['timestamp'], unit='ms').dt.date
-        activity_counts = act_df.groupby('date').size().to_dict()
+        act_df["date"] = pd.to_datetime(act_df["timestamp"], unit="ms").dt.date
+        activity_counts = act_df.groupby("date").size().to_dict()
     else:
         activity_counts = {}
 
@@ -351,12 +350,14 @@ def get_engagement_timeline(
         login_count = login_counts.get(date_only, 0)
         activity_count = activity_counts.get(date_only, 0)
 
-        timeline_data.append({
-            'date': date_only,
-            'login_count': login_count,
-            'activity_count': activity_count,
-            'any_engagement': login_count > 0 or activity_count > 0
-        })
+        timeline_data.append(
+            {
+                "date": date_only,
+                "login_count": login_count,
+                "activity_count": activity_count,
+                "any_engagement": login_count > 0 or activity_count > 0,
+            }
+        )
 
     return pd.DataFrame(timeline_data)
 
@@ -365,7 +366,7 @@ def calculate_engagement_score(
     analytics_data: pd.DataFrame,
     activity_events: pd.DataFrame,
     gps_dq: Optional[float] = None,
-    days_back: int = 7
+    days_back: int = 7,
 ) -> Dict:
     """
     Calculate composite engagement score.
@@ -394,10 +395,14 @@ def calculate_engagement_score(
     days_since_activity = calculate_days_since_last_activity(activity_events)
 
     # Calculate component scores (0-100)
-    login_score = min(100, (login_freq['unique_login_days'] / days_back) * 100) if days_back > 0 else 0
+    login_score = (
+        min(100, (login_freq["unique_login_days"] / days_back) * 100) if days_back > 0 else 0
+    )
 
     if isinstance(days_since_activity, int):
-        activity_score = 100 if days_since_activity == 0 else max(0, 100 - (days_since_activity * 10))
+        activity_score = (
+            100 if days_since_activity == 0 else max(0, 100 - (days_since_activity * 10))
+        )
     else:
         activity_score = 0
 
@@ -405,20 +410,20 @@ def calculate_engagement_score(
 
     # Composite score (weighted average)
     engagement_score = (
-        login_score * 0.3 +      # 30% weight on logins
-        activity_score * 0.4 +   # 40% weight on activities
-        gps_score * 0.3          # 30% weight on GPS DQ
+        login_score * 0.3  # 30% weight on logins
+        + activity_score * 0.4  # 40% weight on activities
+        + gps_score * 0.3  # 30% weight on GPS DQ
     )
 
     return {
-        'engagement_score': round(engagement_score, 1),
-        'login_score': round(login_score, 1),
-        'activity_score': round(activity_score, 1),
-        'gps_score': round(gps_score, 1),
-        'days_since_login': days_since_login,
-        'days_since_activity': days_since_activity,
-        'unique_login_days': login_freq['unique_login_days'],
-        'gps_dq': gps_dq
+        "engagement_score": round(engagement_score, 1),
+        "login_score": round(login_score, 1),
+        "activity_score": round(activity_score, 1),
+        "gps_score": round(gps_score, 1),
+        "days_since_login": days_since_login,
+        "days_since_activity": days_since_activity,
+        "unique_login_days": login_freq["unique_login_days"],
+        "gps_dq": gps_dq,
     }
 
 
@@ -428,7 +433,7 @@ def identify_disengaged(
     gps_dq: Optional[float] = None,
     days_without_activity: int = 7,
     days_without_login: int = 3,
-    gps_dq_threshold: float = 0.5
+    gps_dq_threshold: float = 0.5,
 ) -> Dict:
     """
     Identify if participant is disengaged based on multiple criteria.
@@ -459,20 +464,22 @@ def identify_disengaged(
     disengagement_reasons = []
 
     if isinstance(days_since_activity, int) and days_since_activity >= days_without_activity:
-        disengagement_reasons.append(f'No activity in {days_since_activity} days')
+        disengagement_reasons.append(f"No activity in {days_since_activity} days")
 
     if days_since_login is not None and days_since_login >= days_without_login:
-        disengagement_reasons.append(f'No login in {days_since_login} days')
+        disengagement_reasons.append(f"No login in {days_since_login} days")
 
     if gps_dq is not None and gps_dq < gps_dq_threshold:
-        disengagement_reasons.append(f'Low GPS DQ ({gps_dq:.1%})')
+        disengagement_reasons.append(f"Low GPS DQ ({gps_dq:.1%})")
 
     is_disengaged = len(disengagement_reasons) > 0
 
     return {
-        'days_since_login': days_since_login,
-        'days_since_activity': days_since_activity,
-        'gps_dq': gps_dq,
-        'is_disengaged': is_disengaged,
-        'disengagement_reasons': '; '.join(disengagement_reasons) if disengagement_reasons else None
+        "days_since_login": days_since_login,
+        "days_since_activity": days_since_activity,
+        "gps_dq": gps_dq,
+        "is_disengaged": is_disengaged,
+        "disengagement_reasons": (
+            "; ".join(disengagement_reasons) if disengagement_reasons else None
+        ),
     }

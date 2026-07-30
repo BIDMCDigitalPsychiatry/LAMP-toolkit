@@ -74,7 +74,9 @@ def survey_score(
             scores[category] += item_score
 
     # Remove categories with no responses
-    scores = {k: v for k, v in scores.items() if v > 0 or _has_responses(survey_data, questions_config, k)}
+    scores = {
+        k: v for k, v in scores.items() if v > 0 or _has_responses(survey_data, questions_config, k)
+    }
 
     return scores
 

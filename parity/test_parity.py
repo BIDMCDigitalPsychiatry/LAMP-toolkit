@@ -19,14 +19,23 @@ GOLDEN = HERE / "golden" / "results.json"
 @pytest.mark.skipif(not GOLDEN.exists(), reason="no golden file yet")
 def test_parity_statuses_match_golden():
     from parity.run import main
-    results = main(["--data", str(HERE / "data" / "synthetic"),
-                    "--report", str(HERE / "report.md"),
-                    "--json-out", str(HERE / "report.json")])
+
+    results = main(
+        [
+            "--data",
+            str(HERE / "data" / "synthetic"),
+            "--report",
+            str(HERE / "report.md"),
+            "--json-out",
+            str(HERE / "report.json"),
+        ]
+    )
     got = {(r["participant"], r["feature"]): r["status"] for r in results}
-    want = {(r["participant"], r["feature"]): r["status"]
-            for r in json.loads(GOLDEN.read_text())}
-    changed = {k: (want.get(k), got.get(k))
-               for k in set(want) | set(got) if want.get(k) != got.get(k)}
+    want = {(r["participant"], r["feature"]): r["status"] for r in json.loads(GOLDEN.read_text())}
+    changed = {
+        k: (want.get(k), got.get(k)) for k in set(want) | set(got) if want.get(k) != got.get(k)
+    }
     assert not changed, (
         "parity statuses changed vs golden (old, new): "
-        f"{changed} — if intentional, refresh with --update-golden")
+        f"{changed} — if intentional, refresh with --update-golden"
+    )

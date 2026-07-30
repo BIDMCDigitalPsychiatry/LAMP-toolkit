@@ -19,7 +19,11 @@ def _compute_visit_time_single(
     if visits_data.empty:
         return None
 
-    required_cols = {"locationCategoryRepresentation", "arrivalDateInterval", "departureDateInterval"}
+    required_cols = {
+        "locationCategoryRepresentation",
+        "arrivalDateInterval",
+        "departureDateInterval",
+    }
     if not required_cols.issubset(visits_data.columns):
         return None
 
@@ -81,11 +85,11 @@ def visit_time(
         visits_data = fetch_visits(id, start, end)
     elif data is not None:
         visits_data = data
-        if not visits_data.empty and 'timestamp' in visits_data.columns:
+        if not visits_data.empty and "timestamp" in visits_data.columns:
             if start is None:
-                start = int(visits_data['timestamp'].min())
+                start = int(visits_data["timestamp"].min())
             if end is None:
-                end = int(visits_data['timestamp'].max())
+                end = int(visits_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -103,9 +107,11 @@ def visit_time(
         if visits_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (visits_data['timestamp'] >= window_start) & (visits_data['timestamp'] < window_end)
+            mask = (visits_data["timestamp"] >= window_start) & (
+                visits_data["timestamp"] < window_end
+            )
             window_data = visits_data[mask]
         value = _compute_visit_time_single(window_data, category)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

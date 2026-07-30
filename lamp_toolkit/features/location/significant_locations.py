@@ -127,8 +127,10 @@ def _merge_nearby_clusters(
         should_merge = False
         for m_cluster in merged:
             dist = haversine_m(
-                cluster["latitude"], cluster["longitude"],
-                m_cluster["latitude"], m_cluster["longitude"]
+                cluster["latitude"],
+                cluster["longitude"],
+                m_cluster["latitude"],
+                m_cluster["longitude"],
             )
             if dist < max_distance_m:
                 # Merge into the larger cluster
@@ -156,9 +158,7 @@ def _compute_significant_locations_single(
 ) -> pd.DataFrame:
     """Compute significant locations for a single time window (internal)."""
     if gps_data.empty:
-        return pd.DataFrame(columns=[
-            "latitude", "longitude", "rank", "proportion", "duration_ms"
-        ])
+        return pd.DataFrame(columns=["latitude", "longitude", "rank", "proportion", "duration_ms"])
 
     # Work with a copy
     df = gps_data.copy()
@@ -178,9 +178,7 @@ def _compute_significant_locations_single(
     cluster_counts = cluster_counts[cluster_counts["count"] > min_count]
 
     if cluster_counts.empty:
-        return pd.DataFrame(columns=[
-            "latitude", "longitude", "rank", "proportion", "duration_ms"
-        ])
+        return pd.DataFrame(columns=["latitude", "longitude", "rank", "proportion", "duration_ms"])
 
     # Sort by count descending
     cluster_counts = cluster_counts.sort_values("count", ascending=False).reset_index(drop=True)
@@ -197,13 +195,17 @@ def _compute_significant_locations_single(
 
     for idx, row in cluster_counts.iterrows():
         duration = _calculate_location_duration(df, idx)
-        clusters.append({
-            "latitude": row["lat_round"],
-            "longitude": row["lon_round"],
-            "proportion": row["count"] / total_clustered_points if total_clustered_points > 0 else 0,
-            "duration_ms": duration,
-            "rank": idx,
-        })
+        clusters.append(
+            {
+                "latitude": row["lat_round"],
+                "longitude": row["lon_round"],
+                "proportion": (
+                    row["count"] / total_clustered_points if total_clustered_points > 0 else 0
+                ),
+                "duration_ms": duration,
+                "rank": idx,
+            }
+        )
 
     # Merge nearby clusters
     clusters = _merge_nearby_clusters(clusters, max_merge_distance)
@@ -282,11 +284,11 @@ def significant_locations(
         gps_data = fetch_gps(id, start, end)
     elif data is not None:
         gps_data = data
-        if not gps_data.empty and 'timestamp' in gps_data.columns:
+        if not gps_data.empty and "timestamp" in gps_data.columns:
             if start is None:
-                start = int(gps_data['timestamp'].min())
+                start = int(gps_data["timestamp"].min())
             if end is None:
-                end = int(gps_data['timestamp'].max())
+                end = int(gps_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -297,9 +299,9 @@ def significant_locations(
         )
         if id is not None:
             return {
-                'timestamp': start,
-                'duration': end - start,
-                'data': locs_df.to_dict('records') if not locs_df.empty else []
+                "timestamp": start,
+                "duration": end - start,
+                "data": locs_df.to_dict("records") if not locs_df.empty else [],
             }
         return locs_df
 
@@ -315,7 +317,7 @@ def significant_locations(
         if gps_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (gps_data['timestamp'] >= window_start) & (gps_data['timestamp'] < window_end)
+            mask = (gps_data["timestamp"] >= window_start) & (gps_data["timestamp"] < window_end)
             window_data = gps_data[mask]
 
         locs_df = _compute_significant_locations_single(
@@ -323,11 +325,6 @@ def significant_locations(
         )
         value = len(locs_df) if not locs_df.empty else 0
 
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

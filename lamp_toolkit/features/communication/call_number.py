@@ -41,7 +41,9 @@ def _compute_call_number_single(
         filtered = telephony_data[telephony_data["type"] == direction]
         return len(filtered)
     else:
-        raise ValueError(f"Invalid direction: {direction}. Must be 'all', 'incoming', or 'outgoing'.")
+        raise ValueError(
+            f"Invalid direction: {direction}. Must be 'all', 'incoming', or 'outgoing'."
+        )
 
 
 def call_number(
@@ -107,11 +109,11 @@ def call_number(
         telephony_data = fetch_telephony(id, start, end)
     elif data is not None:
         telephony_data = data
-        if not telephony_data.empty and 'timestamp' in telephony_data.columns:
+        if not telephony_data.empty and "timestamp" in telephony_data.columns:
             if start is None:
-                start = int(telephony_data['timestamp'].min())
+                start = int(telephony_data["timestamp"].min())
             if end is None:
-                end = int(telephony_data['timestamp'].max())
+                end = int(telephony_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -128,25 +130,19 @@ def call_number(
         raise ValueError("'start' and 'end' are required when using resolution")
 
     n_windows = max(1, int((end - start) / resolution))
-    windows = [
-        (start + i * resolution, start + (i + 1) * resolution)
-        for i in range(n_windows)
-    ]
+    windows = [(start + i * resolution, start + (i + 1) * resolution) for i in range(n_windows)]
 
     results = []
     for window_start, window_end in windows:
         if telephony_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (telephony_data['timestamp'] >= window_start) & (telephony_data['timestamp'] < window_end)
+            mask = (telephony_data["timestamp"] >= window_start) & (
+                telephony_data["timestamp"] < window_end
+            )
             window_data = telephony_data[mask]
 
         value = _compute_call_number_single(window_data, direction)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {
-        'timestamp': start,
-        'duration': end - start,
-        'resolution': resolution,
-        'data': results
-    }
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

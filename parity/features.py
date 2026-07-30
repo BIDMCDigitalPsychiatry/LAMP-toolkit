@@ -121,4 +121,5 @@ REGISTRY = {
 def resolve(path):
     module_path, _, attr = path.rpartition(".")
     import importlib
+
     return getattr(importlib.import_module(module_path), attr)

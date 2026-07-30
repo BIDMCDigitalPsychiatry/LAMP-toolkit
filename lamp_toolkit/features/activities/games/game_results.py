@@ -44,7 +44,11 @@ def game_results(
     if "avg_tap_time" in first_score:
         values = [s["avg_tap_time"] for s in game_scores if s.get("avg_tap_time") is not None]
     elif "avg_NO_go_perc_correct" in first_score:
-        values = [s["avg_NO_go_perc_correct"] for s in game_scores if s.get("avg_NO_go_perc_correct") is not None]
+        values = [
+            s["avg_NO_go_perc_correct"]
+            for s in game_scores
+            if s.get("avg_NO_go_perc_correct") is not None
+        ]
     elif "avg_pumps" in first_score:
         values = [s["avg_pumps"] for s in game_scores if s.get("avg_pumps") is not None]
     else:

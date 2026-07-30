@@ -18,6 +18,7 @@ import pandas as pd
 
 try:
     import LAMP
+
     LAMP_AVAILABLE = True
 except ImportError:
     LAMP_AVAILABLE = False

@@ -19,16 +19,21 @@ def normalize(result):
     # pandas DataFrame (toolkit)
     try:
         import pandas as pd
+
         if isinstance(result, pd.DataFrame):
             if result.empty:
                 return []
             cols = list(result.columns)
-            value_col = "value" if "value" in cols else next(
-                (c for c in cols if c not in ("timestamp", "id", "datetime", "source")), None)
+            value_col = (
+                "value"
+                if "value" in cols
+                else next(
+                    (c for c in cols if c not in ("timestamp", "id", "datetime", "source")), None
+                )
+            )
             rows = []
             for rec in result.to_dict("records"):
-                rows.append({"timestamp": rec.get("timestamp"),
-                             "value": rec.get(value_col)})
+                rows.append({"timestamp": rec.get("timestamp"), "value": rec.get(value_col)})
             return rows
         if isinstance(result, pd.Series):
             return [{"timestamp": None, "value": v} for v in result.tolist()]
@@ -98,12 +103,11 @@ def compare(cortex_rows, toolkit_rows, tolerance):
 
     # If either side lacks timestamps (scalar result), compare value sets.
     if None in c_map or None in t_map:
-        c_vals = sorted((r["value"] for r in cortex_rows if r["value"] is not None),
-                        key=str)
-        t_vals = sorted((r["value"] for r in toolkit_rows if r["value"] is not None),
-                        key=str)
+        c_vals = sorted((r["value"] for r in cortex_rows if r["value"] is not None), key=str)
+        t_vals = sorted((r["value"] for r in toolkit_rows if r["value"] is not None), key=str)
         if len(c_vals) == len(t_vals) and all(
-                values_match(a, b, tolerance) for a, b in zip(c_vals, t_vals)):
+            values_match(a, b, tolerance) for a, b in zip(c_vals, t_vals)
+        ):
             return MATCH, f"{len(c_vals)} value(s), no timestamps to align"
         return MISMATCH, f"cortex={c_vals[:4]} toolkit={t_vals[:4]}"
 

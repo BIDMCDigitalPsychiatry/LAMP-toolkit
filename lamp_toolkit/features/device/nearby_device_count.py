@@ -67,11 +67,11 @@ def nearby_device_count(
         device_data = fetch_nearby_devices(id, start, end)
     elif data is not None:
         device_data = data
-        if not device_data.empty and 'timestamp' in device_data.columns:
+        if not device_data.empty and "timestamp" in device_data.columns:
             if start is None:
-                start = int(device_data['timestamp'].min())
+                start = int(device_data["timestamp"].min())
             if end is None:
-                end = int(device_data['timestamp'].max())
+                end = int(device_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -89,9 +89,11 @@ def nearby_device_count(
         if device_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (device_data['timestamp'] >= window_start) & (device_data['timestamp'] < window_end)
+            mask = (device_data["timestamp"] >= window_start) & (
+                device_data["timestamp"] < window_end
+            )
             window_data = device_data[mask]
         value = _compute_nearby_device_count_single(window_data)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

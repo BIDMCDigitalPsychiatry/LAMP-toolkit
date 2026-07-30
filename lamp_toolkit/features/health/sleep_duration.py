@@ -24,9 +24,7 @@ def _compute_sleep_duration_single(
 
     valid_types = ("in_bed", "in_sleep", "in_awake")
     if duration_type not in valid_types:
-        raise ValueError(
-            f"Invalid duration_type: {duration_type}. Must be one of {valid_types}."
-        )
+        raise ValueError(f"Invalid duration_type: {duration_type}. Must be one of {valid_types}.")
 
     # Filter by representation type
     filtered = sleep_data[sleep_data["representation"] == duration_type]
@@ -79,11 +77,11 @@ def sleep_duration(
         sleep_data = fetch_sleep(id, start, end)
     elif data is not None:
         sleep_data = data
-        if not sleep_data.empty and 'timestamp' in sleep_data.columns:
+        if not sleep_data.empty and "timestamp" in sleep_data.columns:
             if start is None:
-                start = int(sleep_data['timestamp'].min())
+                start = int(sleep_data["timestamp"].min())
             if end is None:
-                end = int(sleep_data['timestamp'].max())
+                end = int(sleep_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -101,9 +99,11 @@ def sleep_duration(
         if sleep_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (sleep_data['timestamp'] >= window_start) & (sleep_data['timestamp'] < window_end)
+            mask = (sleep_data["timestamp"] >= window_start) & (
+                sleep_data["timestamp"] < window_end
+            )
             window_data = sleep_data[mask]
         value = _compute_sleep_duration_single(window_data, duration_type)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

@@ -58,9 +58,7 @@ def _compute_app_time_single(
 
     if category != "all" and category not in CATEGORY_MAP:
         valid_categories = ["all"] + list(CATEGORY_MAP.keys())
-        raise ValueError(
-            f"Invalid category: {category}. Must be one of: {valid_categories}"
-        )
+        raise ValueError(f"Invalid category: {category}. Must be one of: {valid_categories}")
 
     # Extract all usage records
     app_usage = [
@@ -136,11 +134,11 @@ def app_time(
         device_data = fetch_device_usage(id, start, end)
     elif data is not None:
         device_data = data
-        if not device_data.empty and 'timestamp' in device_data.columns:
+        if not device_data.empty and "timestamp" in device_data.columns:
             if start is None:
-                start = int(device_data['timestamp'].min())
+                start = int(device_data["timestamp"].min())
             if end is None:
-                end = int(device_data['timestamp'].max())
+                end = int(device_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -158,9 +156,11 @@ def app_time(
         if device_data.empty:
             window_data = pd.DataFrame()
         else:
-            mask = (device_data['timestamp'] >= window_start) & (device_data['timestamp'] < window_end)
+            mask = (device_data["timestamp"] >= window_start) & (
+                device_data["timestamp"] < window_end
+            )
             window_data = device_data[mask]
         value = _compute_app_time_single(window_data, category)
-        results.append({'timestamp': window_start, 'value': value})
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}

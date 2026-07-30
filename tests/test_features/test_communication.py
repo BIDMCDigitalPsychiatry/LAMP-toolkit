@@ -62,8 +62,14 @@ class TestCallNumber:
         calls = create_incoming_only_calls()
 
         assert call_number(data=calls, direction="all") == EXPECTED_INCOMING_ONLY["total_calls"]
-        assert call_number(data=calls, direction="incoming") == EXPECTED_INCOMING_ONLY["incoming_calls"]
-        assert call_number(data=calls, direction="outgoing") == EXPECTED_INCOMING_ONLY["outgoing_calls"]
+        assert (
+            call_number(data=calls, direction="incoming")
+            == EXPECTED_INCOMING_ONLY["incoming_calls"]
+        )
+        assert (
+            call_number(data=calls, direction="outgoing")
+            == EXPECTED_INCOMING_ONLY["outgoing_calls"]
+        )
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""

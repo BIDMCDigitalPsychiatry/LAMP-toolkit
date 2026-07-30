@@ -14,6 +14,7 @@ from typing import Optional, Dict, Union
 
 try:
     import LAMP
+
     LAMP_AVAILABLE = True
 except ImportError:
     LAMP_AVAILABLE = False
@@ -22,9 +23,7 @@ from lamp_toolkit.core import now as now_epoch, MS_IN_DAY
 
 
 def _resolve_gps_data(
-    data: Union[str, pd.DataFrame],
-    start_time: Optional[int] = None,
-    end_time: Optional[int] = None
+    data: Union[str, pd.DataFrame], start_time: Optional[int] = None, end_time: Optional[int] = None
 ) -> pd.DataFrame:
     """
     Resolve GPS data from either participant ID or DataFrame.
@@ -57,12 +56,8 @@ def _resolve_gps_data(
         # _limit=0 returns all events (no pagination limit)
         # Time range is bounded by start_time/end_time so data volume is controlled
         events = LAMP.SensorEvent.all_by_participant(
-            data,
-            origin='lamp.gps',
-            _from=start_time,
-            to=end_time,
-            _limit=0
-        )['data']
+            data, origin="lamp.gps", _from=start_time, to=end_time, _limit=0
+        )["data"]
 
         if not events:
             return pd.DataFrame()
@@ -70,9 +65,9 @@ def _resolve_gps_data(
         # Convert to DataFrame
         rows = []
         for event in events:
-            row = {'timestamp': event.get('timestamp')}
-            if 'data' in event and isinstance(event['data'], dict):
-                row.update(event['data'])
+            row = {"timestamp": event.get("timestamp")}
+            if "data" in event and isinstance(event["data"], dict):
+                row.update(event["data"])
             rows.append(row)
 
         return pd.DataFrame(rows)
@@ -132,20 +127,17 @@ def calculate_gps_dq(
     if gps_data.empty:
         return None
 
-    if 'timestamp' not in gps_data.columns:
+    if "timestamp" not in gps_data.columns:
         return None
 
     # Determine time range
     if start_time is None:
-        start_time = int(gps_data['timestamp'].min())
+        start_time = int(gps_data["timestamp"].min())
     if end_time is None:
-        end_time = int(gps_data['timestamp'].max())
+        end_time = int(gps_data["timestamp"].max())
 
     # Filter to time range
-    df = gps_data[
-        (gps_data['timestamp'] >= start_time) &
-        (gps_data['timestamp'] <= end_time)
-    ]
+    df = gps_data[(gps_data["timestamp"] >= start_time) & (gps_data["timestamp"] <= end_time)]
 
     if df.empty:
         return None
@@ -159,7 +151,7 @@ def calculate_gps_dq(
 
     # Assign each data point to a bin
     # Bin index = (timestamp - start_time) // bin_size_ms
-    bin_indices = (df['timestamp'] - start_time) // bin_size_ms
+    bin_indices = (df["timestamp"] - start_time) // bin_size_ms
 
     # Count unique bins that have at least one data point
     bins_with_data = bin_indices.nunique()
@@ -216,11 +208,11 @@ def gps_dq(
         gps_data = _resolve_gps_data(id, start, end)
     elif data is not None:
         gps_data = data
-        if not gps_data.empty and 'timestamp' in gps_data.columns:
+        if not gps_data.empty and "timestamp" in gps_data.columns:
             if start is None:
-                start = int(gps_data['timestamp'].min())
+                start = int(gps_data["timestamp"].min())
             if end is None:
-                end = int(gps_data['timestamp'].max())
+                end = int(gps_data["timestamp"].max())
     else:
         raise ValueError("Must provide either 'id' or 'data'")
 
@@ -238,10 +230,12 @@ def gps_dq(
         if gps_data.empty:
             value = None
         else:
-            value = calculate_gps_dq(gps_data, start_time=window_start, end_time=window_end, bin_size_ms=bin_size_ms)
-        results.append({'timestamp': window_start, 'value': value})
+            value = calculate_gps_dq(
+                gps_data, start_time=window_start, end_time=window_end, bin_size_ms=bin_size_ms
+            )
+        results.append({"timestamp": window_start, "value": value})
 
-    return {'timestamp': start, 'duration': end - start, 'resolution': resolution, 'data': results}
+    return {"timestamp": start, "duration": end - start, "resolution": resolution, "data": results}
 
 
 def calculate_gps_dq_past_24h(
@@ -326,7 +320,7 @@ def calculate_days_since_dq_threshold(
     gps_data = _resolve_gps_data(data, start_time, end_time)
 
     if gps_data.empty:
-        return 'NA'
+        return "NA"
 
     # Check each day going backwards
     for days_ago in range(lookback_days):
@@ -343,14 +337,14 @@ def calculate_days_since_dq_threshold(
         if dq is not None and dq > threshold:
             return days_ago
 
-    return f'{lookback_days - 1}+'
+    return f"{lookback_days - 1}+"
 
 
 def calculate_accelerometer_dq(
     accelerometer_data: pd.DataFrame,
     start_time: Optional[int] = None,
     end_time: Optional[int] = None,
-    expected_frequency_hz: float = 5.0
+    expected_frequency_hz: float = 5.0,
 ) -> Optional[float]:
     """
     Calculate accelerometer data quality.
@@ -374,19 +368,19 @@ def calculate_accelerometer_dq(
     if accelerometer_data.empty:
         return None
 
-    if 'timestamp' not in accelerometer_data.columns:
+    if "timestamp" not in accelerometer_data.columns:
         return None
 
     # Determine time range
     if start_time is None:
-        start_time = accelerometer_data['timestamp'].min()
+        start_time = accelerometer_data["timestamp"].min()
     if end_time is None:
-        end_time = accelerometer_data['timestamp'].max()
+        end_time = accelerometer_data["timestamp"].max()
 
     # Filter to time range
     df = accelerometer_data[
-        (accelerometer_data['timestamp'] >= start_time) &
-        (accelerometer_data['timestamp'] <= end_time)
+        (accelerometer_data["timestamp"] >= start_time)
+        & (accelerometer_data["timestamp"] <= end_time)
     ]
 
     if df.empty:
@@ -408,9 +402,7 @@ def calculate_accelerometer_dq(
     return dq
 
 
-def get_sensor_availability(
-    sensor_data: Dict[str, pd.DataFrame]
-) -> Dict[str, bool]:
+def get_sensor_availability(sensor_data: Dict[str, pd.DataFrame]) -> Dict[str, bool]:
     """
     Check which sensors have data.
 
@@ -441,7 +433,7 @@ def generate_dq_summary(
     gps_data: pd.DataFrame,
     accelerometer_data: Optional[pd.DataFrame] = None,
     activity_events: Optional[pd.DataFrame] = None,
-    lookback_days: int = 7
+    lookback_days: int = 7,
 ) -> Dict:
     """
     Generate comprehensive data quality summary.
@@ -463,40 +455,38 @@ def generate_dq_summary(
         Data quality summary
     """
     summary = {
-        'gps_dq_past_24h': None,
-        'days_since_gps_dq_threshold': None,
-        'accelerometer_dq_past_24h': None,
-        'days_since_last_activity': None,
-        'has_gps_data': False,
-        'has_accelerometer_data': False,
-        'has_activity_data': False
+        "gps_dq_past_24h": None,
+        "days_since_gps_dq_threshold": None,
+        "accelerometer_dq_past_24h": None,
+        "days_since_last_activity": None,
+        "has_gps_data": False,
+        "has_accelerometer_data": False,
+        "has_activity_data": False,
     }
 
     # GPS DQ
     if gps_data is not None and not gps_data.empty:
-        summary['has_gps_data'] = True
-        summary['gps_dq_past_24h'] = calculate_gps_dq_past_24h(gps_data)
-        summary['days_since_gps_dq_threshold'] = calculate_days_since_dq_threshold(
+        summary["has_gps_data"] = True
+        summary["gps_dq_past_24h"] = calculate_gps_dq_past_24h(gps_data)
+        summary["days_since_gps_dq_threshold"] = calculate_days_since_dq_threshold(
             gps_data, lookback_days=lookback_days
         )
 
     # Accelerometer DQ
     if accelerometer_data is not None and not accelerometer_data.empty:
-        summary['has_accelerometer_data'] = True
+        summary["has_accelerometer_data"] = True
         end_time = now_epoch()
         start_time = end_time - MS_IN_DAY
-        summary['accelerometer_dq_past_24h'] = calculate_accelerometer_dq(
-            accelerometer_data,
-            start_time=start_time,
-            end_time=end_time
+        summary["accelerometer_dq_past_24h"] = calculate_accelerometer_dq(
+            accelerometer_data, start_time=start_time, end_time=end_time
         )
 
     # Activity events
     if activity_events is not None and not activity_events.empty:
-        summary['has_activity_data'] = True
-        if 'timestamp' in activity_events.columns:
-            last_activity = activity_events['timestamp'].max()
+        summary["has_activity_data"] = True
+        if "timestamp" in activity_events.columns:
+            last_activity = activity_events["timestamp"].max()
             days_since = (now_epoch() - last_activity) // MS_IN_DAY
-            summary['days_since_last_activity'] = int(days_since)
+            summary["days_since_last_activity"] = int(days_since)
 
     return summary

@@ -11,23 +11,23 @@ from typing import Optional, Dict, List
 # Known short source names (already normalized, pass through as-is)
 KNOWN_SHORT_SOURCES = {
     # LAMP internal sources (from fetchers)
-    'native',      # Native phone sensors (GPS, accelerometer, pedometer, etc.)
-    'telephony',   # Direct telephony logs
-    'sensorkit',   # SensorKit aggregated data (iOS)
-    'sms',         # Direct SMS logs
+    "native",  # Native phone sensors (GPS, accelerometer, pedometer, etc.)
+    "telephony",  # Direct telephony logs
+    "sensorkit",  # SensorKit aggregated data (iOS)
+    "sms",  # Direct SMS logs
     # Wearable vendors
-    'apple_watch',
-    'apple_phone',
-    'apple_health',
-    'fitbit',
-    'garmin',
-    'oura',
-    'withings',
-    'samsung_health',
-    'google_fit',
-    'xiaomi',
-    'mi_fit',
-    'huawei_health',
+    "apple_watch",
+    "apple_phone",
+    "apple_health",
+    "fitbit",
+    "garmin",
+    "oura",
+    "withings",
+    "samsung_health",
+    "google_fit",
+    "xiaomi",
+    "mi_fit",
+    "huawei_health",
 }
 
 # Regex patterns for source normalization
@@ -38,50 +38,40 @@ SOURCE_PATTERNS: List[tuple] = [
     (r"com\.apple\.health\.[\w-]*phone[\w-]*", "apple_phone"),
     (r"com\.apple\.health\.[A-F0-9-]{36}", "apple_health"),  # UUID pattern
     (r"com\.apple\.health", "apple_health"),
-
     # Apple SensorKit
     (r"com\.apple\.sensorkit", "sensorkit"),
-
     # Fitbit
     (r"com\.fitbit\.[\w.-]*", "fitbit"),
     (r"fitbit", "fitbit"),
-
     # Garmin
     (r"com\.garmin\.[\w.-]*", "garmin"),
     (r"garmin", "garmin"),
-
     # Oura
     (r"com\.ouraring\.[\w.-]*", "oura"),
     (r"oura", "oura"),
-
     # Withings
     (r"com\.withings\.[\w.-]*", "withings"),
-
     # Samsung Health
     (r"com\.samsung\.health[\w.-]*", "samsung_health"),
     (r"com\.sec\.android\.app\.shealth", "samsung_health"),
-
     # Google Fit
     (r"com\.google\.android\.gms\.fitness", "google_fit"),
     (r"com\.google\.android\.apps\.fitness", "google_fit"),
-
     # Xiaomi/Mi Fit
     (r"com\.xiaomi\.[\w.-]*", "xiaomi"),
     (r"com\.mi\.[\w.-]*", "mi_fit"),
-
     # Huawei Health
     (r"com\.huawei\.health[\w.-]*", "huawei_health"),
-
     # Generic Android
     (r"com\.google\.android[\w.-]*", "android"),
-
     # LAMP internal
     (r"lamp\.[\w.-]+", "lamp"),
 ]
 
 # Compiled regex patterns for performance
-_COMPILED_PATTERNS = [(re.compile(pattern, re.IGNORECASE), name)
-                       for pattern, name in SOURCE_PATTERNS]
+_COMPILED_PATTERNS = [
+    (re.compile(pattern, re.IGNORECASE), name) for pattern, name in SOURCE_PATTERNS
+]
 
 
 def normalize_source(source: Optional[str]) -> str:
@@ -137,7 +127,7 @@ def normalize_source(source: Optional[str]) -> str:
     if len(parts) >= 2:
         # Skip 'com', 'org', etc. and take the next meaningful part
         for part in parts[1:]:
-            if part and len(part) > 2 and not re.match(r'^[A-F0-9-]{8,}$', part):
+            if part and len(part) > 2 and not re.match(r"^[A-F0-9-]{8,}$", part):
                 return part.lower().replace("-", "_")
 
     return "unknown"
@@ -192,29 +182,27 @@ def has_multiple_sources(sources: List[Optional[str]]) -> bool:
 LAMP_ORIGINS = {
     # Communication - LAMP direct vs SensorKit
     "telephony": {
-        "lamp.telephony": "telephony",      # Direct call logs (individual events)
+        "lamp.telephony": "telephony",  # Direct call logs (individual events)
     },
     "sms": {
-        "lamp.sms": "sms",                  # Direct SMS logs (individual events)
+        "lamp.sms": "sms",  # Direct SMS logs (individual events)
     },
     "sensorkit_calls": {
-        "lamp.device_usage": "sensorkit",   # SensorKit aggregated call stats (iOS)
+        "lamp.device_usage": "sensorkit",  # SensorKit aggregated call stats (iOS)
     },
     "sensorkit_messages": {
-        "lamp.messages_usage": "sensorkit", # SensorKit aggregated message stats (iOS)
+        "lamp.messages_usage": "sensorkit",  # SensorKit aggregated message stats (iOS)
     },
-
     # Screen - LAMP direct vs SensorKit
     # Note: lamp.device_state and lamp.screen_state are the same (individual events)
     # lamp.device_usage contains SensorKit aggregated screen stats
     "screen_events": {
-        "lamp.device_state": "lamp",        # Individual screen state events
-        "lamp.screen_state": "lamp",        # Same as device_state
+        "lamp.device_state": "lamp",  # Individual screen state events
+        "lamp.screen_state": "lamp",  # Same as device_state
     },
     "screen_usage": {
-        "lamp.device_usage": "sensorkit",   # SensorKit aggregated (totalScreenWakes, etc.)
+        "lamp.device_usage": "sensorkit",  # SensorKit aggregated (totalScreenWakes, etc.)
     },
-
     # Health data - source comes from HealthKit metadata
     "steps": {
         "lamp.steps": "healthkit",

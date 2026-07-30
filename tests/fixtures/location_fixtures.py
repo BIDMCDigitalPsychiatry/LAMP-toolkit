@@ -62,12 +62,14 @@ def _generate_stationary_points(
 
     current_time = start_time
     while current_time < start_time + duration_ms:
-        points.append({
-            "timestamp": current_time,
-            "latitude": lat,
-            "longitude": lon,
-            "accuracy": accuracy,
-        })
+        points.append(
+            {
+                "timestamp": current_time,
+                "latitude": lat,
+                "longitude": lon,
+                "accuracy": accuracy,
+            }
+        )
         current_time += interval_ms
 
     return points
@@ -98,6 +100,7 @@ def _generate_travel_points(
         different trips to ensure intermediate points don't cluster.
     """
     import random
+
     rng = random.Random(seed)
 
     points = []
@@ -114,12 +117,14 @@ def _generate_travel_points(
             jitter_lat = rng.uniform(-0.001, 0.001)
             jitter_lon = rng.uniform(-0.001, 0.001)
 
-        points.append({
-            "timestamp": start_time + int(fraction * duration_ms),
-            "latitude": start_lat + fraction * (end_lat - start_lat) + jitter_lat,
-            "longitude": start_lon + fraction * (end_lon - start_lon) + jitter_lon,
-            "accuracy": accuracy,
-        })
+        points.append(
+            {
+                "timestamp": start_time + int(fraction * duration_ms),
+                "latitude": start_lat + fraction * (end_lat - start_lat) + jitter_lat,
+                "longitude": start_lon + fraction * (end_lon - start_lon) + jitter_lon,
+                "accuracy": accuracy,
+            }
+        )
 
     return points
 
@@ -143,54 +148,64 @@ def create_one_day_pattern() -> pd.DataFrame:
     all_points = []
 
     # Morning at home (hours 0-6)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP,
-        duration_hours=6,
-        lat=HOME_LAT,
-        lon=HOME_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP,
+            duration_hours=6,
+            lat=HOME_LAT,
+            lon=HOME_LON,
+        )
+    )
 
     # Travel to work (15 minutes starting at hour 6)
     # 4 points with jitter to simulate real GPS variation
     # Distance ~7km, speed ~28 km/h
-    all_points.extend(_generate_travel_points(
-        start_time=BASE_TIMESTAMP + 6 * MS_IN_HOUR,
-        duration_minutes=15,
-        start_lat=HOME_LAT,
-        start_lon=HOME_LON,
-        end_lat=WORK_LAT,
-        end_lon=WORK_LON,
-        num_points=4,
-        seed=1,  # Different seed than return trip
-    ))
+    all_points.extend(
+        _generate_travel_points(
+            start_time=BASE_TIMESTAMP + 6 * MS_IN_HOUR,
+            duration_minutes=15,
+            start_lat=HOME_LAT,
+            start_lon=HOME_LON,
+            end_lat=WORK_LAT,
+            end_lon=WORK_LON,
+            num_points=4,
+            seed=1,  # Different seed than return trip
+        )
+    )
 
     # At work (8 hours, starting at 6.25h = 6h 15min)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP + int(6.25 * MS_IN_HOUR),
-        duration_hours=8,
-        lat=WORK_LAT,
-        lon=WORK_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP + int(6.25 * MS_IN_HOUR),
+            duration_hours=8,
+            lat=WORK_LAT,
+            lon=WORK_LON,
+        )
+    )
 
     # Travel home (15 minutes starting at hour 14.25)
-    all_points.extend(_generate_travel_points(
-        start_time=BASE_TIMESTAMP + int(14.25 * MS_IN_HOUR),
-        duration_minutes=15,
-        start_lat=WORK_LAT,
-        start_lon=WORK_LON,
-        end_lat=HOME_LAT,
-        end_lon=HOME_LON,
-        num_points=4,
-        seed=2,  # Different seed than forward trip
-    ))
+    all_points.extend(
+        _generate_travel_points(
+            start_time=BASE_TIMESTAMP + int(14.25 * MS_IN_HOUR),
+            duration_minutes=15,
+            start_lat=WORK_LAT,
+            start_lon=WORK_LON,
+            end_lat=HOME_LAT,
+            end_lon=HOME_LON,
+            num_points=4,
+            seed=2,  # Different seed than forward trip
+        )
+    )
 
     # Evening at home (9.5 hours, starting at 14.5h)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP + int(14.5 * MS_IN_HOUR),
-        duration_hours=9.5,
-        lat=HOME_LAT,
-        lon=HOME_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP + int(14.5 * MS_IN_HOUR),
+            duration_hours=9.5,
+            lat=HOME_LAT,
+            lon=HOME_LON,
+        )
+    )
 
     df = pd.DataFrame(all_points)
     df = df.sort_values("timestamp").reset_index(drop=True)
@@ -250,72 +265,86 @@ def create_multi_location_day() -> pd.DataFrame:
     all_points = []
 
     # Morning at home (hours 0-8)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP,
-        duration_hours=8,
-        lat=HOME_LAT,
-        lon=HOME_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP,
+            duration_hours=8,
+            lat=HOME_LAT,
+            lon=HOME_LON,
+        )
+    )
 
     # Travel to coffee (15 min starting at hour 8)
-    all_points.extend(_generate_travel_points(
-        start_time=BASE_TIMESTAMP + 8 * MS_IN_HOUR,
-        duration_minutes=15,
-        start_lat=HOME_LAT,
-        start_lon=HOME_LON,
-        end_lat=COFFEE_LAT,
-        end_lon=COFFEE_LON,
-        num_points=4,
-        seed=10,
-    ))
+    all_points.extend(
+        _generate_travel_points(
+            start_time=BASE_TIMESTAMP + 8 * MS_IN_HOUR,
+            duration_minutes=15,
+            start_lat=HOME_LAT,
+            start_lon=HOME_LON,
+            end_lat=COFFEE_LAT,
+            end_lon=COFFEE_LON,
+            num_points=4,
+            seed=10,
+        )
+    )
 
     # At coffee shop (1.75 hours starting at 8.25h)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP + int(8.25 * MS_IN_HOUR),
-        duration_hours=1.75,
-        lat=COFFEE_LAT,
-        lon=COFFEE_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP + int(8.25 * MS_IN_HOUR),
+            duration_hours=1.75,
+            lat=COFFEE_LAT,
+            lon=COFFEE_LON,
+        )
+    )
 
     # Travel to work (15 min starting at hour 10)
-    all_points.extend(_generate_travel_points(
-        start_time=BASE_TIMESTAMP + 10 * MS_IN_HOUR,
-        duration_minutes=15,
-        start_lat=COFFEE_LAT,
-        start_lon=COFFEE_LON,
-        end_lat=WORK_LAT,
-        end_lon=WORK_LON,
-        num_points=4,
-        seed=11,
-    ))
+    all_points.extend(
+        _generate_travel_points(
+            start_time=BASE_TIMESTAMP + 10 * MS_IN_HOUR,
+            duration_minutes=15,
+            start_lat=COFFEE_LAT,
+            start_lon=COFFEE_LON,
+            end_lat=WORK_LAT,
+            end_lon=WORK_LON,
+            num_points=4,
+            seed=11,
+        )
+    )
 
     # At work (6.75 hours starting at 10.25h)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP + int(10.25 * MS_IN_HOUR),
-        duration_hours=6.75,
-        lat=WORK_LAT,
-        lon=WORK_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP + int(10.25 * MS_IN_HOUR),
+            duration_hours=6.75,
+            lat=WORK_LAT,
+            lon=WORK_LON,
+        )
+    )
 
     # Travel home (15 min starting at hour 17)
-    all_points.extend(_generate_travel_points(
-        start_time=BASE_TIMESTAMP + 17 * MS_IN_HOUR,
-        duration_minutes=15,
-        start_lat=WORK_LAT,
-        start_lon=WORK_LON,
-        end_lat=HOME_LAT,
-        end_lon=HOME_LON,
-        num_points=4,
-        seed=12,
-    ))
+    all_points.extend(
+        _generate_travel_points(
+            start_time=BASE_TIMESTAMP + 17 * MS_IN_HOUR,
+            duration_minutes=15,
+            start_lat=WORK_LAT,
+            start_lon=WORK_LON,
+            end_lat=HOME_LAT,
+            end_lon=HOME_LON,
+            num_points=4,
+            seed=12,
+        )
+    )
 
     # Evening at home (6.75 hours starting at 17.25h)
-    all_points.extend(_generate_stationary_points(
-        start_time=BASE_TIMESTAMP + int(17.25 * MS_IN_HOUR),
-        duration_hours=6.75,
-        lat=HOME_LAT,
-        lon=HOME_LON,
-    ))
+    all_points.extend(
+        _generate_stationary_points(
+            start_time=BASE_TIMESTAMP + int(17.25 * MS_IN_HOUR),
+            duration_hours=6.75,
+            lat=HOME_LAT,
+            lon=HOME_LON,
+        )
+    )
 
     df = pd.DataFrame(all_points)
     df = df.sort_values("timestamp").reset_index(drop=True)
@@ -326,9 +355,9 @@ def create_multi_location_day() -> pd.DataFrame:
 EXPECTED_ONE_DAY = {
     "num_significant_locations": 2,
     "home_duration_ms": int(15.5 * MS_IN_HOUR),  # 15.5 hours at home
-    "work_duration_ms": 8 * MS_IN_HOUR,          # 8 hours at work
+    "work_duration_ms": 8 * MS_IN_HOUR,  # 8 hours at work
     "home_proportion": 15.5 / 23.5,  # ~0.660 (excluding travel)
-    "work_proportion": 8 / 23.5,     # ~0.340
+    "work_proportion": 8 / 23.5,  # ~0.340
     "entropy": 0.642,  # -sum(p * ln(p))
     "num_trips": 2,
     "total_trip_distance_km": 2 * HOME_WORK_DISTANCE_KM,  # ~13.6 km
@@ -369,4 +398,6 @@ def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 # Verify our distance calculation
 _calculated_dist = haversine_km(HOME_LAT, HOME_LON, WORK_LAT, WORK_LON)
-assert abs(_calculated_dist - HOME_WORK_DISTANCE_KM) < 0.5, f"Expected ~{HOME_WORK_DISTANCE_KM} km, got {_calculated_dist} km"
+assert (
+    abs(_calculated_dist - HOME_WORK_DISTANCE_KM) < 0.5
+), f"Expected ~{HOME_WORK_DISTANCE_KM} km, got {_calculated_dist} km"

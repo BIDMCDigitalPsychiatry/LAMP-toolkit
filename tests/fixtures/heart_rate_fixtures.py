@@ -153,10 +153,7 @@ def create_resting_heart_rate_data() -> pd.DataFrame:
     values = list(range(50, 125, 5))  # [50, 55, 60, ..., 120]
     hr = []
     for i, val in enumerate(values):
-        hr.append({
-            "timestamp": BASE_TIMESTAMP + i * MS_IN_HOUR,
-            "value": val
-        })
+        hr.append({"timestamp": BASE_TIMESTAMP + i * MS_IN_HOUR, "value": val})
     return pd.DataFrame(hr)
 
 
@@ -166,9 +163,7 @@ def create_single_value_heart_rate() -> pd.DataFrame:
 
     Expected: Most features return the single value, RMSSD returns NaN
     """
-    return pd.DataFrame([
-        {"timestamp": BASE_TIMESTAMP + 1 * MS_IN_HOUR, "value": 75}
-    ])
+    return pd.DataFrame([{"timestamp": BASE_TIMESTAMP + 1 * MS_IN_HOUR, "value": 75}])
 
 
 def create_empty_heart_rate() -> pd.DataFrame:
@@ -184,13 +179,15 @@ def create_heart_rate_with_nan() -> pd.DataFrame:
     Effective values: [60, 80, 100]
     - mean: 80.0 BPM
     """
-    return pd.DataFrame([
-        {"timestamp": BASE_TIMESTAMP + 1 * MS_IN_HOUR, "value": 60},
-        {"timestamp": BASE_TIMESTAMP + 2 * MS_IN_HOUR, "value": float('nan')},
-        {"timestamp": BASE_TIMESTAMP + 3 * MS_IN_HOUR, "value": 80},
-        {"timestamp": BASE_TIMESTAMP + 4 * MS_IN_HOUR, "value": float('nan')},
-        {"timestamp": BASE_TIMESTAMP + 5 * MS_IN_HOUR, "value": 100},
-    ])
+    return pd.DataFrame(
+        [
+            {"timestamp": BASE_TIMESTAMP + 1 * MS_IN_HOUR, "value": 60},
+            {"timestamp": BASE_TIMESTAMP + 2 * MS_IN_HOUR, "value": float("nan")},
+            {"timestamp": BASE_TIMESTAMP + 3 * MS_IN_HOUR, "value": 80},
+            {"timestamp": BASE_TIMESTAMP + 4 * MS_IN_HOUR, "value": float("nan")},
+            {"timestamp": BASE_TIMESTAMP + 5 * MS_IN_HOUR, "value": 100},
+        ]
+    )
 
 
 # Manually computed expected values for tests
@@ -206,7 +203,7 @@ EXPECTED_SIMPLE_HR = {
     "std": float(np.std(_simple_values)),  # 14.142...
     "median": float(np.median(_simple_values)),  # 80.0
     "resting": float(np.percentile(_simple_values, 5)),  # 61.6
-    "hrv_rmssd": float(np.sqrt(np.mean(_simple_diffs ** 2))),  # ~104.01
+    "hrv_rmssd": float(np.sqrt(np.mean(_simple_diffs**2))),  # ~104.01
 }
 
 _constant_values = np.array([72, 72, 72, 72])
@@ -230,7 +227,7 @@ EXPECTED_ALTERNATING_HR = {
     "std": float(np.std(_alternating_values)),  # 10.0
     "median": float(np.median(_alternating_values)),  # 70.0
     "resting": float(np.percentile(_alternating_values, 5)),  # 60.0
-    "hrv_rmssd": float(np.sqrt(np.mean(_alternating_diffs ** 2))),  # 250.0
+    "hrv_rmssd": float(np.sqrt(np.mean(_alternating_diffs**2))),  # 250.0
 }
 
 _day1_values = np.array([60, 70, 80])

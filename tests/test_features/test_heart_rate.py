@@ -44,21 +44,21 @@ class TestHeartRateMean:
     def test_simple_mean(self):
         """Test mean heart rate with simple data."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result == pytest.approx(EXPECTED_SIMPLE_HR["mean"], rel=1e-6)
 
     def test_constant_mean(self):
         """Test mean heart rate with constant values."""
         hr_data = create_constant_heart_rate()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result == pytest.approx(EXPECTED_CONSTANT_HR["mean"], rel=1e-6)
 
     def test_alternating_mean(self):
         """Test mean heart rate with alternating values."""
         hr_data = create_alternating_heart_rate()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result == pytest.approx(EXPECTED_ALTERNATING_HR["mean"], rel=1e-6)
 
@@ -69,22 +69,22 @@ class TestHeartRateMinMax:
     def test_simple_min(self):
         """Test minimum heart rate."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='min')
+        result = heart_rate(data=hr_data, feature="min")
 
         assert result == EXPECTED_SIMPLE_HR["min"]
 
     def test_simple_max(self):
         """Test maximum heart rate."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='max')
+        result = heart_rate(data=hr_data, feature="max")
 
         assert result == EXPECTED_SIMPLE_HR["max"]
 
     def test_constant_min_max_equal(self):
         """Test that min equals max for constant data."""
         hr_data = create_constant_heart_rate()
-        min_result = heart_rate(data=hr_data, feature='min')
-        max_result = heart_rate(data=hr_data, feature='max')
+        min_result = heart_rate(data=hr_data, feature="min")
+        max_result = heart_rate(data=hr_data, feature="max")
 
         assert min_result == max_result == EXPECTED_CONSTANT_HR["min"]
 
@@ -95,21 +95,21 @@ class TestHeartRateStd:
     def test_simple_std(self):
         """Test standard deviation with varied data."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='std')
+        result = heart_rate(data=hr_data, feature="std")
 
         assert result == pytest.approx(EXPECTED_SIMPLE_HR["std"], rel=1e-6)
 
     def test_constant_std_is_zero(self):
         """Test that constant data has zero std."""
         hr_data = create_constant_heart_rate()
-        result = heart_rate(data=hr_data, feature='std')
+        result = heart_rate(data=hr_data, feature="std")
 
         assert result == pytest.approx(EXPECTED_CONSTANT_HR["std"], rel=1e-6)
 
     def test_alternating_std(self):
         """Test standard deviation with alternating values."""
         hr_data = create_alternating_heart_rate()
-        result = heart_rate(data=hr_data, feature='std')
+        result = heart_rate(data=hr_data, feature="std")
 
         assert result == pytest.approx(EXPECTED_ALTERNATING_HR["std"], rel=1e-6)
 
@@ -120,14 +120,14 @@ class TestHeartRateMedian:
     def test_simple_median(self):
         """Test median with odd number of values."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='median')
+        result = heart_rate(data=hr_data, feature="median")
 
         assert result == EXPECTED_SIMPLE_HR["median"]
 
     def test_alternating_median(self):
         """Test median with even number of values."""
         hr_data = create_alternating_heart_rate()
-        result = heart_rate(data=hr_data, feature='median')
+        result = heart_rate(data=hr_data, feature="median")
 
         assert result == pytest.approx(EXPECTED_ALTERNATING_HR["median"], rel=1e-6)
 
@@ -138,21 +138,21 @@ class TestRestingHeartRate:
     def test_simple_resting(self):
         """Test resting HR with simple data."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='resting')
+        result = heart_rate(data=hr_data, feature="resting")
 
         assert result == pytest.approx(EXPECTED_SIMPLE_HR["resting"], rel=1e-6)
 
     def test_constant_resting(self):
         """Test resting HR with constant data equals the constant."""
         hr_data = create_constant_heart_rate()
-        result = heart_rate(data=hr_data, feature='resting')
+        result = heart_rate(data=hr_data, feature="resting")
 
         assert result == EXPECTED_CONSTANT_HR["resting"]
 
     def test_wide_range_resting(self):
         """Test resting HR with wide range of values."""
         hr_data = create_resting_heart_rate_data()
-        result = heart_rate(data=hr_data, feature='resting')
+        result = heart_rate(data=hr_data, feature="resting")
 
         assert result == pytest.approx(EXPECTED_RESTING_HR["resting"], rel=1e-6)
 
@@ -163,28 +163,28 @@ class TestHRVRMSSD:
     def test_simple_rmssd(self):
         """Test RMSSD with simple increasing HR values."""
         hr_data = create_simple_heart_rate()
-        result = heart_rate(data=hr_data, feature='hrv_rmssd')
+        result = heart_rate(data=hr_data, feature="hrv_rmssd")
 
         assert result == pytest.approx(EXPECTED_SIMPLE_HR["hrv_rmssd"], rel=1e-3)
 
     def test_constant_rmssd_is_zero(self):
         """Test that constant HR gives zero RMSSD."""
         hr_data = create_constant_heart_rate()
-        result = heart_rate(data=hr_data, feature='hrv_rmssd')
+        result = heart_rate(data=hr_data, feature="hrv_rmssd")
 
         assert result == pytest.approx(EXPECTED_CONSTANT_HR["hrv_rmssd"], rel=1e-6)
 
     def test_alternating_rmssd(self):
         """Test RMSSD with alternating pattern."""
         hr_data = create_alternating_heart_rate()
-        result = heart_rate(data=hr_data, feature='hrv_rmssd')
+        result = heart_rate(data=hr_data, feature="hrv_rmssd")
 
         assert result == pytest.approx(EXPECTED_ALTERNATING_HR["hrv_rmssd"], rel=1e-3)
 
     def test_single_value_rmssd_is_nan(self):
         """Test that single value returns NaN for RMSSD."""
         hr_data = create_single_value_heart_rate()
-        result = heart_rate(data=hr_data, feature='hrv_rmssd')
+        result = heart_rate(data=hr_data, feature="hrv_rmssd")
 
         assert math.isnan(result)
 
@@ -199,18 +199,14 @@ class TestHeartRateResolution:
         ms_in_day = TIME_CONSTANTS["ms_in_day"]
 
         result = heart_rate(
-            data=hr_data,
-            start=base,
-            end=base + 2 * ms_in_day,
-            resolution=ms_in_day,
-            feature='mean'
+            data=hr_data, start=base, end=base + 2 * ms_in_day, resolution=ms_in_day, feature="mean"
         )
 
         assert isinstance(result, dict)
-        assert result['timestamp'] == base
-        assert result['duration'] == 2 * ms_in_day
-        assert result['resolution'] == ms_in_day
-        assert len(result['data']) == 2
+        assert result["timestamp"] == base
+        assert result["duration"] == 2 * ms_in_day
+        assert result["resolution"] == ms_in_day
+        assert len(result["data"]) == 2
 
     def test_two_day_values(self):
         """Test daily resolution returns correct values per window."""
@@ -219,15 +215,11 @@ class TestHeartRateResolution:
         ms_in_day = TIME_CONSTANTS["ms_in_day"]
 
         result = heart_rate(
-            data=hr_data,
-            start=base,
-            end=base + 2 * ms_in_day,
-            resolution=ms_in_day,
-            feature='mean'
+            data=hr_data, start=base, end=base + 2 * ms_in_day, resolution=ms_in_day, feature="mean"
         )
 
-        day1_result = result['data'][0]['value']
-        day2_result = result['data'][1]['value']
+        day1_result = result["data"][0]["value"]
+        day2_result = result["data"][1]["value"]
 
         assert day1_result == pytest.approx(EXPECTED_TWO_DAY_HR["day1_mean"], rel=1e-6)
         assert day2_result == pytest.approx(EXPECTED_TWO_DAY_HR["day2_mean"], rel=1e-6)
@@ -239,15 +231,11 @@ class TestHeartRateResolution:
         ms_in_day = TIME_CONSTANTS["ms_in_day"]
 
         result = heart_rate(
-            data=hr_data,
-            start=base,
-            end=base + 2 * ms_in_day,
-            resolution=ms_in_day,
-            feature='mean'
+            data=hr_data, start=base, end=base + 2 * ms_in_day, resolution=ms_in_day, feature="mean"
         )
 
-        assert result['data'][0]['timestamp'] == base
-        assert result['data'][1]['timestamp'] == base + ms_in_day
+        assert result["data"][0]["timestamp"] == base
+        assert result["data"][1]["timestamp"] == base + ms_in_day
 
 
 class TestHeartRateEdgeCases:
@@ -256,21 +244,21 @@ class TestHeartRateEdgeCases:
     def test_empty_data_returns_none(self):
         """Test that empty data returns None."""
         hr_data = create_empty_heart_rate()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result is None
 
     def test_nan_values_filtered(self):
         """Test that NaN values are properly filtered."""
         hr_data = create_heart_rate_with_nan()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result == pytest.approx(EXPECTED_NAN_HR["mean"], rel=1e-6)
 
     def test_single_value(self):
         """Test handling of single value."""
         hr_data = create_single_value_heart_rate()
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
 
         assert result == 75.0
 
@@ -279,22 +267,24 @@ class TestHeartRateEdgeCases:
         hr_data = create_simple_heart_rate()
 
         with pytest.raises(ValueError, match="Invalid feature"):
-            heart_rate(data=hr_data, feature='invalid_feature')
+            heart_rate(data=hr_data, feature="invalid_feature")
 
     def test_no_id_or_data_raises_error(self):
         """Test that missing both id and data raises ValueError."""
         with pytest.raises(ValueError, match="Must provide either"):
-            heart_rate(feature='mean')
+            heart_rate(feature="mean")
 
     def test_resolution_requires_start_end(self):
         """Test that resolution mode requires start and end."""
-        hr_data = pd.DataFrame([
-            {"timestamp": 1000, "value": 70},
-            {"timestamp": 2000, "value": 80},
-        ])
+        hr_data = pd.DataFrame(
+            [
+                {"timestamp": 1000, "value": 70},
+                {"timestamp": 2000, "value": 80},
+            ]
+        )
 
         # When data has timestamps, start/end are inferred for non-resolution mode
-        result = heart_rate(data=hr_data, feature='mean')
+        result = heart_rate(data=hr_data, feature="mean")
         assert result is not None
 
     def test_empty_window_returns_none(self):
@@ -309,10 +299,10 @@ class TestHeartRateEdgeCases:
             start=base + 10 * ms_in_day,
             end=base + 11 * ms_in_day,
             resolution=ms_in_day,
-            feature='mean'
+            feature="mean",
         )
 
-        assert result['data'][0]['value'] is None
+        assert result["data"][0]["value"] is None
 
 
 class TestConvenienceFunctions:
@@ -345,15 +335,10 @@ class TestConvenienceFunctions:
         base = TIME_CONSTANTS["base_timestamp"]
         ms_in_day = TIME_CONSTANTS["ms_in_day"]
 
-        result = mean_hr(
-            data=hr_data,
-            start=base,
-            end=base + 2 * ms_in_day,
-            resolution=ms_in_day
-        )
+        result = mean_hr(data=hr_data, start=base, end=base + 2 * ms_in_day, resolution=ms_in_day)
 
         assert isinstance(result, dict)
-        assert len(result['data']) == 2
+        assert len(result["data"]) == 2
 
 
 class TestDefaultFeature:

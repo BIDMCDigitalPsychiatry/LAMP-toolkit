@@ -79,14 +79,22 @@ class TestGameScores:
 
         # Check level 1
         level_1 = [r for r in result if r["level"] == 1][0]
-        assert level_1["perc_correct"] == pytest.approx(EXPECTED_JEWELS_A["level_1"]["perc_correct"])
-        assert level_1["avg_tap_time"] == pytest.approx(EXPECTED_JEWELS_A["level_1"]["avg_tap_time"])
+        assert level_1["perc_correct"] == pytest.approx(
+            EXPECTED_JEWELS_A["level_1"]["perc_correct"]
+        )
+        assert level_1["avg_tap_time"] == pytest.approx(
+            EXPECTED_JEWELS_A["level_1"]["avg_tap_time"]
+        )
         assert level_1["jewels_collected"] == EXPECTED_JEWELS_A["level_1"]["jewels_collected"]
 
         # Check level 2
         level_2 = [r for r in result if r["level"] == 2][0]
-        assert level_2["perc_correct"] == pytest.approx(EXPECTED_JEWELS_A["level_2"]["perc_correct"])
-        assert level_2["avg_tap_time"] == pytest.approx(EXPECTED_JEWELS_A["level_2"]["avg_tap_time"])
+        assert level_2["perc_correct"] == pytest.approx(
+            EXPECTED_JEWELS_A["level_2"]["perc_correct"]
+        )
+        assert level_2["avg_tap_time"] == pytest.approx(
+            EXPECTED_JEWELS_A["level_2"]["avg_tap_time"]
+        )
         assert level_2["jewels_collected"] == EXPECTED_JEWELS_A["level_2"]["jewels_collected"]
 
     def test_spatial_span_level_scores(self):
@@ -96,13 +104,19 @@ class TestGameScores:
 
         # Check each level
         level_1 = [r for r in result if r["level"] == 1][0]
-        assert level_1["perc_correct"] == pytest.approx(EXPECTED_SPATIAL_SPAN["level_1"]["perc_correct"])
+        assert level_1["perc_correct"] == pytest.approx(
+            EXPECTED_SPATIAL_SPAN["level_1"]["perc_correct"]
+        )
 
         level_2 = [r for r in result if r["level"] == 2][0]
-        assert level_2["perc_correct"] == pytest.approx(EXPECTED_SPATIAL_SPAN["level_2"]["perc_correct"])
+        assert level_2["perc_correct"] == pytest.approx(
+            EXPECTED_SPATIAL_SPAN["level_2"]["perc_correct"]
+        )
 
         level_3 = [r for r in result if r["level"] == 3][0]
-        assert level_3["perc_correct"] == pytest.approx(EXPECTED_SPATIAL_SPAN["level_3"]["perc_correct"])
+        assert level_3["perc_correct"] == pytest.approx(
+            EXPECTED_SPATIAL_SPAN["level_3"]["perc_correct"]
+        )
 
     def test_no_game_data_returns_empty(self):
         """Test that no game data returns empty list."""
@@ -139,7 +153,13 @@ class TestSurveyResults:
 
         # Create score list in the format expected by survey_results
         score_list = [
-            {"start": 0, "end": 1000, "category": "depression", "question": "depression", "score": scores["depression"]}
+            {
+                "start": 0,
+                "end": 1000,
+                "category": "depression",
+                "question": "depression",
+                "score": scores["depression"],
+            }
         ]
 
         result = survey_results(score_list, "depression")

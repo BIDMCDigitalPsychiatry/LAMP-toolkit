@@ -57,9 +57,11 @@ def _window(events, _from=None, to=None, _limit=None):
 
     `_limit` of None or 0 means "no cap" (toolkit's fetchers pass _limit=0
     for unlimited; the real server treats 0 as no explicit limit)."""
-    out = [e for e in events
-           if (_from is None or e["timestamp"] >= _from)
-           and (to is None or e["timestamp"] < to)]
+    out = [
+        e
+        for e in events
+        if (_from is None or e["timestamp"] >= _from) and (to is None or e["timestamp"] < to)
+    ]
     out.sort(key=lambda e: e["timestamp"], reverse=True)
     if _limit:
         out = out[: int(_limit)]
@@ -73,8 +75,7 @@ class MockRecorder:
         self.set_attachment_calls = []
 
     def set_attachment(self, participant, target, attachment_key=None, body=None, **kw):
-        self.set_attachment_calls.append(
-            {"participant": participant, "key": attachment_key})
+        self.set_attachment_calls.append({"participant": participant, "key": attachment_key})
         return {}
 
 
@@ -85,8 +86,7 @@ def install(data_dir):
     store = DataStore(data_dir)
     recorder = MockRecorder()
 
-    def sensor_events(participant_id, origin=None, _from=None, to=None,
-                      _limit=None, **kw):
+    def sensor_events(participant_id, origin=None, _from=None, to=None, _limit=None, **kw):
         events = store.sensor_events(participant_id, origin=origin)
         return {"data": _window(events, _from, to, _limit)}
 
@@ -115,6 +115,7 @@ def install(data_dir):
     # wipe the patches mid-run. Neutralize connect and re-apply.
     def connect_noop(*args, **kwargs):
         apply_patches()
+
     LAMP.connect = connect_noop
 
     # Belt and braces: kill the underlying HTTP layer so any unpatched code
@@ -125,7 +126,9 @@ def install(data_dir):
         def _no_network(*args, **kwargs):
             raise RuntimeError(
                 "parity harness: network access blocked — an unmocked LAMP "
-                "call path was hit; report this in DIVERGENCES.md")
+                "call path was hit; report this in DIVERGENCES.md"
+            )
+
         _rest.RESTClientObject.request = _no_network
     except Exception:
         pass

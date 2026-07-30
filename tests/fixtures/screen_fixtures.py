@@ -80,15 +80,12 @@ def create_typical_day_screen() -> pd.DataFrame:
         # Morning check (8:00-8:05)
         _create_event(BASE_TIMESTAMP, SCREEN_ON),
         _create_event(BASE_TIMESTAMP + 5 * MS_IN_MINUTE, SCREEN_OFF),
-
         # Message check (8:30-8:35)
         _create_event(BASE_TIMESTAMP + 30 * MS_IN_MINUTE, UNLOCKED),
         _create_event(BASE_TIMESTAMP + 35 * MS_IN_MINUTE, LOCKED),
-
         # Lunch break (12:00-12:30) - 4 hours after 8AM
         _create_event(BASE_TIMESTAMP + 4 * MS_IN_HOUR, UNLOCKED),
         _create_event(BASE_TIMESTAMP + 4 * MS_IN_HOUR + 30 * MS_IN_MINUTE, LOCKED),
-
         # Evening usage (6:00-7:00) - 10 hours after 8AM
         _create_event(BASE_TIMESTAMP + 10 * MS_IN_HOUR, UNLOCKED),
         _create_event(BASE_TIMESTAMP + 11 * MS_IN_HOUR, LOCKED),
@@ -152,8 +149,8 @@ EXPECTED_TYPICAL_DAY = {
     "num_bouts": 4,
     "total_duration_ms": 100 * MS_IN_MINUTE,  # 100 minutes
     "bout_durations_ms": [
-        5 * MS_IN_MINUTE,   # 8:00-8:05
-        5 * MS_IN_MINUTE,   # 8:30-8:35
+        5 * MS_IN_MINUTE,  # 8:00-8:05
+        5 * MS_IN_MINUTE,  # 8:30-8:35
         30 * MS_IN_MINUTE,  # 12:00-12:30
         60 * MS_IN_MINUTE,  # 6:00-7:00
     ],
@@ -178,6 +175,7 @@ EXPECTED_RAPID = {
 # ============================================================================
 # DEVICE USAGE FIXTURES (for screen_unlock_duration, screen_wakes)
 # ============================================================================
+
 
 def create_typical_device_usage() -> pd.DataFrame:
     """

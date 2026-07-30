@@ -148,9 +148,14 @@ def create_typical_day_messages() -> pd.DataFrame:
 
 def create_no_messages() -> pd.DataFrame:
     """Create empty messages data."""
-    return pd.DataFrame(columns=[
-        "timestamp", "totalIncomingMessages", "totalOutgoingMessages", "totalUniqueContacts"
-    ])
+    return pd.DataFrame(
+        columns=[
+            "timestamp",
+            "totalIncomingMessages",
+            "totalOutgoingMessages",
+            "totalUniqueContacts",
+        ]
+    )
 
 
 # Expected values for tests

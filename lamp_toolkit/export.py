@@ -16,30 +16,47 @@ import pandas as pd
 # Feature category mappings
 FEATURE_CATEGORIES = {
     "location": [
-        "hometime", "entropy", "trips", "significant_locations",
-        "trip_distance", "trip_duration"
+        "hometime",
+        "entropy",
+        "trips",
+        "significant_locations",
+        "trip_distance",
+        "trip_duration",
     ],
     "screen": [
-        "screen_duration", "screen_unlocks", "screen_wakes",
-        "screen_active", "inactive_duration", "screen_unlock_duration"
+        "screen_duration",
+        "screen_unlocks",
+        "screen_wakes",
+        "screen_active",
+        "inactive_duration",
+        "screen_unlock_duration",
     ],
     "communication": [
-        "call_number", "call_number_incoming", "call_number_outgoing",
-        "call_duration", "call_degree",
-        "text_number", "text_number_incoming", "text_number_outgoing",
-        "text_degree"
+        "call_number",
+        "call_number_incoming",
+        "call_number_outgoing",
+        "call_duration",
+        "call_degree",
+        "text_number",
+        "text_number_incoming",
+        "text_number_outgoing",
+        "text_degree",
     ],
     "health": [
-        "step_count", "sleep_duration", "battery_level",
-        "heart_rate", "mean_hr", "min_hr", "max_hr", "std_hr",
-        "median_hr", "resting_hr", "hrv_rmssd"
+        "step_count",
+        "sleep_duration",
+        "battery_level",
+        "heart_rate",
+        "mean_hr",
+        "min_hr",
+        "max_hr",
+        "std_hr",
+        "median_hr",
+        "resting_hr",
+        "hrv_rmssd",
     ],
-    "motion": [
-        "acc_jerk"
-    ],
-    "device": [
-        "nearby_device_count"
-    ],
+    "motion": ["acc_jerk"],
+    "device": ["nearby_device_count"],
 }
 
 # Human-readable column names (base names, units added after conversion)
@@ -51,7 +68,6 @@ COLUMN_LABELS = {
     "significant_locations": "Significant Locations",
     "trip_distance": "Trip Distance (km)",
     "trip_duration": "Trip Duration",
-
     # Screen
     "screen_duration": "Screen Time",
     "screen_unlocks": "Screen Unlocks",
@@ -59,7 +75,6 @@ COLUMN_LABELS = {
     "screen_active": "Active Screen Sessions",
     "inactive_duration": "Inactive Time",
     "screen_unlock_duration": "Unlock Duration",
-
     # Communication
     "call_number": "Total Calls",
     "call_number_incoming": "Incoming Calls",
@@ -70,7 +85,6 @@ COLUMN_LABELS = {
     "text_number_incoming": "Incoming Texts",
     "text_number_outgoing": "Outgoing Texts",
     "text_degree": "Unique Contacts (Texts)",
-
     # Health
     "step_count": "Steps",
     "sleep_duration": "Sleep Duration",
@@ -83,10 +97,8 @@ COLUMN_LABELS = {
     "median_hr": "Median Heart Rate (bpm)",
     "resting_hr": "Resting Heart Rate (bpm)",
     "hrv_rmssd": "HRV RMSSD (ms)",
-
     # Motion
     "acc_jerk": "Jerk (m/s³)",
-
     # Device
     "nearby_device_count": "Nearby Devices",
 }
@@ -96,7 +108,6 @@ COLUMN_LABELS_WITH_UNITS = {
     # Converted to hours
     "hometime": "Home Time (hrs)",
     "sleep_duration": "Sleep (hrs)",
-
     # Converted to minutes
     "screen_duration": "Screen Time (min)",
     "screen_unlock_duration": "Unlock Duration (min)",
@@ -120,9 +131,13 @@ SOURCE_LABELS = {
 
 # Duration columns (in milliseconds) to convert to minutes
 DURATION_COLUMNS_MS = {
-    "hometime", "screen_duration", "screen_unlock_duration",
-    "inactive_duration", "trip_duration", "call_duration",
-    "sleep_duration"
+    "hometime",
+    "screen_duration",
+    "screen_unlock_duration",
+    "inactive_duration",
+    "trip_duration",
+    "call_duration",
+    "sleep_duration",
 }
 
 
@@ -274,21 +289,13 @@ def beautify(
         participant_dir.mkdir(parents=True, exist_ok=True)
 
         if format == "by_category":
-            files = _export_by_category(
-                pdata, participant_dir, convert_units, clean_names
-            )
+            files = _export_by_category(pdata, participant_dir, convert_units, clean_names)
         elif format == "by_source":
-            files = _export_by_source(
-                pdata, participant_dir, convert_units, clean_names
-            )
+            files = _export_by_source(pdata, participant_dir, convert_units, clean_names)
         elif format == "combined":
-            files = _export_combined(
-                pdata, participant_dir, convert_units, clean_names
-            )
+            files = _export_combined(pdata, participant_dir, convert_units, clean_names)
         elif format == "summary":
-            files = _export_summary(
-                pdata, participant_dir, convert_units, clean_names
-            )
+            files = _export_summary(pdata, participant_dir, convert_units, clean_names)
         else:
             raise ValueError(f"Unknown format: {format}")
 
@@ -415,9 +422,16 @@ def _export_summary(
     """Export a daily summary with key metrics."""
     # Select key metrics for summary
     key_features = [
-        "hometime", "step_count", "screen_duration", "sleep_duration",
-        "call_number", "text_number", "heart_rate", "mean_hr",
-        "trips", "entropy"
+        "hometime",
+        "step_count",
+        "screen_duration",
+        "sleep_duration",
+        "call_number",
+        "text_number",
+        "heart_rate",
+        "mean_hr",
+        "trips",
+        "entropy",
     ]
 
     base_cols = ["id", "timestamp", "datetime"]
@@ -561,7 +575,7 @@ def export_report(
                 if source:
                     label += f" ({SOURCE_LABELS.get(source, source)})"
 
-                if df[col].dtype in ['float64', 'int64', 'float32', 'int32']:
+                if df[col].dtype in ["float64", "int64", "float32", "int32"]:
                     mean_val = df[col].mean()
                     min_val = df[col].min()
                     max_val = df[col].max()
@@ -580,7 +594,9 @@ def export_report(
                     else:
                         mean_str = min_str = max_str = "-"
 
-                    report_lines.append(f"| {label} | {mean_str} | {min_str} | {max_str} | {missing} |\n")
+                    report_lines.append(
+                        f"| {label} | {mean_str} | {min_str} | {max_str} | {missing} |\n"
+                    )
 
     report_content = "".join(report_lines)
     report_path = output_path / "report.md"

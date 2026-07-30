@@ -20,24 +20,32 @@ OUT = Path(__file__).parent / "data" / "synthetic"
 
 # fixture module -> [(candidate generator names, sensor origin)]
 FIXTURE_MAP = [
-    ("tests.fixtures.location_fixtures",
-     [(["create_one_day_pattern"], "lamp.gps")]),
-    ("tests.fixtures.screen_fixtures",
-     [(["create_typical_day_screen"], "lamp.device_state"),
-      (["create_typical_device_usage"], "com.apple.sensorkit.device_usage")]),
-    ("tests.fixtures.communication_fixtures",
-     [(["create_typical_day_calls"], "lamp.telephony"),
-      (["create_typical_day_messages"], "lamp.messages_usage")]),
-    ("tests.fixtures.health_motion_fixtures",
-     [(["create_typical_day_steps"], "lamp.steps"),
-      (["create_typical_night_sleep"], "lamp.sleep"),
-      (["create_typical_day_battery"], "lamp.device_state"),
-      (["create_simple_accelerometer", "create_varied_accelerometer"],
-       "lamp.accelerometer")]),
-    ("tests.fixtures.device_fixtures",
-     [(["create_typical_nearby_devices"], "lamp.nearby_device")]),
-    ("tests.fixtures.heart_rate_fixtures",
-     [(["create_simple_heart_rate"], "lamp.heart_rate")]),
+    ("tests.fixtures.location_fixtures", [(["create_one_day_pattern"], "lamp.gps")]),
+    (
+        "tests.fixtures.screen_fixtures",
+        [
+            (["create_typical_day_screen"], "lamp.device_state"),
+            (["create_typical_device_usage"], "com.apple.sensorkit.device_usage"),
+        ],
+    ),
+    (
+        "tests.fixtures.communication_fixtures",
+        [
+            (["create_typical_day_calls"], "lamp.telephony"),
+            (["create_typical_day_messages"], "lamp.messages_usage"),
+        ],
+    ),
+    (
+        "tests.fixtures.health_motion_fixtures",
+        [
+            (["create_typical_day_steps"], "lamp.steps"),
+            (["create_typical_night_sleep"], "lamp.sleep"),
+            (["create_typical_day_battery"], "lamp.device_state"),
+            (["create_simple_accelerometer", "create_varied_accelerometer"], "lamp.accelerometer"),
+        ],
+    ),
+    ("tests.fixtures.device_fixtures", [(["create_typical_nearby_devices"], "lamp.nearby_device")]),
+    ("tests.fixtures.heart_rate_fixtures", [(["create_simple_heart_rate"], "lamp.heart_rate")]),
 ]
 
 SURVEY_ACTIVITIES = [
@@ -45,24 +53,32 @@ SURVEY_ACTIVITIES = [
 ]
 
 SURVEY_EVENTS = [
-    {"timestamp": 1_700_030_000_000, "activity": "parity_survey_001",
-     "duration": 120_000,
-     "temporal_slices": [
-         {"item": "I felt happy today", "value": "Agree", "duration": 5000},
-         {"item": "I felt anxious today", "value": "Disagree", "duration": 3000}]},
+    {
+        "timestamp": 1_700_030_000_000,
+        "activity": "parity_survey_001",
+        "duration": 120_000,
+        "temporal_slices": [
+            {"item": "I felt happy today", "value": "Agree", "duration": 5000},
+            {"item": "I felt anxious today", "value": "Disagree", "duration": 3000},
+        ],
+    },
     # exact-duplicate slices with shorter duration: exercises the dedup rule
-    {"timestamp": 1_700_030_100_000, "activity": "parity_survey_001",
-     "duration": 60_000,
-     "temporal_slices": [
-         {"item": "I felt happy today", "value": "Agree", "duration": 5000},
-         {"item": "I felt anxious today", "value": "Disagree", "duration": 3000}]},
+    {
+        "timestamp": 1_700_030_100_000,
+        "activity": "parity_survey_001",
+        "duration": 60_000,
+        "temporal_slices": [
+            {"item": "I felt happy today", "value": "Agree", "duration": 5000},
+            {"item": "I felt anxious today", "value": "Disagree", "duration": 3000},
+        ],
+    },
 ]
 
 
 def _jsonable(value):
     if isinstance(value, float) and math.isnan(value):
         return None
-    if hasattr(value, "item"):          # numpy scalars
+    if hasattr(value, "item"):  # numpy scalars
         return value.item()
     if isinstance(value, dict):
         return {k: _jsonable(v) for k, v in value.items()}

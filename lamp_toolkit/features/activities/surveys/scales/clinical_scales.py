@@ -33,14 +33,14 @@ PHQ9_VALUE_MAP = {
     "Not at all": 0,
     "Several days": 1,
     "More than half the days": 2,
-    "Nearly every day": 3
+    "Nearly every day": 3,
 }
 
 # PHQ-9 Scoring Dictionary
 PHQ9_SCORING_DICT = {
     "category_list": ["PHQ-9"],
     "questions": {q: {"category": "PHQ-9", "scoring": "value_map"} for q in PHQ9_QUESTIONS},
-    "value_map": PHQ9_VALUE_MAP
+    "value_map": PHQ9_VALUE_MAP,
 }
 
 
@@ -62,13 +62,13 @@ GAD7_VALUE_MAP = {
     "Not at all": 0,
     "Several days": 1,
     "More than half the days": 2,
-    "Nearly every day": 3
+    "Nearly every day": 3,
 }
 
 GAD7_SCORING_DICT = {
     "category_list": ["GAD-7"],
     "questions": {q: {"category": "GAD-7", "scoring": "value_map"} for q in GAD7_QUESTIONS},
-    "value_map": GAD7_VALUE_MAP
+    "value_map": GAD7_VALUE_MAP,
 }
 
 
@@ -80,9 +80,9 @@ PHQ9_GAD7_SCORING_DICT = {
     "category_list": ["PHQ-9", "GAD-7"],
     "questions": {
         **{q: {"category": "PHQ-9", "scoring": "value_map"} for q in PHQ9_QUESTIONS},
-        **{q: {"category": "GAD-7", "scoring": "value_map"} for q in GAD7_QUESTIONS}
+        **{q: {"category": "GAD-7", "scoring": "value_map"} for q in GAD7_QUESTIONS},
     },
-    "value_map": {**PHQ9_VALUE_MAP, **GAD7_VALUE_MAP}
+    "value_map": {**PHQ9_VALUE_MAP, **GAD7_VALUE_MAP},
 }
 
 
@@ -90,24 +90,14 @@ PHQ9_GAD7_SCORING_DICT = {
 # PSQI (Pittsburgh Sleep Quality Index) - Simplified
 # ============================================================================
 
-PSQI_QUALITY_QUESTIONS = [
-    "During the past month, how would you rate your sleep quality overall?"
-]
+PSQI_QUALITY_QUESTIONS = ["During the past month, how would you rate your sleep quality overall?"]
 
-PSQI_QUALITY_MAP = {
-    "Very good": 0,
-    "Fairly good": 1,
-    "Fairly bad": 2,
-    "Very bad": 3
-}
+PSQI_QUALITY_MAP = {"Very good": 0, "Fairly good": 1, "Fairly bad": 2, "Very bad": 3}
 
 PSQI_SCORING_DICT = {
     "category_list": ["PSQI"],
-    "questions": {
-        q: {"category": "PSQI", "scoring": "value_map"}
-        for q in PSQI_QUALITY_QUESTIONS
-    },
-    "value_map": PSQI_QUALITY_MAP
+    "questions": {q: {"category": "PSQI", "scoring": "value_map"} for q in PSQI_QUALITY_QUESTIONS},
+    "value_map": PSQI_QUALITY_MAP,
 }
 
 
@@ -157,11 +147,12 @@ def list_available_scoring_dicts() -> List[str]:
 # CUSTOM SCORING DICTIONARY BUILDER
 # ============================================================================
 
+
 def create_custom_scoring_dict(
     category_name: str,
     questions: List[str],
     value_map: Dict[str, int],
-    scoring_type: str = "value_map"
+    scoring_type: str = "value_map",
 ) -> Dict:
     """
     Create a custom scoring dictionary for a survey.
@@ -184,11 +175,8 @@ def create_custom_scoring_dict(
     """
     return {
         "category_list": [category_name],
-        "questions": {
-            q: {"category": category_name, "scoring": scoring_type}
-            for q in questions
-        },
-        "value_map": value_map
+        "questions": {q: {"category": category_name, "scoring": scoring_type} for q in questions},
+        "value_map": value_map,
     }
 
 
@@ -206,11 +194,7 @@ def combine_scoring_dicts(*scoring_dicts: Dict) -> Dict:
     dict
         Combined scoring dictionary
     """
-    combined = {
-        "category_list": [],
-        "questions": {},
-        "value_map": {}
-    }
+    combined = {"category_list": [], "questions": {}, "value_map": {}}
 
     for sd in scoring_dicts:
         combined["category_list"].extend(sd.get("category_list", []))
@@ -223,6 +207,7 @@ def combine_scoring_dicts(*scoring_dicts: Dict) -> Dict:
 # ============================================================================
 # SEVERITY INTERPRETATION
 # ============================================================================
+
 
 def get_severity_category_phq9(score: float) -> str:
     """
@@ -295,7 +280,7 @@ def interpret_phq9_score(score: float) -> Dict:
         "Mild": "Mild depression symptoms",
         "Moderate": "Moderate depression symptoms",
         "Moderately Severe": "Moderately severe depression symptoms",
-        "Severe": "Severe depression symptoms"
+        "Severe": "Severe depression symptoms",
     }
 
     clinical_notes = {
@@ -303,14 +288,14 @@ def interpret_phq9_score(score: float) -> Dict:
         "Mild": "Watchful waiting; repeat PHQ-9 at follow-up",
         "Moderate": "Consider treatment: counseling, follow-up and/or pharmacotherapy",
         "Moderately Severe": "Active treatment with pharmacotherapy and/or psychotherapy",
-        "Severe": "Immediate initiation of pharmacotherapy and/or psychotherapy; consider specialty mental health referral"
+        "Severe": "Immediate initiation of pharmacotherapy and/or psychotherapy; consider specialty mental health referral",
     }
 
     return {
         "score": score,
         "severity": severity,
         "description": descriptions[severity],
-        "clinical_note": clinical_notes[severity]
+        "clinical_note": clinical_notes[severity],
     }
 
 
@@ -334,11 +319,7 @@ def interpret_gad7_score(score: float) -> Dict:
         "Minimal": "Minimal anxiety symptoms",
         "Mild": "Mild anxiety symptoms",
         "Moderate": "Moderate anxiety symptoms",
-        "Severe": "Severe anxiety symptoms"
+        "Severe": "Severe anxiety symptoms",
     }
 
-    return {
-        "score": score,
-        "severity": severity,
-        "description": descriptions[severity]
-    }
+    return {"score": score, "severity": severity, "description": descriptions[severity]}
