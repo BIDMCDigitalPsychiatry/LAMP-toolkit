@@ -36,7 +36,7 @@ class TestScreenActive:
     def test_typical_day_bout_count(self):
         """Test that we detect the correct number of screen active bouts."""
         device_data = create_typical_day_screen()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         assert isinstance(result, pd.DataFrame)
         assert len(result) == EXPECTED_TYPICAL_DAY["num_bouts"]
@@ -44,7 +44,7 @@ class TestScreenActive:
     def test_typical_day_bout_durations(self):
         """Test that bout durations are correct."""
         device_data = create_typical_day_screen()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         expected_durations = EXPECTED_TYPICAL_DAY["bout_durations_ms"]
         actual_durations = result["duration_ms"].tolist()
@@ -56,7 +56,7 @@ class TestScreenActive:
     def test_no_activity_returns_empty(self):
         """Test that no screen-on events returns empty."""
         device_data = create_no_screen_activity()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         assert isinstance(result, pd.DataFrame)
         assert len(result) == EXPECTED_NO_ACTIVITY["num_bouts"]
@@ -64,7 +64,7 @@ class TestScreenActive:
     def test_continuous_usage(self):
         """Test detection of continuous screen usage."""
         device_data = create_continuous_usage()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         assert len(result) == EXPECTED_CONTINUOUS["num_bouts"]
         assert result.iloc[0]["duration_ms"] == EXPECTED_CONTINUOUS["duration_ms"]
@@ -72,7 +72,7 @@ class TestScreenActive:
     def test_rapid_events_handled(self):
         """Test that rapid consecutive events are handled correctly."""
         device_data = create_rapid_events()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         # Should be treated as a single bout
         assert len(result) == 1
@@ -82,7 +82,7 @@ class TestScreenActive:
     def test_screen_active_has_required_columns(self):
         """Test that output has all required columns."""
         device_data = create_typical_day_screen()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         required_columns = ["start", "end", "duration_ms"]
         for col in required_columns:
@@ -91,7 +91,7 @@ class TestScreenActive:
     def test_bout_timestamps_valid(self):
         """Test that bout timestamps are valid (end > start)."""
         device_data = create_typical_day_screen()
-        result = screen_active(device_data)
+        result = screen_active(data=device_data)
 
         for _, row in result.iterrows():
             assert row["end"] > row["start"]
@@ -99,7 +99,7 @@ class TestScreenActive:
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = screen_active(pd.DataFrame())
+        result = screen_active(data=pd.DataFrame())
         assert isinstance(result, pd.DataFrame)
         assert len(result) == 0
 
@@ -110,7 +110,7 @@ class TestScreenDuration:
     def test_typical_day_duration(self):
         """Test total screen duration for typical day."""
         device_data = create_typical_day_screen()
-        result = screen_duration(device_data)
+        result = screen_duration(data=device_data)
 
         expected_ms = EXPECTED_TYPICAL_DAY["total_duration_ms"]
         assert result == expected_ms
@@ -118,20 +118,20 @@ class TestScreenDuration:
     def test_no_activity_zero_duration(self):
         """Test that no activity gives zero duration."""
         device_data = create_no_screen_activity()
-        result = screen_duration(device_data)
+        result = screen_duration(data=device_data)
 
         assert result == 0 or result is None
 
     def test_continuous_usage_duration(self):
         """Test duration for continuous usage."""
         device_data = create_continuous_usage()
-        result = screen_duration(device_data)
+        result = screen_duration(data=device_data)
 
         assert result == EXPECTED_CONTINUOUS["duration_ms"]
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = screen_duration(pd.DataFrame())
+        result = screen_duration(data=pd.DataFrame())
         assert result is None or result == 0
 
 
@@ -141,7 +141,7 @@ class TestScreenUnlocks:
     def test_typical_day_unlocks(self):
         """Test unlock count for typical day."""
         device_data = create_typical_day_screen()
-        result = screen_unlocks(device_data)
+        result = screen_unlocks(data=device_data)
 
         # Count unlock events (value == 3) in the fixture
         # Looking at create_typical_day_screen: 3 unlocks (8:30, 12:00, 6:00)
@@ -150,13 +150,13 @@ class TestScreenUnlocks:
     def test_no_unlocks(self):
         """Test when there are no unlock events."""
         device_data = create_no_screen_activity()
-        result = screen_unlocks(device_data)
+        result = screen_unlocks(data=device_data)
 
         assert result == 0
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = screen_unlocks(pd.DataFrame())
+        result = screen_unlocks(data=pd.DataFrame())
         assert result is None or result == 0
 
 
@@ -166,7 +166,7 @@ class TestScreenUnlockDuration:
     def test_typical_day_unlock_duration(self):
         """Test total unlock duration for typical day."""
         device_usage = create_typical_device_usage()
-        result = screen_unlock_duration(device_usage)
+        result = screen_unlock_duration(data=device_usage)
 
         expected_ms = EXPECTED_DEVICE_USAGE["total_unlock_duration_ms"]
         assert result == expected_ms
@@ -174,13 +174,13 @@ class TestScreenUnlockDuration:
     def test_no_usage_returns_none(self):
         """Test that no usage data returns None."""
         device_usage = create_no_device_usage()
-        result = screen_unlock_duration(device_usage)
+        result = screen_unlock_duration(data=device_usage)
 
         assert result is None
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = screen_unlock_duration(pd.DataFrame())
+        result = screen_unlock_duration(data=pd.DataFrame())
         assert result is None
 
 
@@ -190,7 +190,7 @@ class TestScreenWakes:
     def test_typical_day_wakes(self):
         """Test total screen wakes for typical day."""
         device_usage = create_typical_device_usage()
-        result = screen_wakes(device_usage)
+        result = screen_wakes(data=device_usage)
 
         expected = EXPECTED_DEVICE_USAGE["total_screen_wakes"]
         assert result == expected
@@ -198,11 +198,11 @@ class TestScreenWakes:
     def test_no_usage_returns_none(self):
         """Test that no usage data returns None."""
         device_usage = create_no_device_usage()
-        result = screen_wakes(device_usage)
+        result = screen_wakes(data=device_usage)
 
         assert result is None
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = screen_wakes(pd.DataFrame())
+        result = screen_wakes(data=pd.DataFrame())
         assert result is None

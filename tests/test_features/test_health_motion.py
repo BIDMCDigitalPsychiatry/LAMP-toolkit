@@ -40,20 +40,20 @@ class TestStepCount:
     def test_typical_day_steps(self):
         """Test total step count for typical day."""
         steps = create_typical_day_steps()
-        result = step_count(steps)
+        result = step_count(data=steps)
 
         assert result == EXPECTED_TYPICAL_STEPS["total_steps"]
 
     def test_no_steps_returns_none(self):
         """Test that no steps returns None."""
         steps = create_no_steps()
-        result = step_count(steps)
+        result = step_count(data=steps)
 
         assert result is None
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = step_count(pd.DataFrame())
+        result = step_count(data=pd.DataFrame())
         assert result is None
 
 
@@ -63,28 +63,28 @@ class TestSleepDuration:
     def test_typical_night_in_bed(self):
         """Test in-bed duration for typical night."""
         sleep = create_typical_night_sleep()
-        result = sleep_duration(sleep, duration_type="in_bed")
+        result = sleep_duration(data=sleep, duration_type="in_bed")
 
         assert result == EXPECTED_TYPICAL_SLEEP["in_bed_duration_ms"]
 
     def test_typical_night_in_sleep(self):
         """Test in-sleep duration for typical night."""
         sleep = create_typical_night_sleep()
-        result = sleep_duration(sleep, duration_type="in_sleep")
+        result = sleep_duration(data=sleep, duration_type="in_sleep")
 
         assert result == EXPECTED_TYPICAL_SLEEP["in_sleep_duration_ms"]
 
     def test_typical_night_in_awake(self):
         """Test in-awake duration for typical night."""
         sleep = create_typical_night_sleep()
-        result = sleep_duration(sleep, duration_type="in_awake")
+        result = sleep_duration(data=sleep, duration_type="in_awake")
 
         assert result == EXPECTED_TYPICAL_SLEEP["in_awake_duration_ms"]
 
     def test_no_sleep_returns_none(self):
         """Test that no sleep data returns None."""
         sleep = create_no_sleep()
-        result = sleep_duration(sleep)
+        result = sleep_duration(data=sleep)
 
         assert result is None
 
@@ -92,11 +92,11 @@ class TestSleepDuration:
         """Test that invalid duration type raises error."""
         sleep = create_typical_night_sleep()
         with pytest.raises(ValueError):
-            sleep_duration(sleep, duration_type="invalid")
+            sleep_duration(data=sleep, duration_type="invalid")
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = sleep_duration(pd.DataFrame())
+        result = sleep_duration(data=pd.DataFrame())
         assert result is None
 
 
@@ -106,20 +106,20 @@ class TestBatteryLevel:
     def test_typical_day_mean_battery(self):
         """Test mean battery level for typical day."""
         device_state = create_typical_day_battery()
-        result = battery_level(device_state)
+        result = battery_level(data=device_state)
 
         assert result == EXPECTED_TYPICAL_BATTERY["mean_battery"]
 
     def test_no_battery_returns_none(self):
         """Test that no battery data returns None."""
         device_state = create_no_battery()
-        result = battery_level(device_state)
+        result = battery_level(data=device_state)
 
         assert result is None
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = battery_level(pd.DataFrame())
+        result = battery_level(data=pd.DataFrame())
         assert result is None
 
 
@@ -129,14 +129,14 @@ class TestAccJerk:
     def test_simple_accelerometer_count(self):
         """Test jerk measurement count from simple data."""
         acc = create_simple_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         assert len(result) == EXPECTED_SIMPLE_JERK["count"]
 
     def test_simple_accelerometer_values(self):
         """Test jerk values from simple data."""
         acc = create_simple_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         for row_idx in range(len(result)):
             assert result.iloc[row_idx]["acc_jerk"] == pytest.approx(
@@ -146,14 +146,14 @@ class TestAccJerk:
     def test_varied_accelerometer_count(self):
         """Test jerk measurement count from varied data."""
         acc = create_varied_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         assert len(result) == EXPECTED_VARIED_JERK["count"]
 
     def test_varied_accelerometer_values(self):
         """Test jerk values from varied data."""
         acc = create_varied_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         expected = EXPECTED_VARIED_JERK["jerk_values"]
         for i, expected_jerk in enumerate(expected):
@@ -162,26 +162,26 @@ class TestAccJerk:
     def test_large_gap_filtered(self):
         """Test that large time gaps are filtered out."""
         acc = create_large_gap_accelerometer()
-        result = acc_jerk(acc, threshold=500)
+        result = acc_jerk(data=acc, threshold=500)
 
         assert len(result) == 0
 
     def test_no_accelerometer_returns_empty(self):
         """Test that no accelerometer data returns empty DataFrame."""
         acc = create_no_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         assert len(result) == 0
 
     def test_empty_dataframe(self):
         """Test handling of empty input."""
-        result = acc_jerk(pd.DataFrame())
+        result = acc_jerk(data=pd.DataFrame())
         assert len(result) == 0
 
     def test_acc_jerk_has_required_columns(self):
         """Test that jerk output has required columns."""
         acc = create_simple_accelerometer()
-        result = acc_jerk(acc)
+        result = acc_jerk(data=acc)
 
         assert "start" in result.columns
         assert "end" in result.columns
