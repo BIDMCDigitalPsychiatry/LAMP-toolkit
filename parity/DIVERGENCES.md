@@ -40,6 +40,10 @@ Against `recorded-dev/`: **52 MATCH, 14 MISMATCH, 6 CORTEX_ERROR, 4 TOOLKIT_ERRO
 
 2. **The seed inconsistently populates SensorKit aggregates vs native streams.** `totalUnlocks=9` ≠ 4 native unlock bouts; `phone_usage` 2+1=3 ≠ 5 native calls; SensorKit `messages_usage.totalUniqueContacts=6` while the seed also emits `lamp.messages_usage` events (3/5 unique) that **no library reads** (both consume `com.apple.sensorkit.messages_usage`). Seed fixes: (a) make each SensorKit aggregate numerically consistent with the participant's native events, or split participants so "native-path" ones carry no overlapping SensorKit stream; (b) drop the dead `lamp.messages_usage` emission (or point the libraries' intent at it) — currently it's inert.
 
+### Additional toolkit bug found via unit tests (2026-07-30)
+
+**step_count sums cumulative readings.** `step_count(data=<steps>)` returns 22600 for a fixture whose expected total is 8500 (the last cumulative value). It's summing per-reading cumulative counts instead of taking last/max (or diffing). Genuine value bug — cumulative-vs-sum semantics, source-dependent (pedometer cumulative vs HealthKit deltas), so it needs adjudication against real device data, not a blind fix. The unit test is marked `xfail(strict=True)` (`tests/test_features/test_health_motion.py::TestStepCount::test_typical_day_steps`) — fixing step_count will flip it to xpass and fail CI, forcing removal of the marker. Classification: **toolkit-bug (needs-adjudication)**.
+
 ### Actionable outcomes
 
 - **Toolkit fixes before 0.1.0 (3):** `data_quality` signature → id-mode; `call_number` source-precedence; `text_degree` column-name (`unique_contacts`). Then re-audit the multi-source class (finding #1).
