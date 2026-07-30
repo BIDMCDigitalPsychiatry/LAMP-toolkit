@@ -1,7 +1,6 @@
 # LAMP-toolkit
 
 [![Tests](https://github.com/BIDMCDigitalPsychiatry/LAMP-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/BIDMCDigitalPsychiatry/LAMP-toolkit/actions/workflows/test.yml)
-![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/MattMatt27/COVERAGE_GIST_ID/raw/lamp-toolkit-coverage.json)
 ![Version](https://img.shields.io/badge/version-0.0.1-blue)
 ![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -12,14 +11,13 @@ Data analysis toolkit for the [LAMP Platform](https://docs.lamp.digital/).
 ## Project status
 
 **Pre-release (v0.0.1), working toward the `0.1.0` milestone.** The test suite is
-healthy — **188 passing, 1 `xfail`** — and the coverage badge shows where the
-suite stands (currently ~29%, trending up toward the `0.1.0` target).
+healthy — **188 passing, 1 `xfail`** — with coverage currently ~29%, trending up
+toward the `0.1.0` target.
 
-Coverage is a **visible metric, not a hard build gate**: the Coverage Badge
-workflow measures it and publishes the number without failing the build, so the
-Tests badge reflects whether tests pass. The `fail_under = 70` target stays
-documented in `pyproject.toml` for local runs and gets ratcheted up as coverage
-is added. Two known items still open:
+Coverage is a **visible metric, not a hard build gate**: CI measures it without
+failing the build, so the Tests badge reflects whether tests pass. The
+`fail_under = 70` target stays documented in `pyproject.toml` for local runs and
+gets ratcheted up as coverage is added. Two known items still open:
 
 - **Lint cleanups** (own [Lint workflow](../../actions/workflows/lint.yml)): a
   few pre-existing unused-variable warnings (`analytics/messaging.py`,
