@@ -1,0 +1,60 @@
+name: Coverage Badge
+
+# Self-contained coverage badge (no third-party service): computes coverage
+# and writes a shields.io endpoint JSON to a GitHub Gist, which the README
+# badge renders. The job is SKIPPED until COVERAGE_GIST_ID is set, so it adds
+# no red workflow before you configure it.
+#
+# ONE-TIME SETUP (see README "Coverage badge setup"):
+#   1. Create a gist (any content) — note its ID from the URL.
+#   2. Create a PAT (classic) with the `gist` scope.
+#   3. Repo → Settings → Secrets and variables → Actions:
+#        - Secret   GIST_TOKEN        = the PAT
+#        - Variable COVERAGE_GIST_ID  = the gist ID
+#   4. Put the gist owner + ID into the README badge URL.
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  coverage-badge:
+    if: ${{ vars.COVERAGE_GIST_ID != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: snok/install-poetry@v1
+        with:
+          version: 1.7.0
+          virtualenvs-create: true
+          virtualenvs-in-project: true
+
+      - run: poetry install --with dev --all-extras
+
+      - name: Compute coverage percentage
+        id: cov
+        run: |
+          poetry run pytest tests/ --cov=lamp_toolkit --cov-report=json --cov-fail-under=0 -q
+          pct=$(python -c "import json;print(round(json.load(open('coverage.json'))['totals']['percent_covered']))")
+          echo "pct=$pct" >> "$GITHUB_OUTPUT"
+          if [ "$pct" -ge 80 ]; then c=brightgreen
+          elif [ "$pct" -ge 60 ]; then c=green
+          elif [ "$pct" -ge 40 ]; then c=yellowgreen
+          elif [ "$pct" -ge 20 ]; then c=orange
+          else c=red; fi
+          echo "color=$c" >> "$GITHUB_OUTPUT"
+
+      - name: Write badge JSON to gist
+        uses: schneegans/dynamic-badges-action@v1.7.0
+        with:
+          auth: ${{ secrets.GIST_TOKEN }}
+          gistID: ${{ vars.COVERAGE_GIST_ID }}
+          filename: lamp-toolkit-coverage.json
+          label: coverage
+          message: ${{ steps.cov.outputs.pct }}%
+          color: ${{ steps.cov.outputs.color }}
